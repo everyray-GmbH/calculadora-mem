@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>¿Cuánto ahorrás comprando energía en el MEM? — everyray</title>
 <meta name="description" content="Calculá cuánto podría ahorrar tu empresa comprando la energía eléctrica directamente en el Mercado Eléctrico Mayorista en lugar de a la distribuidora. Cargás tus facturas y la página estima el precio de contrato al que te conviene pasar.">
-<link rel="canonical" href="https://everyray.com/mem/">
+<link rel="canonical" href="https://mem.everyray.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="¿Cuánto ahorrás comprando energía en el MEM? — everyray">
 <meta property="og:description" content="Calculá cuánto podría ahorrar tu empresa comprando la energía eléctrica directamente en el Mercado Eléctrico Mayorista en lugar de a la distribuidora. Cargás tus facturas y la página estima el precio de contrato al que te conviene pasar.">
-<meta property="og:url" content="https://everyray.com/mem/">
+<meta property="og:url" content="https://mem.everyray.com/">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow">
@@ -140,6 +140,15 @@ td input{font-family:var(--mono);font-variant-numeric:tabular-nums;width:9ch;tex
 td input.wide{width:12ch}
 td input:hover,td select:hover{border-color:var(--line)}
 td input:focus,td select:focus{border-color:var(--accent);background:var(--surface-2)}
+
+.lector{margin-top:11px;display:flex;flex-direction:column;gap:9px}
+.zona{border:1.5px dashed var(--line);border-radius:10px;padding:17px 15px;text-align:center;
+  background:var(--surface-2);cursor:pointer;transition:border-color .15s,background .15s}
+.zona:hover,.zona.sobre{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.zona b{display:block;font-weight:600;margin-bottom:2px}
+.lector ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lector li{font-size:.83rem}
+.lector .arch{font-family:var(--mono);font-size:.78rem;word-break:break-all}
 
 .flag{display:flex;gap:10px;align-items:flex-start;border-radius:8px;padding:11px 13px;font-size:.85rem;border:1px solid}
 .flag.ok{background:color-mix(in srgb,var(--pos) 9%,transparent);border-color:color-mix(in srgb,var(--pos) 35%,transparent)}
@@ -278,8 +287,18 @@ code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);padding
   <div class="srcbar">
     <button class="primary" id="btn-ejemplo">Cargar un caso de ejemplo</button>
     <button id="btn-vacio">Empezar en blanco</button>
+    <button class="primary" id="btn-pdf">Leer facturas en PDF</button>
     <button id="btn-csv">Importar CSV</button>
     <input type="file" id="file-csv" accept=".csv,text/csv" hidden>
+    <input type="file" id="file-pdf" accept="application/pdf,.pdf" multiple hidden>
+  </div>
+  <div class="lector" id="lector" hidden>
+    <div class="zona" id="pdf-zona">
+      <b>Arrastrá acá tus facturas en PDF, o hacé clic para elegirlas</b>
+      <span class="xs muted">Podés soltar las doce juntas. <b>Los archivos no salen de tu
+      computadora:</b> se leen acá mismo, en el navegador, y no se suben a ningún servidor.</span>
+    </div>
+    <ul id="pdf-res"></ul>
   </div>
   <p class="xs muted" id="ayuda-campos"></p>
   <div class="scroller">
@@ -305,9 +324,8 @@ code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);padding
   </ul>
   <p>Escribinos y armamos el informe completo con tus facturas reales.</p>
   <div class="mailbox">
-    <span class="addr" id="mail-addr">contacto@everyray.com</span>
+    <span class="addr" id="mail-addr">camila.mackinnon@everyray.com</span>
     <button class="primary" id="btn-copy">Copiar dirección</button>
-    <span class="chip">dirección a confirmar</span>
   </div>
   <p class="xs muted" id="copy-msg" aria-live="polite"></p>
 </section>
@@ -1334,6 +1352,371 @@ function importar(txt){
   }
   if(filas.length){ datos = filas; render(); }
 }
+
+/* ══════════════ lectura de facturas en PDF ══════════════ */
+/* Todo pasa en el navegador. El PDF no se sube a ningún servidor: no hay servidor.
+   Dos vías. Si el PDF trae capa de texto se lee directo y es exacto. Si es un escaneo
+   —que es como llegan muchas facturas, impresas y pasadas por el escáner— se rasteriza
+   la página y se le pasa OCR. Las dos vías terminan en la misma estructura de filas con
+   posición, así que el extractor de cada distribuidora no se entera de cuál lo alimentó. */
+
+const PDFJS_V = "3.11.174", TESS_V = "5.1.0";
+const CDN = "https://cdnjs.cloudflare.com/ajax/libs/";
+let pLib = null, tLib = null;
+
+function script(src){
+  return new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = ok;
+    s.onerror = () => no(new Error("no se pudo cargar " + src));
+    document.head.appendChild(s);
+  });
+}
+function pdfjs(){
+  if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if(!pLib) pLib = script(CDN + "pdf.js/" + PDFJS_V + "/pdf.min.js").then(() => {
+    try{ window.pdfjsLib.GlobalWorkerOptions.workerSrc = CDN + "pdf.js/" + PDFJS_V + "/pdf.worker.min.js"; }
+    catch(e){ /* sin worker pdf.js corre en el hilo principal: más lento, igual de correcto */ }
+    return window.pdfjsLib;
+  });
+  return pLib;
+}
+function tesseract(){
+  if(window.Tesseract) return Promise.resolve(window.Tesseract);
+  if(!tLib) tLib = script(CDN + "tesseract.js/" + TESS_V + "/tesseract.min.js").then(() => window.Tesseract);
+  return tLib;
+}
+
+/* Agrupa textos sueltos en filas y los ordena de izquierda a derecha. Es lo que permite
+   leer un cuadro por columnas: una lectura lineal mezcla las tablas que están una al lado
+   de la otra. La tolerancia sale de la altura del propio texto, porque el PDF mide en
+   puntos y el OCR en píxeles, y cada caja del OCR arranca a una altura algo distinta
+   según si la palabra tiene mayúsculas o colas. */
+function agrupar(items){
+  const its = items.filter(i => i.s && i.s.trim());
+  if(!its.length) return [];
+  const hs = its.map(i => i.h || 1).sort((a, b) => a - b);
+  const tol = Math.max(1, hs[Math.floor(hs.length / 2)] * 0.6);
+  its.sort((a, b) => a.y - b.y);
+  const filas = [];
+  let act = null;
+  for(const w of its){
+    if(!act || w.y - act.y > tol){ act = {y: w.y, c: [w]}; filas.push(act); }
+    else act.c.push(w);
+  }
+  filas.forEach(f => f.c.sort((a, b) => a.x - b.x));
+  return filas;
+}
+
+async function filasDeTexto(doc){
+  const out = [];
+  for(let p = 1; p <= doc.numPages; p++){
+    const c = await (await doc.getPage(p)).getTextContent();
+    for(const it of c.items)
+      out.push({x: Math.round(it.transform[4]), y: -Math.round(it.transform[5]),
+        h: Math.abs(it.height) || 10, s: it.str});
+  }
+  return out;
+}
+
+async function filasDeOcr(doc, aviso){
+  const T = await tesseract();
+  aviso("preparando el lector de texto…");
+  const w = await T.createWorker("spa");
+  const out = [];
+  try{
+    for(let p = 1; p <= doc.numPages; p++){
+      aviso("leyendo la imagen" + (doc.numPages > 1 ? " (página " + p + " de " + doc.numPages + ")" : "") + "…");
+      const pg = await doc.getPage(p);
+      // Escala 4 sobre A4 deja cerca de 2.400 px de ancho, que es la resolución del escaneo.
+      const vp = pg.getViewport({scale: 4});
+      const cv = document.createElement("canvas");
+      cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+      await pg.render({canvasContext: cv.getContext("2d"), viewport: vp}).promise;
+      const r = await w.recognize(cv, {}, {blocks: true});
+      const pal = (r.data.words && r.data.words.length) ? r.data.words
+        : (r.data.blocks || []).flatMap(b => (b.paragraphs || []).flatMap(q => (q.lines || []).flatMap(l => l.words || [])));
+      for(const x of pal) out.push({x: Math.round(x.bbox.x0), y: Math.round(x.bbox.y0) + p * 100000,
+        h: Math.max(1, x.bbox.y1 - x.bbox.y0), s: x.text});
+      cv.width = cv.height = 0;
+    }
+  } finally { try{ await w.terminate(); }catch(e){} }
+  return out;
+}
+
+/* ─── utilidades de lectura ─── */
+/* El OCR no escribe exactamente lo que dice el papel: pone «Energfa» por «Energía»,
+   «Poriodo» por «Período», agrega corchetes sueltos. Para buscar rótulos se compara contra
+   una versión normalizada —sin acentos, sin signos, en minúscula— con patrones flojos. */
+function norm(t){
+  return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\/.,:+\- ]/g, " ").replace(/\s+/g, " ").trim();
+}
+const txtF = f => f.c.map(c => c.s).join(" ");
+const normF = f => norm(txtF(f));
+function nPdf(s){
+  if(typeof s !== "string") return null;
+  const t = s.replace(/\s|\$/g, "");
+  if(!/^-?[\d.]*\d(?:,\d+)?$/.test(t)) return null;
+  const v = parseFloat(t.replace(/\./g, "").replace(",", "."));
+  return isFinite(v) ? v : null;
+}
+const numsF = f => f.c.map(c => nPdf(c.s)).filter(v => v !== null);
+const buscarF = (filas, re) => filas.findIndex(f => re.test(normF(f)));
+function filaNums(filas, re){
+  const i = buscarF(filas, re);
+  return i < 0 ? null : numsF(filas[i]);
+}
+const MES_PDF = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const perPdf = (mm, aa) => MES_PDF[mm - 1] + "-" + String(aa).slice(-2);
+
+/* La factura trae cada cantidad dos veces: en el cuadro de consumos y en el de liquidación,
+   que la parte en dos vigencias cuya suma tiene que dar lo mismo. Acá se comparan.
+   Leyendo texto una sola lectura alcanza, porque el texto del PDF es exacto. Leyendo un
+   escaneo NO alcanza: el OCR confunde un dígito sin avisar y el número queda creíble pero
+   mal. Así que con OCR se exige que las dos coincidan, y si no, el campo queda vacío para
+   que lo complete la persona. Es preferible pedir un dato a inventarlo. */
+function cruzar(a, b, tol, estricto){
+  if(a === null && b === null) return {v: null, nota: "no lo encontré"};
+  if(a === null || b === null){
+    const v = a === null ? b : a;
+    return estricto ? {v: null, nota: "lo leí una sola vez y no pude confirmarlo"}
+                    : {v: v, nota: "una sola lectura"};
+  }
+  if(Math.abs(a - b) <= (tol || 0.5)) return {v: a, nota: null};
+  return {v: null, nota: "las dos lecturas no coinciden (" + a + " vs " + b + ")"};
+}
+
+/* ─── lectores por distribuidora ─── */
+const LECTORES = {
+  edenor: {
+    marca: /EDENOR|Distribuidora\s+y\s+Comercializadora\s+Norte/i,
+    leer(filas, estricto){
+      const todo = filas.map(normF).join("\n");
+      const mp = todo.match(/p.r.odo\s*:?\s*(\d{1,2})\s*\/\s*(\d{4})/);
+      if(!mp) return {error: "no encontré el período en el encabezado"};
+      /* Un GUME recibe de su distribuidora una factura de PEAJE, que cobra sólo el
+         transporte. La página compara contra el servicio pleno, así que con una de peaje
+         el resultado no tendría sentido. Mejor decirlo que calcular cualquier cosa. */
+      const mt = todo.match(/tarifa\s*:?\s*([a-z0-9.\-]+(?:\s+[a-z]{1,3})?)/);
+      if(mt && /peaje/.test(mt[1]))
+        return {error: "es una factura de peaje (" + mt[1].trim().toUpperCase() +
+          "), de alguien que ya compra en el MEM. Acá hacen falta las facturas de servicio " +
+          "pleno que emite la distribuidora."};
+      const o = {periodo: perPdf(+mp[1], mp[2])}, notas = {};
+
+      // Fuente A: el cuadro «Datos de su consumo». El consumo es el último número de la fila.
+      const ultimo = re => {
+        const i = buscarF(filas, re);
+        if(i < 0) return null;
+        let c = filas[i].c;
+        // En un escaneo esta fila sale fusionada con la del cuadro de liquidación que tiene
+        // al lado. Se corta en cuanto aparece su rótulo, descartando el número de cargo.
+        let k = c.findIndex((x, idx) => {
+          const t = norm(x.s);
+          // El rótulo del otro cuadro, con o sin su número de cargo delante.
+          if(/^\d{0,2} ?-? ?(cargo|energ.a consumida|res\b)/.test(t)) return true;
+          if(/^\d{1,2}$/.test(t) && idx + 1 < c.length){
+            const sig = norm(c[idx + 1].s);
+            return sig === "-" || /^(cargo|energ|res\b)/.test(sig);
+          }
+          return false;
+        });
+        if(k > 0){
+          if(/^\d{1,2} ?-?$/.test(norm(c[k - 1].s))) k--;
+          c = c.slice(0, k);
+        }
+        const v = c.map(x => nPdf(x.s)).filter(x => x !== null);
+        return v.length ? v[v.length - 1] : null;
+      };
+      // Fuente B: el cuadro «Datos de su liquidación», que parte el período en dos vigencias
+      // tarifarias. La suma de las dos columnas tiene que dar el mismo consumo.
+      /* El cuadro de liquidación parte el mes en dos vigencias tarifarias y la suma de las
+         dos columnas tiene que dar el consumo del período. Se toman los dos primeros números
+         seguidos de «kW» o «kWh», no los últimos de la fila: en un escaneo el OCR fusiona
+         este cuadro con el de consumos que tiene al lado, y así también se descarta sola la
+         fila de precios unitarios, que lleva el mismo rótulo pero dice «$/kW». */
+      const esUnidad = t => /^kwh?$/.test(norm(t).replace(/[^a-z]/g, ""));
+      const suma2 = re => {
+        const i = buscarF(filas, re);
+        if(i < 0) return null;
+        const c = filas[i].c, v = [];
+        for(let k = 0; k < c.length && v.length < 2; k++){
+          // La unidad puede venir en la misma celda que el número o en la de al lado.
+          const m = norm(c[k].s).match(/^([\d.]*\d(?:,\d+)?)\s*(kw\s*h?)?[).]?$/);
+          if(!m) continue;
+          const x = nPdf(m[1]);
+          if(x === null) continue;
+          if(m[2] || (k + 1 < c.length && esUnidad(c[k + 1].s))) v.push(x);
+        }
+        return v.length === 2 ? v[0] + v[1] : null;
+      };
+      const par = (clave, reA, reB, tol) => {
+        const r = cruzar(ultimo(reA), suma2(reB), tol, estricto);
+        if(r.v !== null) o[clave] = r.v;
+        if(r.nota) notas[clave] = r.nota;
+      };
+      par("kwhPico",  /energ.a en punta/,        /(cargo variable .{0,3}pico|energ.a consumida en punta)/,  2);
+      par("kwhResto", /energ.a en resto(?! ?\+)/, /(cargo variable .{0,3}resto|energ.a consumida en resto)/, 2);
+      par("kwhValle", /energ.a en valle/,        /(cargo variable .{0,3}valle|energ.a consumida en valle)/, 2);
+
+      // La potencia contratada sale del recuadro «Potencias» y del cargo 32.
+      // En un escaneo el recuadro «Potencias» sale ilegible seguido, así que la contratada
+      // se busca primero en el cargo 32 de la liquidación y el recuadro queda de respaldo.
+      const pot = filaNums(filas, /^.{0,3}potencias\b/);
+      const rc = cruzar(suma2(/cargo por potencia .{0,6}contratada/), pot && pot.length ? pot[0] : null, 1, estricto);
+      if(rc.v !== null) o.potContratada = rc.v; if(rc.nota) notas.potContratada = rc.nota;
+      const rr = cruzar(ultimo(/potencia fuera de punta/), suma2(/potencia .{0,6}adquirida/), 1, estricto);
+      if(rr.v !== null) o.potRegFP = rr.v; if(rr.nota) notas.potRegFP = rr.nota;
+
+      // El total aparece como «TOTAL CON IMPUESTOS» y otra vez como «TOTAL A PAGAR».
+      const imp = re => {
+        const i = buscarF(filas, re);
+        if(i < 0) return null;
+        for(let k = i; k < Math.min(filas.length, i + 3); k++){
+          const v = filas[k].c.map(c => c.s).filter(s => /\d,\d{2}$/.test(s)).map(nPdf).filter(x => x !== null);
+          if(v.length) return Math.max(...v);
+        }
+        return null;
+      };
+            // «TOTAL CON IMPUESTOS» se pierde seguido en un escaneo; «TOTAL AL VENCIMIENTO» aguanta.
+      /* El importe total figura en varios lugares de la factura. Se juntan todos y se toma
+         el que aparece al menos dos veces: un dígito que el OCR arruine en un lugar no se
+         repite igual en otro, así que el consenso vale como confirmación. */
+      const cand = [/total con impuestos/, /total al vencimiento(?! 2)/, /total a pagar hasta/,
+                    /importe total/].map(imp).filter(x => x !== null);
+      let tot = null;
+      for(const x of cand) if(cand.filter(y => Math.abs(y - x) <= 1).length >= 2){ tot = x; break; }
+      if(tot === null && !estricto && cand.length) tot = cand[0];
+      if(tot !== null) o.totalARS = tot;
+      else notas.totalARS = cand.length ? "lo leí una sola vez y no pude confirmarlo" : "no encontré el importe total";
+      return {fila: o, notas};
+    }
+  },
+  edesal: {
+    marca: /EDESAL|Empresa\s+Distribuidora\s+de\s+Electricidad\s+de\s+San\s+Luis/i,
+    leer(filas, estricto){
+      const todo = filas.map(normF).join("\n");
+      const mp = todo.match(/per.odo de consumo\s*:?\s*(\d{2})\/(\d{2})\/(\d{4})\s*-\s*(\d{2})\/(\d{2})\/(\d{4})/);
+      if(!mp) return {error: "no encontré el período de consumo"};
+      const d1 = new Date(+mp[3], +mp[2] - 1, +mp[1]), d2 = new Date(+mp[6], +mp[5] - 1, +mp[4]);
+      const o = {periodo: perPdf(+mp[5], mp[6]), dias: Math.round((d2 - d1) / 86400000)}, notas = {};
+      const mc = todo.match(/pot. cont .kw.\s*:?\s*([\d.]+)/);
+      if(mc) o.potContratada = nPdf(mc[1]);
+      // En el cuadro de consumos la cuarta columna numérica es el consumo del período.
+      const cuarta = re => { const v = filaNums(filas, re); return v && v.length >= 4 ? v[3] : null; };
+      o.kwhPico  = cuarta(/activa ?- ?pico/);
+      o.kwhResto = cuarta(/activa ?- ?resto/);
+      o.kwhValle = cuarta(/activa ?- ?valle/);
+      o.potRegFP = cuarta(/potencia ?- ?pico/);
+      const iva = todo.match(/iva responsable inscripto ([\d,]+) ?%/);
+      const mun = todo.match(/contr. municipal .([\d,]+) ?%./);
+      const a = (iva ? parseFloat(iva[1].replace(",", ".")) : 0) + (mun ? parseFloat(mun[1].replace(",", ".")) : 0);
+      if(a > 0) o.ali = Math.round(a * 1000) / 1000;
+      const neto = todo.match(/importe neto gravado ([\d.]+,\d{2})/);
+      if(neto && a > 0) o.totalARS = Math.round(nPdf(neto[1]) * (1 + a / 100) * 100) / 100;
+      else notas.totalARS = "no encontré el importe neto gravado";
+      for(const k of ["kwhPico","kwhResto","kwhValle","potRegFP"])
+        if(o[k] === null){ delete o[k]; notas[k] = "no lo encontré"; }
+      return {fila: o, notas};
+    }
+  }
+};
+
+/* ─── el flujo ─── */
+async function leerFactura(file, jur, aviso){
+  const lector = LECTORES[jur];
+  if(!lector) return {estado: "bad", txt: "Todavía no tengo lector de facturas para esta distribuidora. Cargá los datos a mano."};
+  const lib = await pdfjs();
+  let doc;
+  try{ doc = await lib.getDocument({data: new Uint8Array(await file.arrayBuffer())}).promise; }
+  catch(e){ return {estado: "bad", txt: "No pude abrir el archivo. ¿Es un PDF?"}; }
+
+  let items = await filasDeTexto(doc), via = "texto";
+  if(items.length < 25){
+    // Sin capa de texto: es un escaneo. Única salida, OCR sobre la página rasterizada.
+    via = "OCR";
+    try{ items = await filasDeOcr(doc, aviso); }
+    catch(e){
+      return {estado: "bad", txt: "Es un escaneo y no pude cargar el lector de imágenes. " +
+        "Probá bajando la factura del portal de tu distribuidora, que viene con texto."};
+    }
+  }
+  const filas = agrupar(items);
+  const todo = filas.map(txtF).join("\n");
+  if(!lector.marca.test(norm(todo)))
+    return {estado: "warn", txt: "No parece una factura de la distribuidora elegida. Revisá la selección del Paso 1.", via};
+
+  const r = lector.leer(filas, via === "OCR");
+  if(r.error) return {estado: "bad", txt: r.error, via};
+  if(periodos(jur).indexOf(r.fila.periodo) < 0)
+    return {estado: "warn", txt: "El período " + r.fila.periodo + " queda fuera de la ventana que cubren los cuadros cargados.", via};
+  return {estado: Object.keys(r.notas).length ? "warn" : "ok", fila: r.fila, notas: r.notas, via};
+}
+
+/* ─── la interfaz del lector ─── */
+const zona = document.getElementById("pdf-zona"), lista = document.getElementById("pdf-res");
+const inPdf = document.getElementById("file-pdf"), caja = document.getElementById("lector");
+
+function liNuevo(nombre){
+  const li = document.createElement("li");
+  li.innerHTML = '<div class="flag warn"><span class="dot"></span><div>' +
+    '<span class="arch"></span><br><span class="det">en cola…</span></div></div>';
+  li.querySelector(".arch").textContent = nombre;
+  lista.appendChild(li);
+  return {
+    estado(cl){ li.querySelector(".flag").className = "flag " + cl; },
+    dice(html){ li.querySelector(".det").innerHTML = html; }
+  };
+}
+const ETIQ_PDF = {kwhPico:"pico", kwhResto:"resto", kwhValle:"valle", potContratada:"pot. contr.",
+  potContratadaFP:"pot. contr. f/p", potContratadaPunta:"pot. contr. punta", potRegFP:"pot. reg.",
+  potRegPico:"pot. reg. punta", totalARS:"total", dias:"días", ali:"alícuota"};
+
+async function procesar(archivos){
+  const j = motorActivo();
+  if(!j){ return; }
+  caja.hidden = false;
+  const nuevas = [];
+  for(const f of archivos){
+    const ui = liNuevo(f.name);
+    ui.dice("leyendo…");
+    let r;
+    try{ r = await leerFactura(f, j, m => ui.dice(sx(m))); }
+    catch(e){ r = {estado:"bad", txt:"No pude leerla: " + (e && e.message ? e.message : "error desconocido")}; }
+    if(!r.fila){ ui.estado(r.estado); ui.dice(sx(r.txt)); continue; }
+
+    const leidos = Object.keys(r.fila).filter(k => k !== "periodo")
+      .map(k => "<b>" + (ETIQ_PDF[k] || k) + "</b> " + nf(r.fila[k]));
+    const faltan = Object.entries(r.notas || {}).map(([k, v]) => (ETIQ_PDF[k] || k) + ": " + v);
+    ui.estado(r.estado);
+    ui.dice("<b>" + sx(r.fila.periodo) + "</b> · leída por " + r.via + " · " + leidos.join(" · ") +
+      (faltan.length ? '<br><span class="muted">Sin confirmar: ' + sx(faltan.join(" · ")) + ". Completalo a mano.</span>" : ""));
+    nuevas.push(r.fila);
+  }
+  if(!nuevas.length) return;
+  // Cada factura pisa el mes que le corresponde y deja el resto de la tabla como estaba.
+  const porMes = {};
+  datos.forEach(d => porMes[d.periodo] = d);
+  const base = vacio(j)[0];
+  for(const f of nuevas) porMes[f.periodo] = Object.assign({}, base, porMes[f.periodo] || {}, f);
+  datos = periodos(j).map(p => porMes[p]).filter(Boolean);
+  render();
+}
+
+function abrirPdf(){ caja.hidden = false; inPdf.value = ""; inPdf.click(); }
+document.getElementById("btn-pdf").addEventListener("click", abrirPdf);
+zona.addEventListener("click", abrirPdf);
+inPdf.addEventListener("change", ev => { const f = [...(ev.target.files || [])]; if(f.length) procesar(f); });
+["dragenter","dragover"].forEach(e => zona.addEventListener(e, ev => {
+  ev.preventDefault(); zona.classList.add("sobre"); }));
+["dragleave","drop"].forEach(e => zona.addEventListener(e, ev => {
+  ev.preventDefault(); zona.classList.remove("sobre"); }));
+zona.addEventListener("drop", ev => {
+  const f = [...(ev.dataTransfer && ev.dataTransfer.files ? ev.dataTransfer.files : [])]
+    .filter(x => /\.pdf$/i.test(x.name) || x.type === "application/pdf");
+  if(f.length) procesar(f);
+});
 
 render();
 </script>
