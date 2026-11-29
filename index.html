@@ -53,6 +53,9 @@
   --display:"Trenda","Lexend",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  /* Ancho real de la ventana. 100vw incluye la barra de desplazamiento y haria
+     desbordar las franjas; el script lo corrige midiendo el documento. */
+  --vw:100vw;
   color-scheme:light;
 }
 
@@ -75,7 +78,7 @@ nav.er-nav a.cta-link:hover{background:var(--on-navy)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:31}
 @media (max-width:560px){nav.er-nav .tag{display:none}}
 
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:26px 64px;display:flex;flex-direction:column;gap:26px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px;display:flex;flex-direction:column;gap:26px}
 
 h1,h2{margin:0;text-wrap:balance;font-family:var(--display);font-weight:600;letter-spacing:0}
 h1{font-size:clamp(1.9rem,1.25rem + 2.9vw,3.25rem);line-height:1.07}
@@ -93,10 +96,16 @@ p{margin:0}
 
 /* ── el bloque de apertura ─────────────────────────────────────────── */
 header.top{display:flex;flex-direction:column;gap:20px}
+/* Las tres franjas oscuras salen de la columna de 1080 y llegan a los bordes de la
+   ventana; por dentro vuelven a alinear su contenido con esa misma columna. */
+.band,.hero,.cta{
+  margin-left:calc(50% - var(--vw)/2);margin-right:calc(50% - var(--vw)/2);
+  padding-left:max(16px,calc(var(--vw)/2 - 524px),env(safe-area-inset-left,0px));
+  padding-right:max(16px,calc(var(--vw)/2 - 524px),env(safe-area-inset-right,0px))}
 .band{background:
     radial-gradient(120% 150% at 82% -10%,rgba(0,238,236,.17) 0%,rgba(0,238,236,0) 55%),
     linear-gradient(142deg,#01103d 0%,#0a2062 58%,#0e3189 100%);
-  color:var(--on-band);border:0;border-radius:0;padding:46px 34px 40px;
+  color:var(--on-band);border:0;border-radius:0;padding-block:76px 66px;
   display:flex;flex-direction:column;gap:14px}
 .band .logo{display:none}            /* el logo vive en la barra de arriba */
 .band .eyebrow{color:var(--band-kicker)}
@@ -105,7 +114,7 @@ header.top{display:flex;flex-direction:column;gap:20px}
 header.top .lede{max-width:68ch;font-size:1rem;color:#3b3b3b}
 .band .sub{font-size:1.02rem;line-height:1.5;color:#cbdcff;max-width:54ch;margin-top:6px}
 .foot .marca{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;border-top:1px solid var(--line);padding-top:12px;color:var(--grey);font-size:.72rem}
-@media (max-width:560px){.band{padding:32px 20px 28px}}
+@media (max-width:560px){.band{padding-block:44px 38px}}
 
 /* ── paneles ───────────────────────────────────────────────────────── */
 section.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:0;
@@ -183,11 +192,17 @@ td input:hover,td select:hover{border-color:var(--line)}
 td input:focus,td select:focus{border-color:var(--blue);background:#fff}
 
 /* ── lector de facturas ────────────────────────────────────────────── */
-.lector{margin-top:12px;display:flex;flex-direction:column;gap:10px}
-.zona{border:1px dashed var(--muted);border-radius:0;padding:22px 16px;text-align:center;
+.lector{display:flex;flex-direction:column;gap:10px}
+.zona{border:1px dashed var(--muted);border-radius:0;padding:34px 18px;text-align:center;
   background:var(--surface-2);cursor:pointer;transition:border-color .15s,background .15s}
 .zona:hover,.zona.sobre{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 5%,transparent)}
-.zona b{display:block;font-weight:600;margin-bottom:3px;color:var(--ink)}
+.zona > b{display:block;font-weight:600;font-size:1.02rem;margin-bottom:5px;color:var(--ink)}
+.zona .xs b{color:var(--ink)}
+.zona .xs{display:block;max-width:60ch;margin:0 auto}
+.srcbar .alt{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+button.quiet{border-color:transparent;color:var(--muted);padding-left:4px;padding-right:4px;
+  text-decoration:underline;text-underline-offset:3px}
+button.quiet:hover{background:transparent;color:var(--navy)}
 .lector ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .lector li{font-size:.83rem}
 .lector .arch{font-family:var(--mono);font-size:.76rem;word-break:break-all}
@@ -206,7 +221,7 @@ td input:focus,td select:focus{border-color:var(--blue);background:#fff}
 .hero{background:
     radial-gradient(110% 160% at 88% -20%,rgba(0,238,236,.15) 0%,rgba(0,238,236,0) 58%),
     linear-gradient(142deg,#01103d 0%,#0a2062 62%,#0e3189 100%);
-  border:0;border-radius:0;padding:34px 28px;color:var(--on-navy);display:flex;flex-direction:column;gap:22px}
+  border:0;border-radius:0;padding-block:56px;color:var(--on-navy);display:flex;flex-direction:column;gap:22px}
 .hero .cap{font-family:var(--mono);font-size:.66rem;letter-spacing:.11em;text-transform:uppercase;color:var(--cyan);font-weight:500}
 .hero .mega{font-family:var(--mono);font-size:clamp(2.4rem,1.6rem + 4.2vw,4rem);font-weight:600;line-height:1;letter-spacing:-.035em}
 .hero .mega .u{font-size:.34em;font-weight:500;opacity:.72;letter-spacing:0;margin-left:.5em}
@@ -217,12 +232,16 @@ td input:focus,td select:focus{border-color:var(--blue);background:#fff}
 .hero .cmp .k{font-family:var(--mono);font-size:.63rem;text-transform:uppercase;letter-spacing:.09em;color:var(--dark-muted);font-weight:500}
 .hero .cmp .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1.24rem;font-weight:600;letter-spacing:-.02em}
 .hero .cmp .s{font-size:.73rem;color:var(--dark-muted)}
-@media (max-width:560px){.hero{padding:26px 18px}}
+@media (max-width:560px){.hero{padding-block:36px}}
 
 /* ── la llamada: bloque navy con filete cyan, como el cierre del sitio ─ */
-.cta{border:0;border-left:3px solid var(--cyan);border-radius:0;padding:30px 28px;
+.cta{border:0;border-radius:0;padding-block:56px;
   background:linear-gradient(142deg,#01103d 0%,#0a2062 100%);color:var(--on-navy);
   display:flex;flex-direction:column;gap:16px}
+/* El mismo filete cyan con el que abre el heroe. */
+.cta::before{content:"";display:block;width:78px;height:2px;background:var(--cyan);margin-bottom:4px}
+/* Dos franjas oscuras seguidas se tocan: la tira de fondo entre medio parece un error. */
+#hero:has(.hero) + .cta{margin-top:-26px}
 .cta h2{font-size:1.5rem;color:var(--on-navy)}
 .cta p{max-width:68ch;font-size:.94rem;color:var(--dark-muted)}
 .cta ul{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--dark-muted);max-width:68ch}
@@ -237,7 +256,7 @@ td input:focus,td select:focus{border-color:var(--blue);background:#fff}
 .cta .chip{color:var(--cyan);border-color:color-mix(in srgb,var(--cyan) 45%,transparent);background:transparent}
 .chip{font-family:var(--mono);font-size:.62rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--warn);
   background:transparent;border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);border-radius:0;padding:4px 9px;white-space:nowrap}
-@media (max-width:560px){.cta{padding:24px 18px}}
+@media (max-width:560px){.cta{padding-block:38px}}
 
 /* ── controles y lectura del umbral ────────────────────────────────── */
 .ctl{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end}
@@ -349,21 +368,21 @@ code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);border:
     <h2>Tus últimas doce facturas</h2>
     <p class="sm muted">Hace falta un año completo. El costo de la energía cambia mucho entre invierno y verano, así que con menos meses el resultado puede dar cualquier cosa según cuáles cargues.</p>
   </header>
-  <div class="srcbar">
-    <button class="primary" id="btn-ejemplo">Cargar un caso de ejemplo</button>
-    <button id="btn-vacio">Empezar en blanco</button>
-    <button class="primary" id="btn-pdf">Leer facturas en PDF</button>
-    <button id="btn-csv">Importar CSV</button>
-    <input type="file" id="file-csv" accept=".csv,text/csv" hidden>
-    <input type="file" id="file-pdf" accept="application/pdf,.pdf" multiple hidden>
-  </div>
-  <div class="lector" id="lector" hidden>
+  <div class="lector" id="lector">
     <div class="zona" id="pdf-zona">
       <b>Arrastrá acá tus facturas en PDF, o hacé clic para elegirlas</b>
       <span class="xs muted">Podés soltar las doce juntas. <b>Los archivos no salen de tu
       computadora:</b> se leen acá mismo, en el navegador, y no se suben a ningún servidor.</span>
     </div>
     <ul id="pdf-res"></ul>
+  </div>
+  <div class="srcbar">
+    <span class="alt">O si preferís</span>
+    <button id="btn-vacio">Cargar a mano</button>
+    <button id="btn-ejemplo">Ver un caso de ejemplo</button>
+    <button id="btn-csv" class="quiet">Importar un CSV</button>
+    <input type="file" id="file-csv" accept=".csv,text/csv" hidden>
+    <input type="file" id="file-pdf" accept="application/pdf,.pdf" multiple hidden>
   </div>
   <p class="xs muted" id="ayuda-campos"></p>
   <div class="scroller">
@@ -1857,7 +1876,6 @@ async function procesar(archivos){
 }
 
 function abrirPdf(){ caja.hidden = false; inPdf.value = ""; inPdf.click(); }
-document.getElementById("btn-pdf").addEventListener("click", abrirPdf);
 zona.addEventListener("click", abrirPdf);
 inPdf.addEventListener("change", ev => { const f = [...(ev.target.files || [])]; if(f.length) procesar(f); });
 ["dragenter","dragover"].forEach(e => zona.addEventListener(e, ev => {
@@ -1869,6 +1887,13 @@ zona.addEventListener("drop", ev => {
     .filter(x => /\.pdf$/i.test(x.name) || x.type === "application/pdf");
   if(f.length) procesar(f);
 });
+
+/* 100vw cuenta la barra de desplazamiento; clientWidth no. Sin esto las franjas
+   desbordarian unos pixeles a la derecha en los navegadores de escritorio. */
+const anchoReal = () => document.documentElement.style
+  .setProperty("--vw", document.documentElement.clientWidth + "px");
+anchoReal();
+addEventListener("resize", anchoReal);
 
 render();
 </script>
