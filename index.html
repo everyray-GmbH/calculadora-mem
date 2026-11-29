@@ -1601,23 +1601,110 @@ const LECTORES = {
       if(!mp) return {error: "no encontré el período de consumo"};
       const d1 = new Date(+mp[3], +mp[2] - 1, +mp[1]), d2 = new Date(+mp[6], +mp[5] - 1, +mp[4]);
       const o = {periodo: perPdf(+mp[5], mp[6]), dias: Math.round((d2 - d1) / 86400000)}, notas = {};
-      const mc = todo.match(/pot. cont .kw.\s*:?\s*([\d.]+)/);
-      if(mc) o.potContratada = nPdf(mc[1]);
-      // En el cuadro de consumos la cuarta columna numérica es el consumo del período.
+      // En el cuadro de consumos la cuarta columna numérica es el consumo del período; en el
+      // de liquidación la misma cantidad vuelve a aparecer dentro del texto del cargo. Son dos
+      // lecturas independientes, igual que en Edenor.
       const cuarta = re => { const v = filaNums(filas, re); return v && v.length >= 4 ? v[3] : null; };
-      o.kwhPico  = cuarta(/activa ?- ?pico/);
-      o.kwhResto = cuarta(/activa ?- ?resto/);
-      o.kwhValle = cuarta(/activa ?- ?valle/);
-      o.potRegFP = cuarta(/potencia ?- ?pico/);
-      const iva = todo.match(/iva responsable inscripto ([\d,]+) ?%/);
-      const mun = todo.match(/contr. municipal .([\d,]+) ?%./);
-      const a = (iva ? parseFloat(iva[1].replace(",", ".")) : 0) + (mun ? parseFloat(mun[1].replace(",", ".")) : 0);
+      // norm() reemplaza paréntesis, asteriscos y signos $ por espacios, así que el cargo
+      // "Energia activa pico (3.600 kWh * 116,538 $/kWh)" llega como "... pico 3.600 kwh ...".
+      const cargo = re => { const m = todo.match(re); return m ? nPdf(m[1]) : null; };
+      const par = (clave, a, b, tol) => {
+        const r = cruzar(a, b, tol, estricto);
+        if(r.v !== null) o[clave] = r.v;
+        if(r.nota) notas[clave] = r.nota;
+      };
+      par("kwhPico",  cuarta(/activa ?- ?pico/),  cargo(/energia activa pico ([\d.]+) kwh/),  2);
+      par("kwhResto", cuarta(/activa ?- ?resto/), cargo(/energia activa resto ([\d.]+) kwh/), 2);
+      par("kwhValle", cuarta(/activa ?- ?valle/), cargo(/energia activa valle ([\d.]+) kwh/), 2);
+      par("potRegFP", cuarta(/potencia ?- ?pico/), cargo(/consumo potencia pico ([\d.]+) kw/), 1);
+      par("potContratada", cargo(/pot\. cont[^\d]{1,8}([\d.]+)/), cargo(/uso de red ([\d.]+) kw/), 1);
+
+      // El total no tiene rótulo en esta factura. Se lo reconstruye desde el neto gravado y las
+      // alícuotas, y se lo compara contra el importe impreso, que aparece dos veces solo.
+      const pct = re => { const m = todo.match(re); return m ? parseFloat(m[1].replace(",", ".")) : 0; };
+      const a = pct(/iva responsable inscripto (\d{1,2},\d{1,2})\b/)
+              + pct(/contr\. municipal +(\d{1,2},\d{1,3})\b/);
       if(a > 0) o.ali = Math.round(a * 1000) / 1000;
       const neto = todo.match(/importe neto gravado ([\d.]+,\d{2})/);
-      if(neto && a > 0) o.totalARS = Math.round(nPdf(neto[1]) * (1 + a / 100) * 100) / 100;
-      else notas.totalARS = "no encontré el importe neto gravado";
-      for(const k of ["kwhPico","kwhResto","kwhValle","potRegFP"])
-        if(o[k] === null){ delete o[k]; notas[k] = "no lo encontré"; }
+      const calc = (neto && a > 0) ? Math.round(nPdf(neto[1]) * (1 + a / 100) * 100) / 100 : null;
+      const sueltos = {};
+      for(const f of filas){
+        if(f.c.length !== 1) continue;
+        const v = nPdf(f.c[0].s);
+        if(v !== null && /,\d{2}$/.test(f.c[0].s.trim()) && v > 1000) sueltos[v] = (sueltos[v] || 0) + 1;
+      }
+      const rep = Object.keys(sueltos).filter(k => sueltos[k] >= 2).map(Number);
+      par("totalARS", calc, rep.length ? Math.max.apply(null, rep) : null, 1);
+      return {fila: o, notas};
+    }
+  },
+
+  /* EDESUR escribe los números al revés que Edenor: la coma separa los miles y el punto los
+     decimales. Y cada cantidad aparece una sola vez, así que la segunda lectura no existe.
+     En su lugar se usa algo mejor: la factura imprime, en la misma fila, los precios unitarios
+     de las dos vigencias con sus días, la cantidad y el importe. Si la cantidad leída no
+     reproduce el importe impreso, está mal leída y se descarta. Un OCR que cambie un dígito
+     no puede pasar este control, mientras que una segunda lectura del mismo renglón sí. */
+  edesur: {
+    marca: /EDESUR|Distribuidora\s+de\s+Energ.a\s+Sur/i,
+    leer(filas, estricto){
+      const todo = filas.map(normF).join("\n");
+      const nUs = s => {
+        const t = String(s).replace(/[\s$]/g, "");
+        return /^-?[\d,]*\d(?:\.\d+)?$/.test(t) ? parseFloat(t.replace(/,/g, "")) : null;
+      };
+      // El período de liquidación son dos fechas; la posterior cierra el mes facturado.
+      const fe = (todo.match(/per.odo de liquidaci.n[\s\S]{0,120}/) || [""])[0]
+        .match(/\d{2}\/\d{2}\/\d{4}/g) || todo.match(/\d{2}\/\d{2}\/\d{4}/g) || [];
+      const ms = fe.map(f => f.split("/")).map(p => new Date(+p[2], +p[1] - 1, +p[0]));
+      if(!ms.length) return {error: "no encontré el período de liquidación"};
+      const fin = new Date(Math.max.apply(null, ms));
+      const o = {periodo: perPdf(fin.getMonth() + 1, fin.getFullYear())}, notas = {};
+
+      const dosV = /(\d{1,2}) ([\d,]+\.\d+) (\d{1,2}) ([\d,]+\.\d+) ([\d,]+\.\d+)(?: [a-z]{1,5})? ([\d,]+\.\d{2})$/;
+      const unaV = /(\d{1,2}) ([\d,]+\.\d+) ([\d,]+\.\d+)(?: [a-z]{1,5})? ([\d,]+\.\d{2})$/;
+      const concepto = re => {
+        const i = buscarF(filas, re);
+        if(i < 0) return null;
+        const t = normF(filas[i]);
+        let q, p, imp, m = t.match(dosV);
+        if(m){
+          const d1 = +m[1], d2 = +m[3];
+          if(d1 + d2 <= 0) return null;
+          p = (d1 * nUs(m[2]) + d2 * nUs(m[4])) / (d1 + d2);
+          q = nUs(m[5]); imp = nUs(m[6]);
+        } else {
+          m = t.match(unaV);
+          if(!m) return null;
+          p = nUs(m[2]); q = nUs(m[3]); imp = nUs(m[4]);
+        }
+        if(q === null || imp === null || !isFinite(p)) return null;
+        // El importe impreso es el testigo: si la cantidad no lo reproduce, no se usa.
+        if(!(imp > 0) || Math.abs(q * p - imp) > Math.max(1, imp * 0.002)) return null;
+        return q;
+      };
+      const campo = (clave, re) => {
+        const v = concepto(re);
+        if(v === null) notas[clave] = "no pude confirmarlo contra el importe de la factura";
+        else o[clave] = v;
+      };
+      campo("kwhPico",       /energ\.? ?hrs\.? ?punta/);
+      campo("kwhValle",      /energ\.? ?hrs\.? ?valle/);
+      campo("kwhResto",      /energ\.? ?hrs\.? ?restantes/);
+      campo("potContratada", /cap\.? ?sum\.? ?conv/);
+      campo("potRegFP",      /cap\.? ?sum\.? ?adquirida/);
+
+      // El total se controla rearmándolo: cargos netos + impuestos + tasa municipal.
+      const uno = re => { const m = todo.match(re); return m ? nUs(m[1]) : null; };
+      const net = uno(/subtotal cargos netos del mes ([\d,]+\.\d{2})/);
+      const impu = uno(/subtotal contribuciones e impuestos ([\d,]+\.\d{2})/);
+      const tasa = uno(/tasa mun[^\n]{0,40}?([\d,]+\.\d{2})/) || 0;
+      const suma = (net !== null && impu !== null) ? Math.round((net + impu + tasa) * 100) / 100 : null;
+      const impreso = uno(/total a pagar hasta(?: el)?[^\n]{0,24}?([\d,]+\.\d{2})/)
+                   || uno(/subtotal cargos del mes ([\d,]+\.\d{2})/);
+      const rt = cruzar(suma, impreso, 1, estricto);
+      if(rt.v !== null) o.totalARS = rt.v;
+      if(rt.nota) notas.totalARS = rt.nota;
       return {fila: o, notas};
     }
   }
