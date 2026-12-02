@@ -609,7 +609,7 @@ es a quién le pagás la energía, y que ese precio deja de fijarlo el Estado pa
 
 <section class="cta" id="cta" hidden>
   <h2>Esto es solo la mitad del ahorro</h2>
-  <p>El cálculo de arriba mira una sola cosa: cambiar de régimen. En casi todos los casos que analizamos había más plata en lugares que esta página todavía no mira.</p>
+  <p>Esta página mira una sola cosa: cambiar de régimen. En casi todos los casos que analizamos había más plata en lugares que ella todavía no mira.</p>
   <ul>
     <li><strong>Potencia contratada.</strong> En dos locales de Tucumán valía seis veces más que pasar al MEM.</li>
     <li><strong>Factor de potencia.</strong> Si la tangente φ supera el límite, hay recargo todos los meses. Se corrige con capacitores.</li>
@@ -1475,7 +1475,7 @@ function correoRapido(E, kw, ars, kwh){
   const d = DIST[distKey], L = [];
   L.push("Hola, usé el comparador en mem.everyray.com y me gustaría ver el número exacto.");
   L.push("");
-  L.push("Distribuidora: " + (d ? d.n : "—"));
+  L.push("Distribuidora: " + (d ? d.nombre + " — " + d.prov : "—"));
   if(kw > 0)  L.push("Potencia contratada: " + nf(kw) + " kW");
   if(ars > 0) L.push("Factura del mes: $" + nf(ars));
   if(kwh > 0) L.push("Consumo del mes: " + nf(kwh) + " kWh");
@@ -1492,8 +1492,6 @@ function correoRapido(E, kw, ars, kwh){
 
 function renderRapido(){
   pintarRapido();
-  if(via === "rapida")
-    document.getElementById("cta").hidden = !document.querySelector("#hero-rapido .mega");
 }
 
 function pintarRapido(){
@@ -1604,12 +1602,10 @@ function pintarVia(){
       document.getElementById(id).hidden = true;
     document.getElementById("hero").innerHTML = "";
   }
-  /* El bloque de contacto cierra los dos caminos, así que se muestra en cuanto hay un
-     resultado, sea el rango o el número exacto. En el camino exacto ya lo decidió
-     pintarResultado; acá solo se resuelve el rápido. */
-  const cta = document.getElementById("cta");
-  if(via === "rapida") cta.hidden = !document.querySelector("#hero-rapido .mega");
-  else if(via !== "exacta") cta.hidden = true;
+  /* El cierre está siempre: es el pie de la página, no el premio por haber cargado
+     datos. Quien se va sin usar la calculadora igual tiene que ver quién está
+     detrás y cómo escribirles. */
+  document.getElementById("cta").hidden = false;
 }
 
 function elegirVia(v){
