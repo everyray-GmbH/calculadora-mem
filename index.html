@@ -139,7 +139,11 @@ section.card[data-n]::before{content:attr(data-n);position:absolute;top:42px;
 .pickrow label{flex:1 1 300px;min-width:0}
 .pickrow select{font-family:var(--sans);font-size:.95rem;padding:11px 12px;border:1px solid var(--line);
   border-radius:0;background:var(--surface-2);color:var(--ink);width:100%}
-.pickrow select:hover{border-color:var(--navy)}
+.pickrow select:hover,.pickrow input:hover{border-color:var(--navy)}
+.pickrow input{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.95rem;
+  padding:11px 12px;border:1px solid var(--line);border-radius:0;background:var(--surface-2);color:var(--ink);width:100%}
+.pickrow input::placeholder{color:var(--grey)}
+.hero .btnrow{margin-top:2px}
 
 /* Las etiquetas del sitio son cajas rectas con borde fino, no píldoras. */
 .badge{display:inline-flex;align-items:center;gap:7px;border-radius:0;padding:5px 11px;font-family:var(--mono);
@@ -244,8 +248,6 @@ button.quiet:hover{background:transparent;color:var(--navy)}
   display:flex;flex-direction:column;gap:16px}
 /* El mismo filete cyan con el que abre el heroe. */
 .cta::before{content:"";display:block;width:78px;height:2px;background:var(--cyan);margin-bottom:4px}
-/* Dos franjas oscuras seguidas se tocan: la tira de fondo entre medio parece un error. */
-#hero:has(.hero) + .cta{margin-top:-26px}
 .cta h2{font-size:1.5rem;color:var(--on-navy)}
 .cta p{max-width:68ch;font-size:.94rem;color:var(--dark-muted)}
 .cta ul{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--dark-muted);max-width:68ch}
@@ -318,7 +320,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);border:
 <nav class="er-nav"><div class="in">
   <img class="logo" src="data:image/png;base64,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" alt="everyray" width="712" height="200">
   <span class="sep"></span>
-  <span class="tag">Comparador GUDI · GUME</span>
+  <span class="tag">Calculadora de ahorro</span>
   <a class="cta-link" href="#cta">Hablemos</a>
 </div></nav>
 
@@ -326,7 +328,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);border:
 
 <header class="top">
   <div class="band">
-    <span class="eyebrow">Comparador GUDI · GUME</span>
+    <span class="eyebrow">Energía al precio mayorista</span>
     <h1>¿Cuánto podrías ahorrar pasando a comprar tu energía eléctrica <span class="hl">en el MEM?</span></h1>
     <div class="rule"></div>
     <p class="sub">Cargá tus últimas doce facturas y la página estima cuánto cambiaría tu costo. Son tres minutos y no hace falta saber nada del mercado.</p>
@@ -371,9 +373,37 @@ code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);border:
 
 <div class="stack" id="avisos"></div>
 
-<section class="card" id="card-fact" data-n="2" hidden>
+<section class="card" id="card-rapido" data-n="2" hidden>
   <header>
     <span class="step">Paso 2</span>
+    <h2>Agarrá una factura y copiá tres números</h2>
+    <p class="sm muted">Con una sola factura ya se puede acotar el ahorro. Los tres números están
+    en la primera hoja. El número exacto sale de las doce, y ese es el paso que sigue.</p>
+  </header>
+  <div class="pickrow">
+    <label>Total de la factura, en pesos
+      <input type="text" id="r-ars" inputmode="decimal" placeholder="52.845.450"></label>
+    <label>Consumo del mes, en kWh
+      <input type="text" id="r-kwh" inputmode="decimal" placeholder="243.667"></label>
+    <label>Potencia contratada, en kW
+      <input type="text" id="r-kw" inputmode="decimal" placeholder="600"></label>
+  </div>
+  <div class="pickrow">
+    <label>¿Cuándo consumís? Afina el rango, pero podés saltearlo
+      <select id="r-forma">
+        <option value="">No estoy seguro</option>
+        <option value="dia">De día, horario comercial</option>
+        <option value="continuo">Todo el día o a tres turnos</option>
+        <option value="noche">Sobre todo de noche</option>
+      </select></label>
+  </div>
+  <div class="stack" id="r-avisos"></div>
+</section>
+<div id="hero-rapido"></div>
+
+<section class="card" id="card-fact" data-n="3" hidden>
+  <header>
+    <span class="step">Paso 3</span>
     <h2>Tus últimas doce facturas</h2>
     <p class="sm muted">Hace falta un año completo. El costo de la energía cambia mucho entre invierno y verano, así que con menos meses el resultado puede dar cualquier cosa según cuáles cargues.</p>
   </header>
@@ -420,9 +450,9 @@ code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);border:
   </div>
 </section>
 
-<section class="card" id="card-mes" data-n="3" hidden>
+<section class="card" id="card-mes" data-n="4" hidden>
   <header>
-    <span class="step">Paso 3</span>
+    <span class="step">Paso 4</span>
     <h2>Mes a mes: qué es lo que realmente comprás</h2>
     <p class="sm muted" id="mes-sub"></p>
   </header>
@@ -435,7 +465,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);border:
   <div class="stack" id="fuera"></div>
 </section>
 
-<section class="card" id="card-tec" data-n="4" hidden>
+<section class="card" id="card-tec" data-n="5" hidden>
   <header>
     <span class="step">El detalle</span>
     <h2>El precio al que te daría lo mismo</h2>
@@ -486,9 +516,10 @@ code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);border:
 </section>
 
 <section class="card" id="card-limit" hidden>
-  <header><h2>Antes de decidir</h2></header>
+  <header><h2>Lo que esta cuenta no puede ver</h2>
+    <p class="sm muted">Siete cosas deciden si un contrato cierra de verdad, y ninguna sale de una factura. Son las que miramos nosotros cuando armamos el informe.</p></header>
   <details open>
-    <summary>Lo que este cálculo no incluye</summary>
+    <summary>Las siete</summary>
     <div class="body">
       <ol>
         <li><strong>Los costos de hacer el cambio.</strong> Alta como agente del MEM, garantías, medición habilitada por CAMMESA, y comercializador o gestión propia del despacho. El campo de arriba los mete en la cuenta, pero el valor real hay que cotizarlo.</li>
@@ -1163,10 +1194,191 @@ function ejemploDe(j){
   return EJEMPLOS[j] ? EJEMPLOS[j]().map(o=>({...o})) : vacio(j);
 }
 
+/* ══════════════ estimación con una sola factura ══════════════
+   El cálculo exacto necesita doce facturas, y eso es mucho pedirle a alguien que recién
+   llega. Con una sola factura —tres números que están impresos en la primera hoja— ya se
+   puede acotar el ahorro. No se devuelve un número sino un rango, porque con un mes no se
+   sabe ni cómo se reparte el consumo entre las bandas horarias ni cuánto varía el año. */
+
+// La cotización de cada período, la misma serie que usan los casos de ejemplo.
+const FX = {"sep-25":1401.07, "oct-25":1435.09, "nov-25":1428.15, "dic-25":1447.95,
+            "ene-26":1448.95, "feb-26":1408.39, "mar-26":1395.95, "abr-26":1382.18,
+            "may-26":1397.71, "jun-26":1450.88, "jul-26":1486.00, "ago-26":1494.73};
+
+/* Cómo se reparte la energía entre punta (18 a 23), valle (23 a 5) y resto.
+   Un consumo plano las 24 horas da 5/24, 13/24 y 6/24, y las facturas reales que
+   verificamos se le parecen bastante. Las otras dos formas son los extremos razonables. */
+const FORMAS = [
+  {k:"dia",      et:"De día, horario comercial",   s:[0.17, 0.76, 0.07]},
+  {k:"continuo", et:"Todo el día o a tres turnos", s:[5/24, 13/24, 6/24]},
+  {k:"noche",    et:"Sobre todo de noche",         s:[0.12, 0.45, 0.43]}
+];
+
+/* Una factura no dice cómo se mueve el consumo a lo largo del año, y eso importa porque el
+   precio del MEM sube justo en los meses de más demanda. Se prueban los tres casos: parejo,
+   con pico de verano y con pico de invierno. Los doce factores se normalizan a promedio 1
+   para que el consumo anual siga siendo doce veces el mes que copió el visitante. */
+const ESTACIONES = {              //  sep oct nov dic ene feb mar abr may jun jul ago
+  pareja:   [1,1,1,1,1,1,1,1,1,1,1,1],
+  verano:   [.85,.90,1.05,1.30,1.35,1.25,1.05,.90,.85,.80,.80,.82],
+  invierno: [.88,.85,.85,.85,.88,.92,1.00,1.10,1.25,1.35,1.30,1.20]
+};
+const normalizar = a => { const m = a.reduce((x,y)=>x+y,0)/a.length; return a.map(v=>v/m); };
+
+// Piso y techo de la categoría Gran Usuario Menor, en kW de potencia demandada.
+const GUME_MIN = 30, GUME_MAX = 2000;
+
+function estimar(j, cat, arsMes, kwhMes, kwContr, precio, formaK){
+  const ps = periodos(j);
+  if(ps.length < 2 || !(arsMes > 0) || !(kwhMes > 0) || !(kwContr > 0)) return null;
+  const formas = formaK ? FORMAS.filter(f => f.k === formaK) : FORMAS;
+  const imp = impActivo(j), corridas = [];
+
+  for(const f of formas){
+    // La potencia registrada no se conoce: se prueba entre el 85% y el 100% de la contratada.
+    for(const frac of [0.85, 1]){
+     for(const est of Object.keys(ESTACIONES)){
+      const ciclo = normalizar(ESTACIONES[est].slice(0, ps.length));
+      const base = ps.map((p,i) => ({
+        periodo:p,
+        kwhPico: kwhMes*f.s[0]*ciclo[i], kwhResto: kwhMes*f.s[1]*ciclo[i],
+        kwhValle:kwhMes*f.s[2]*ciclo[i],
+        potContratada:kwContr, potContratadaFP:kwContr,
+        potRegFP:kwContr*frac, potRegPico:kwContr*frac,
+        dias:30, totalARS:0, fx:FX[p] || 1400
+      }));
+      /* Qué costaría ese mismo consumo con el cuadro de cada período. Sirve para repartir
+         la factura de hoy hacia los meses anteriores sin inventar una tasa de inflación:
+         si en marzo la tarifa era un 20% más barata, la factura de marzo también lo era. */
+      const idx = base.map(m => {
+        const r = analizarMes(m, j, cat, imp);
+        return r ? r.tarifarioConImp : null;
+      });
+      if(idx.some(v => !(v > 0))) continue;
+      /* Se ancla al promedio y no al último mes: la factura que copió el visitante es la de
+         un mes cualquiera, así que los doce meses juntos tienen que sumar doce veces esa
+         factura. Anclar al último achicaba el año entero al nivel de precios más alto. */
+      const med = idx.reduce((x,y)=>x+y, 0)/idx.length;
+      const R = analizar(base.map((m,i) => ({...m, totalARS: arsMes*idx[i]/med})),
+                         j, cat, imp, 0);
+      if(R.listo) corridas.push(R);
+     }
+    }
+  }
+  if(!corridas.length) return null;
+
+  const esc = corridas.map(R => R.esc(precio));
+  const lo = a => Math.min.apply(null, a), hi = a => Math.max.apply(null, a);
+  return {
+    ahorro:[lo(esc.map(e=>e.ahorroAnual)), hi(esc.map(e=>e.ahorroAnual))],
+    pct:   [lo(esc.map(e=>e.pct)),         hi(esc.map(e=>e.pct))],
+    umbral:[lo(corridas.map(R=>R.umbral)), hi(corridas.map(R=>R.umbral))],
+    gudi:  corridas.reduce((a,R)=>a+R.anual.gudi, 0)/corridas.length,
+    mwh:   kwhMes*12/1000,
+    monomico: corridas.reduce((a,R)=>a+R.monomico, 0)/corridas.length
+  };
+}
+
+/* ── lo que ve el visitante ─────────────────────────────────────────── */
+function valRapido(id){ return parseNum(document.getElementById(id).value); }
+
+function correoRapido(E, kw, ars, kwh){
+  const d = DIST[distKey], L = [];
+  L.push("Hola, usé el comparador en mem.everyray.com y me gustaría ver el número exacto.");
+  L.push("");
+  L.push("Distribuidora: " + (d ? d.n : "—"));
+  if(kw > 0)  L.push("Potencia contratada: " + nf(kw) + " kW");
+  if(ars > 0) L.push("Factura del mes: $" + nf(ars));
+  if(kwh > 0) L.push("Consumo del mes: " + nf(kwh) + " kWh");
+  if(E) L.push("Ahorro estimado por la página: entre " + nf(E.ahorro[0]) +
+               " y " + nf(E.ahorro[1]) + " USD por año.");
+  L.push("");
+  L.push("Mi nombre es:");
+  L.push("Mi empresa es:");
+  L.push("Me pueden llamar al:");
+  return "mailto:camila.mackinnon@everyray.com" +
+         "?subject=" + encodeURIComponent("Comparador MEM — quiero el número exacto") +
+         "&body=" + encodeURIComponent(L.join("\n"));
+}
+
+function renderRapido(){
+  const j = motorActivo();
+  const sec = document.getElementById("card-rapido");
+  const caja = document.getElementById("hero-rapido");
+  sec.hidden = !j;
+  if(!j){ caja.innerHTML = ""; return; }
+
+  const ars = valRapido("r-ars"), kwh = valRapido("r-kwh"), kw = valRapido("r-kw");
+  const formaK = document.getElementById("r-forma").value;
+  const avisos = [];
+
+  // El tamaño decide antes que ninguna otra cosa si este camino existe para el visitante.
+  if(kw > 0 && kw < GUME_MIN)
+    avisos.push(["bad", "<b>Con " + nf(kw) + " kW este camino no está disponible.</b> Para comprar " +
+      "en el mercado mayorista hay que llegar a " + GUME_MIN + " kW de potencia demandada. En un " +
+      "suministro de este tamaño lo que sí suele dejar plata es revisar la potencia contratada y " +
+      "el factor de potencia: son dos cosas que se corrigen sin cambiar de régimen. Escribinos y lo miramos."]);
+  if(kw > GUME_MAX)
+    avisos.push(["warn", "<b>Con " + nf(kw) + " kW no entrarías como Gran Usuario Menor sino como Mayor.</b> " +
+      "El techo del GUME son " + nf(GUME_MAX) + " kW. Como GUMA el contrato tiene que cubrir al menos la " +
+      "mitad de tu demanda y el resto lo comprás al precio del día. El ahorro suele ser mayor que el que " +
+      "estima esta página, y el trámite más exigente."]);
+
+  const E = (ars > 0 && kwh > 0 && kw >= GUME_MIN)
+    ? estimar(j, catKey, ars, kwh, kw, precio, formaK) : null;
+
+  if(ars > 0 && kwh > 0 && kw > 0){
+    const horas = kwh/kw;   // horas de uso de la potencia contratada en el mes
+    if(horas > 730)
+      avisos.push(["warn", "<b>Los kWh no cierran con los kW.</b> Con " + nf(kw) + " kW contratados " +
+        "no se pueden consumir " + nf(kwh) + " kWh en un mes: el máximo teórico son " + nf(kw*730) +
+        ". Revisá si el consumo que copiaste es del mes o del año."]);
+    else if(horas < 60)
+      avisos.push(["warn", "<b>Usás muy poco de la potencia que contratás.</b> " + nf(horas) + " horas " +
+        "equivalentes en el mes sobre 730 posibles. Antes del MEM, lo primero es bajar la potencia contratada."]);
+  }
+
+  document.getElementById("r-avisos").innerHTML =
+    avisos.map(o => `<div class="flag ${o[0]}"><span class="dot"></span><div>${o[1]}</div></div>`).join("");
+
+  if(!E){ caja.innerHTML = ""; return; }
+
+  const unRango = E.ahorro[0] > 0 && E.ahorro[1] > 0;
+  const cabeza = unRango
+    ? `${nf(E.ahorro[0])} <span class="u">a</span> ${nf(E.ahorro[1])}`
+    : `${nf(E.ahorro[1])}`;
+  const bajada = unRango
+    ? `Entre ${pc(E.pct[0])} y ${pc(E.pct[1])} de lo que pagás hoy por la electricidad.`
+    : `Con tu consumo, a este precio de contrato el cambio no se paga solo.`;
+
+  caja.innerHTML = `
+<section class="hero">
+  <div>
+    <span class="cap">Ahorro estimado · una factura</span>
+    <div class="mega">${cabeza}<span class="u">USD por año</span></div>
+  </div>
+  <div class="second">${bajada}</div>
+  <div class="cmp">
+    <div><span class="k">Lo que pagás hoy</span><span class="v">${nf(E.gudi)}</span><span class="s">USD por año</span></div>
+    <div><span class="k">Tu consumo</span><span class="v">${nf(E.mwh)}</span><span class="s">MWh por año</span></div>
+    <div><span class="k">Precio de indiferencia</span><span class="v">${nf(E.umbral[0])} a ${nf(E.umbral[1])}</span><span class="s">USD/MWh · si conseguís un contrato por debajo, conviene</span></div>
+  </div>
+  <div class="note">Es un rango y no un número porque con una sola factura no sabemos cómo se
+    reparte tu consumo entre el día y la noche, ni cuánto cambia a lo largo del año. El cálculo
+    usa el cuadro tarifario real de tu distribuidora y un contrato a ${nf(precio)} USD/MWh.
+    <b>Con tus doce facturas el número deja de ser un rango</b>, y además aparece todo lo que
+    hoy estás pagando de más sin saberlo.</div>
+  <div class="btnrow">
+    <a class="hablemos" href="${correoRapido(E, kw, ars, kwh)}">Quiero el número exacto</a>
+  </div>
+</section>`;
+}
+
 function render(){
   pintarSelector();
   pintarCategorias();
   pintarDistribuidora();
+  renderRapido();
   const j = motorActivo();
   if(!j) return;
   pintarTabla();
@@ -1865,6 +2077,9 @@ zona.addEventListener("drop", ev => {
 
 /* 100vw cuenta la barra de desplazamiento; clientWidth no. Sin esto las franjas
    desbordarian unos pixeles a la derecha en los navegadores de escritorio. */
+for(const id of ["r-ars","r-kwh","r-kw","r-forma"])
+  document.getElementById(id).addEventListener("input", renderRapido);
+
 const anchoReal = () => document.documentElement.style
   .setProperty("--vw", document.documentElement.clientWidth + "px");
 anchoReal();
