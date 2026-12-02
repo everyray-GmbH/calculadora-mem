@@ -116,9 +116,14 @@ header.top .lede{margin-block:46px 0}
   margin-left:calc(50% - var(--vw)/2);margin-right:calc(50% - var(--vw)/2);
   padding-left:max(16px,calc(var(--vw)/2 - 524px),env(safe-area-inset-left,0px));
   padding-right:max(16px,calc(var(--vw)/2 - 524px),env(safe-area-inset-right,0px))}
+/* La foto va debajo de los degradés, que son casi opacos: la imagen aporta textura,
+   no protagonismo, y el texto blanco tiene que leerse igual. El navy queda de último
+   recurso, asi que si la imagen no carga la franja se ve como antes. */
 .band{background:
-    radial-gradient(120% 150% at 82% -10%,rgba(0,238,236,.17) 0%,rgba(0,238,236,0) 55%),
-    linear-gradient(142deg,#01103d 0%,#0a2062 58%,#0e3189 100%);
+    radial-gradient(120% 150% at 82% -10%,rgba(0,238,236,.16) 0%,rgba(0,238,236,0) 55%),
+    linear-gradient(142deg,rgba(1,16,61,.96) 0%,rgba(10,32,98,.92) 58%,rgba(14,49,137,.86) 100%),
+    url("https://cdn.prod.website-files.com/6a1ec9a260c30e2217190960/6abd0252ed3466caf8ea46ed_hilton-pilar-1600.jpg") center/cover no-repeat,
+    #01103d;
   color:var(--on-band);border:0;border-radius:0;padding-block:76px 66px;
   display:flex;flex-direction:column;gap:14px}
 .band .logo{display:none}            /* el logo vive en la barra de arriba */
@@ -280,6 +285,15 @@ button.quiet:hover{background:transparent;color:var(--navy)}
 .cta ul{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--dark-muted);max-width:68ch}
 .cta ul strong{color:var(--on-navy);font-weight:600}
 .cta ul::marker,.cta li::marker{color:var(--cyan)}
+/* Una cara con nombre al lado del botón convierte mejor que una casilla sola. */
+.firma{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.firma .retrato{width:84px;height:84px;object-fit:cover;object-position:center top;
+  flex:0 0 auto;border:1px solid var(--dark-line);display:block}
+.firma .quien{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 260px}
+.firma .quien b{font-family:var(--display);font-weight:600;font-size:1.06rem;color:var(--on-navy)}
+.firma .quien .rol{font-family:var(--mono);font-size:.63rem;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--cyan)}
+.firma .quien p{font-size:.9rem;color:var(--dark-muted);max-width:52ch;margin-top:3px}
 .mailbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:0;padding:13px 15px}
 .mailbox .addr{font-family:var(--mono);font-size:.88rem;font-weight:500;user-select:all;word-break:break-all}
 /* Es un enlace, no un boton, para que abra el correo del visitante. */
@@ -601,6 +615,15 @@ es a quién le pagás la energía, y que ese precio deja de fijarlo el Estado pa
     <li><strong>La negociación del contrato y el trámite de alta</strong> ante la Secretaría de Energía y CAMMESA.</li>
   </ul>
   <p>Escribinos y armamos el informe completo con tus facturas reales.</p>
+  <div class="firma">
+    <img class="retrato" src="https://cdn.prod.website-files.com/6a1ec9a260c30e2217190960/6a8d9957c2deecfdd621c80c_WhatsApp%20Image%202026-08-25%20at%2010.31.52.jpeg" alt="Camila Mackinnon" width="84" height="84" loading="lazy">
+    <div class="quien">
+      <b>Camila Mackinnon</b>
+      <span class="rol">everyray · Buenos Aires</span>
+      <p>Te contesto yo. Miramos tus facturas juntas, te digo con números si el cambio
+      conviene en tu caso, y si no conviene también te lo digo.</p>
+    </div>
+  </div>
   <div class="mailbox">
     <a class="hablemos" href="mailto:camila.mackinnon@everyray.com?subject=Comparador%20GUDI%20vs%20GUME">Hablemos</a>
     <span class="addr" id="mail-addr">camila.mackinnon@everyray.com</span>
@@ -1461,6 +1484,12 @@ function correoRapido(E, kw, ars, kwh){
 }
 
 function renderRapido(){
+  pintarRapido();
+  if(via === "rapida")
+    document.getElementById("cta").hidden = !document.querySelector("#hero-rapido .mega");
+}
+
+function pintarRapido(){
   const j = motorActivo();
   const sec = document.getElementById("card-rapido");
   const caja = document.getElementById("hero-rapido");
@@ -1501,6 +1530,8 @@ function renderRapido(){
   document.getElementById("r-avisos").innerHTML =
     avisos.map(o => `<div class="flag ${o[0]}"><span class="dot"></span><div>${o[1]}</div></div>`).join("");
 
+  const corr = document.querySelector("#cta .hablemos");
+  if(corr) corr.href = correoRapido(E, kw, ars, kwh);
   if(!E){ caja.innerHTML = ""; return; }
 
   const unRango = E.ahorro[0] > 0 && E.ahorro[1] > 0;
@@ -1529,8 +1560,7 @@ function renderRapido(){
     <b>Con tus doce facturas el número deja de ser un rango</b>, y además aparece todo lo que
     hoy estás pagando de más sin saberlo.</div>
   <div class="btnrow">
-    <a class="hablemos" href="${correoRapido(E, kw, ars, kwh)}">Hablemos</a>
-    <button class="volver" data-via="exacta">Prefiero cargar mis doce facturas</button>
+    <button class="volver" data-via="exacta">Prefiero cargar mis doce facturas y tener el número exacto</button>
   </div>
 </section>`;
 }
@@ -1566,8 +1596,13 @@ function pintarVia(){
     for(const id of ["card-fact","card-mes","card-tec","card-limit"])
       document.getElementById(id).hidden = true;
     document.getElementById("hero").innerHTML = "";
-    document.getElementById("cta").hidden = true;
   }
+  /* El bloque de contacto cierra los dos caminos, así que se muestra en cuanto hay un
+     resultado, sea el rango o el número exacto. En el camino exacto ya lo decidió
+     pintarResultado; acá solo se resuelve el rápido. */
+  const cta = document.getElementById("cta");
+  if(via === "rapida") cta.hidden = !document.querySelector("#hero-rapido .mega");
+  else if(via !== "exacta") cta.hidden = true;
 }
 
 function elegirVia(v){
@@ -2282,6 +2317,15 @@ document.addEventListener("click", ev => {
 
 for(const id of ["r-ars","r-kwh","r-kw","r-forma"])
   document.getElementById(id).addEventListener("input", renderRapido);
+
+const retrato = document.querySelector(".firma .retrato");
+if(retrato){
+  // El error puede haber ocurrido antes de que corriera este script, así que además
+  // se revisa el estado: una imagen terminada y sin ancho es una imagen que falló.
+  const fuera = () => retrato.remove();
+  retrato.addEventListener("error", fuera);
+  if(retrato.complete && retrato.naturalWidth === 0) fuera();
+}
 
 const anchoReal = () => document.documentElement.style
   .setProperty("--vw", document.documentElement.clientWidth + "px");
