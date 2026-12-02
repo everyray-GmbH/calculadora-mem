@@ -525,7 +525,7 @@ es a quién le pagás la energía, y que ese precio deja de fijarlo el Estado pa
   <header>
     <span class="step">Paso 2</span>
     <h2>¿Con cuánto material contás?</h2>
-    <p class="sm muted">Los dos caminos usan el mismo motor y el mismo cuadro tarifario de tu
+    <p class="sm muted">Los tres caminos usan el mismo motor y el mismo cuadro tarifario de tu
     distribuidora. Lo que cambia es cuánto te pide y cuánto te devuelve.</p>
   </header>
   <div class="vias">
@@ -534,6 +534,12 @@ es a quién le pagás la energía, y que ese precio deja de fijarlo el Estado pa
       <span class="d">Tres números que están en la primera hoja: el total, los kWh del mes y
       los kW contratados. Treinta segundos.</span>
       <span class="c">Te devuelve un rango</span>
+    </button>
+    <button class="via" data-via="parcial">
+      <span class="t">Tengo algunas, no las doce</span>
+      <span class="d">Cargás las que tengas, de dos en adelante. La página completa el año que
+      falta probando muchos escenarios y te dice hasta dónde se mueve el resultado.</span>
+      <span class="c">El rango se angosta con cada factura</span>
     </button>
     <button class="via" data-via="exacta">
       <span class="t">Tengo las doce del año</span>
@@ -576,9 +582,9 @@ es a quién le pagás la energía, y que ese precio deja de fijarlo el Estado pa
 <section class="card" id="card-fact" data-n="3" hidden>
   <header>
     <span class="step">Paso 3</span>
-    <p class="sm" style="order:9"><button class="volver" data-via="rapida">¿No tenés las doce? Probá con una sola</button></p>
-    <h2>Tus últimas doce facturas</h2>
-    <p class="sm muted">Hace falta un año completo. El costo de la energía cambia mucho entre invierno y verano, así que con menos meses el resultado puede dar cualquier cosa según cuáles cargues.</p>
+    <p class="sm" style="order:9"><button class="volver" data-via="rapida">¿No tenés ninguna a mano? Probá con una sola</button></p>
+    <h2 id="fact-tit">Tus últimas doce facturas</h2>
+    <p class="sm muted" id="fact-sub">Hace falta un año completo.</p>
   </header>
   <div class="lector" id="lector">
     <div class="zona" id="pdf-zona">
@@ -1570,6 +1576,140 @@ function pintarRapido(){
 </section>`;
 }
 
+/* ══════════════ años incompletos ══════════════
+   Con menos de doce facturas el motor anualiza multiplicando por 12/n, lo que supone que
+   los meses que faltan se parecen a los que están. Esa suposición puede ser muy mala: cinco
+   facturas de invierno seguidas no dicen nada del verano, y el precio del MEM justamente
+   sube en los meses de más demanda. Así que en vez de un número se devuelve un rango,
+   completando el año de tres maneras distintas y mirando hasta dónde se mueve el resultado. */
+
+function completarAno(obs, j, cat, imp, ciclo, fRel, fNiv){
+  const ps = periodos(j);
+  const porPer = {};
+  for(const m of obs) if(m && m.periodo) porPer[m.periodo] = m;
+  const pres = ps.map((p,i) => ({p, i, m:porPer[p]}))
+                 .filter(o => o.m && (o.m.kwhPico || o.m.kwhResto || o.m.kwhValle) && o.m.totalARS > 0);
+  if(pres.length < 2) return null;
+
+  const ener = o => (o.m.kwhPico||0) + (o.m.kwhResto||0) + (o.m.kwhValle||0);
+  // Escala del ciclo estacional que mejor reproduce los meses que sí están.
+  let num = 0, den = 0;
+  for(const o of pres){ num += ciclo[o.i]*ener(o); den += ciclo[o.i]*ciclo[o.i]; }
+  if(!(den > 0)) return null;
+  const k = num/den;
+
+  const tot = pres.reduce((a,o) => a + ener(o), 0);
+  if(!(tot > 0)) return null;
+  const rep = ["kwhPico","kwhResto","kwhValle"]
+    .map(c => pres.reduce((a,o) => a + (o.m[c]||0), 0)/tot);
+  const prom = c => pres.reduce((a,o) => a + (o.m[c]||0), 0)/pres.length;
+
+  /* Cuánto más que lo tarifario paga este usuario: impuestos y cargos que el cuadro no
+     explica. Se conserva en los meses inventados en vez de dejarlos sin esa parte. */
+  let rel = 0, nrel = 0;
+  for(const o of pres){
+    const r = analizarMes(o.m, j, cat, imp);
+    if(r && r.tarifarioConImp > 0 && o.m.totalARS > 0){ rel += o.m.totalARS/r.tarifarioConImp; nrel++; }
+  }
+  rel = nrel ? rel/nrel : 1;
+  if(fRel) rel *= fRel;
+  const fxProm = pres.reduce((a,o) => a + (o.m.fx||0), 0)/pres.length;
+  const aliProm = pres.some(o => o.m.ali != null) ? prom("ali") : null;
+
+  const falta = [];
+  const anio = ps.map((p,i) => {
+    if(porPer[p] && pres.some(o => o.p === p)) return porPer[p];
+    const E = k*ciclo[i]*(fNiv || 1);
+    const m = {periodo:p, kwhPico:E*rep[0], kwhResto:E*rep[1], kwhValle:E*rep[2],
+      potContratada:prom("potContratada"), potContratadaFP:prom("potContratadaFP"),
+      potRegFP:prom("potRegFP"), potRegPico:prom("potRegPico"),
+      dias:30, fx:FX[p] || fxProm, totalARS:0};
+    if(aliProm != null) m.ali = aliProm;
+    const r = analizarMes(m, j, cat, imp);
+    m.totalARS = (r && r.tarifarioConImp > 0) ? r.tarifarioConImp*rel : 0;
+    falta.push(p);
+    return m;
+  });
+  return {anio, falta};
+}
+
+/* Devuelve el rango del año completo y, de los meses que faltan, cuáles son los que más
+   lo ensanchan: son los que conviene ir a buscar. Con el año completo devuelve null. */
+function rangoParcial(obs, j, cat, imp, cf, prec){
+  const ps = periodos(j);
+  const hay = new Set(obs.filter(m => m && m.totalARS > 0 &&
+    (m.kwhPico || m.kwhResto || m.kwhValle)).map(m => m.periodo));
+  if(hay.size >= ps.length || hay.size < 2) return null;
+
+  /* Cuánto se mueven, de mes a mes, las dos cosas que no se conocen de los meses que
+     faltan: lo que se paga por encima de lo tarifario, y el nivel de consumo. Si las
+     facturas que el usuario tiene ya varían mucho entre sí, las que faltan también pueden,
+     y el rango tiene que admitirlo. Sin esto el rango salía angosto alrededor de un centro
+     equivocado: el ahorro es una diferencia fina entre dos números grandes, y un error de
+     pocos puntos en la factura reconstruida cambia el ahorro de ese mes casi al doble. */
+  const rels = [], nivs = [];
+  for(const m of obs){
+    if(!hay.has(m.periodo)) continue;
+    const r = analizarMes(m, j, cat, imp);
+    if(r && r.tarifarioConImp > 0) rels.push(m.totalARS/r.tarifarioConImp);
+  }
+  const relMed = rels.length ? rels.reduce((a,b)=>a+b,0)/rels.length : 1;
+  const fRels = rels.length > 1
+    ? [Math.min.apply(null, rels)/relMed, 1, Math.max.apply(null, rels)/relMed] : [1];
+  const base = completarAno(obs, j, cat, imp, normalizar(ESTACIONES.pareja.slice(0, ps.length)));
+  if(base){
+    const porPer = {}; for(const m of obs) porPer[m.periodo] = m;
+    const ciclo = normalizar(ESTACIONES.pareja.slice(0, ps.length));
+    let num = 0, den = 0;
+    ps.forEach((pp,i) => { if(!hay.has(pp)) return; const m = porPer[pp];
+      const e = (m.kwhPico||0)+(m.kwhResto||0)+(m.kwhValle||0);
+      num += ciclo[i]*e; den += ciclo[i]*ciclo[i]; });
+    const k = den > 0 ? num/den : 0;
+    ps.forEach((pp,i) => { if(!hay.has(pp) || !(k > 0)) return; const m = porPer[pp];
+      const e = (m.kwhPico||0)+(m.kwhResto||0)+(m.kwhValle||0);
+      nivs.push(e/(k*ciclo[i])); });
+  }
+  const fNivs = nivs.length > 1 ? [Math.min.apply(null, nivs), 1, Math.max.apply(null, nivs)] : [1];
+
+  const corr = [], porMes = {};
+  for(const key of Object.keys(ESTACIONES))
+  for(const fRel of fRels)
+  for(const fNiv of fNivs){
+    const ciclo = normalizar(ESTACIONES[key].slice(0, ps.length));
+    const c = completarAno(obs, j, cat, imp, ciclo, fRel, fNiv);
+    if(!c) continue;
+    const R = analizar(c.anio, j, cat, imp, cf);
+    if(!R.listo) continue;
+    const x = R.esc(prec);
+    corr.push({ahorro:x.ahorro, pct:x.pct, gudi:R.gudi, mwh:R.mwh, mem:x.usd});
+    // Cuánto aporta cada mes inventado, para ver en cuáles las hipótesis discrepan más.
+    for(const m of c.anio){
+      if(hay.has(m.periodo)) continue;
+      const r = analizarMes(m, j, cat, imp);
+      if(!r || !r.mem) continue;
+      (porMes[m.periodo] = porMes[m.periodo] || []).push(r.gudiUSD - r.contrato(prec));
+    }
+  }
+  if(corr.length < 2) return null;
+
+  const disc = Object.keys(porMes).map(p => {
+    const v = porMes[p];
+    return {p, d: Math.max.apply(null, v) - Math.min.apply(null, v)};
+  }).sort((a,b) => b.d - a.d);
+
+  const por = f => corr.map(f);
+  return {
+    lo: Math.min.apply(null, por(c=>c.ahorro)), hi: Math.max.apply(null, por(c=>c.ahorro)),
+    pctLo: Math.min.apply(null, por(c=>c.pct)),  pctHi: Math.max.apply(null, por(c=>c.pct)),
+    gudi: por(c=>c.gudi).reduce((a,b)=>a+b,0)/corr.length,
+    mwh:  por(c=>c.mwh).reduce((a,b)=>a+b,0)/corr.length,
+    memLo: Math.min.apply(null, por(c=>c.mem)), memHi: Math.max.apply(null, por(c=>c.mem)),
+    tengo: hay.size, de: ps.length,
+    faltan: ps.filter(p => !hay.has(p)),
+    claves: disc.slice(0, 2).map(o => o.p)
+  };
+}
+
 function render(){
   pintarSelector();
   pintarCategorias();
@@ -1587,6 +1727,22 @@ function render(){
 
 /* El visitante elige un camino y ve solamente ese. Esta función corre última, después de
    que las demás decidieron qué mostrar, y apaga todo lo que pertenece al camino que no eligió. */
+/* La tabla es la misma para quien tiene todas y para quien tiene algunas; lo que
+   cambia es lo que se le promete arriba. */
+function pintarCabezalFact(){
+  const t = document.getElementById("fact-tit"), d = document.getElementById("fact-sub");
+  if(!t || !d) return;
+  if(via === "parcial"){
+    t.textContent = "Las facturas que tengas";
+    d.textContent = "Desde dos en adelante. Cargá las que tengas y dejá vacías las demás: "
+      + "la página completa el año que falta y te dice hasta dónde se mueve el resultado.";
+  } else {
+    t.textContent = "Tus últimas doce facturas";
+    d.textContent = "Un año completo. El costo de la energía cambia mucho entre invierno y "
+      + "verano, así que con los doce meses el número deja de ser una estimación.";
+  }
+}
+
 function pintarVia(){
   const hay = !!motorActivo();
   document.getElementById("card-via").hidden = !hay;
@@ -1597,7 +1753,7 @@ function pintarVia(){
     document.getElementById("card-rapido").hidden = true;
     document.getElementById("hero-rapido").innerHTML = "";
   }
-  if(!(hay && via === "exacta")){
+  if(!(hay && (via === "exacta" || via === "parcial"))){
     for(const id of ["card-fact","card-mes","card-tec","card-limit"])
       document.getElementById(id).hidden = true;
     document.getElementById("hero").innerHTML = "";
@@ -1613,12 +1769,13 @@ function elegirVia(v){
   /* La tabla arranca con el caso de ejemplo cargado, que sirve para mostrar la página pero no
      para alguien que acaba de pedir su propio número: vería un resultado ajeno como si fuera
      suyo. La primera vez que entra al camino exacto se vacía; el ejemplo queda a un botón. */
-  if(v === "exacta" && !vioExacta){
+  if((v === "exacta" || v === "parcial") && !vioExacta){
     vioExacta = true;
     const j = motorActivo();
     if(j) datos = vacio(j);
   }
   render();
+  pintarCabezalFact();
   const d = document.getElementById(v === "rapida" ? "card-rapido" : "card-fact");
   if(d && !d.hidden) d.scrollIntoView({behavior:"smooth", block:"start"});
 }
@@ -1647,7 +1804,9 @@ function pintarResultado(R){
   const ocultar = () => { hero.innerHTML = ""; cta.hidden = true; cM.hidden = true; cT.hidden = true; };
   if(!R.listo){ ocultar(); return; }
 
-  const malas = R.todos.filter(r => !isFinite(r.pctReg) || r.pctReg < -0.02 || r.pctReg > 0.60);
+  // Solo se juzga un mes que el usuario cargó. Los que dejó en blanco no "no cuadran".
+  const malas = R.todos.filter(r => (r.gudiUSD > 0 || r.mwh > 0) &&
+    (!isFinite(r.pctReg) || r.pctReg < -0.02 || r.pctReg > 0.60));
   if(malas.length){
     hero.innerHTML = `<section class="card"><div class="flag bad"><span class="dot"></span><div>
       <b>No podemos mostrarte un resultado.</b> ${malas.length === 1 ? "Una factura no cuadra" : malas.length + " facturas no cuadran"}
@@ -1659,22 +1818,49 @@ function pintarResultado(R){
 
   const e = R.esc(precio);
   const conviene = e.ahorroAnual > 0;
-  const tiles = [
+  /* Con el año incompleto, anualizar por 12/n supone que los meses que faltan se parecen
+     a los que están. Puede ser una suposición pésima, así que acá se la pone a prueba. */
+  const jj = motorActivo();
+  const rp = jj ? rangoParcial(datos, jj, catKey, impActivo(jj), costoFijo, precio) : null;
+  /* Con el año incompleto la diferencia ya la dice el titular, y repetirla como un número
+     solo la contradiría: la anualización simple cae fuera del rango. */
+  const tiles = (rp ? [
+    ["Lo que pagás hoy", nf(rp.gudi), "USD por año"],
+    ["Comprando en el MEM", `${nf(rp.gudi-rp.hi)} a ${nf(rp.gudi-rp.lo)}`, `USD por año · contrato a ${precio}`],
+    ["Tu consumo", nf(rp.mwh), "MWh por año"]
+  ] : [
     ["Lo que pagás hoy", nf(R.anual.gudi), "USD por año"],
     ["Comprando en el MEM", nf(e.anual), `USD por año · contrato a ${precio}`],
     ["Diferencia", (conviene?"−":"+") + nf(Math.abs(e.ahorroAnual)), "USD por año"],
     ["Tu consumo", nf(R.anual.mwh), "MWh por año"]
-  ].map(t=>`<div><span class="k">${t[0]}</span><span class="v">${t[1]}</span><span class="s">${t[2]}</span></div>`).join("");
+  ]).map(t=>`<div><span class="k">${t[0]}</span><span class="v">${t[1]}</span><span class="s">${t[2]}</span></div>`).join("");
 
   hero.innerHTML = `<section class="hero">
     <div>
-      <div class="cap">${conviene ? "Ahorro estimado" : "Resultado estimado"}</div>
-      <div class="mega">${conviene ? "" : "+"}${nf(Math.abs(e.ahorroAnual))}<span class="u">USD por año</span></div>
-      <p class="second" style="margin-top:10px">${conviene
-        ? `Es un <strong>${pc(e.pct)}</strong> menos de lo que pagás hoy por la electricidad.`
-        : `Pasar al MEM hoy te costaría <strong>${pc(-e.pct)}</strong> <strong>más</strong> de lo que pagás. En tu caso el cambio de régimen no es la palanca.`}</p>
+      <div class="cap">${rp ? `Ahorro estimado · ${rp.tengo} de ${rp.de} facturas`
+        : (conviene ? "Ahorro estimado" : "Resultado estimado")}</div>
+      <div class="mega">${rp
+        ? (rp.lo > 0 ? `${nf(rp.lo)} <span class="u">a</span> ${nf(rp.hi)}`
+                     : `${nf(rp.lo)} <span class="u">a</span> ${nf(rp.hi)}`)
+        : `${conviene ? "" : "+"}${nf(Math.abs(e.ahorroAnual))}`}<span class="u">USD por año</span></div>
+      <p class="second" style="margin-top:10px">${rp
+        ? (rp.lo > 0
+            ? `Al menos un <strong>${pc(rp.pctLo)}</strong> menos de lo que pagás hoy, y hasta un <strong>${pc(rp.pctHi)}</strong> según cómo resulten los meses que faltan.`
+            : rp.hi <= 0
+              ? `Con los meses que cargaste, el cambio de régimen no se paga solo en ninguno de los tres escenarios.`
+              : `El resultado todavía no está decidido: según cómo sean los meses que faltan, podés ahorrar o gastar de más. Con más facturas se define.`)
+        : (conviene
+            ? `Es un <strong>${pc(e.pct)}</strong> menos de lo que pagás hoy por la electricidad.`
+            : `Pasar al MEM hoy te costaría <strong>${pc(-e.pct)}</strong> <strong>más</strong> de lo que pagás. En tu caso el cambio de régimen no es la palanca.`)}</p>
     </div>
     <div class="cmp">${tiles}</div>
+    ${rp ? `<p class="note">Cargaste <strong>${rp.tengo} de ${rp.de} meses</strong>. Para los que faltan
+      la página prueba muchos escenarios: el consumo repartido de tres maneras a lo largo del año, y los
+      niveles de consumo y de impuestos que muestran tus propias facturas. El rango es hasta dónde se
+      mueve el resultado entre todos ellos.${rp.hi > rp.lo*1.6 ? ` <strong>Es un rango ancho</strong>, y
+      con ${rp.tengo} facturas no se puede afinar más: mirá el piso, no el techo.` : ""} ${rp.claves.length
+        ? `Las que más lo angostarían son las de <strong>${rp.claves.map(sx).join("</strong> y <strong>")}</strong>,
+           que es donde los escenarios más discrepan.` : ""}</p>` : ""}
     <p class="note">Calculado con un contrato de energía a <strong>${precio} USD/MWh</strong>, dentro del rango de 55 a 70 que se negocia hoy en el mercado de contratos. Más abajo podés probar otros precios. Es una estimación a partir de tus facturas: el número definitivo depende de la oferta que consigas y de tu curva de consumo.</p>
   </section>`;
 
