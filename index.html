@@ -144,6 +144,22 @@ section.card[data-n]::before{content:attr(data-n);position:absolute;top:42px;
   padding:11px 12px;border:1px solid var(--line);border-radius:0;background:var(--surface-2);color:var(--ink);width:100%}
 .pickrow input::placeholder{color:var(--grey)}
 .hero .btnrow{margin-top:2px}
+/* Las dos vías, como las tarjetas del sitio: planas, pegadas por un filete. */
+.vias{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line)}
+.via{background:var(--surface);border:0;border-radius:0;padding:22px 20px;cursor:pointer;
+  display:flex;flex-direction:column;gap:7px;align-items:flex-start;text-align:left;
+  font-family:var(--sans);font-size:1rem;font-weight:400;text-transform:none;letter-spacing:0;color:inherit}
+.via:hover{background:var(--surface-2);color:inherit}
+.via.sel{background:var(--navy)}
+.via .t{font-family:var(--display);font-weight:600;font-size:1.1rem;line-height:1.15;color:var(--ink)}
+.via .d{font-size:.86rem;line-height:1.5;color:var(--muted)}
+.via .c{font-family:var(--mono);font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin-top:3px}
+.via.sel .t{color:var(--on-navy)}.via.sel .d{color:var(--dark-muted)}.via.sel .c{color:var(--cyan)}
+.volver{background:none;border:0;padding:0;color:var(--blue);font-family:var(--sans);font-size:.84rem;
+  font-weight:400;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.volver:hover{background:none;color:var(--navy)}
+.hero .volver{color:var(--cyan)}.hero .volver:hover{color:var(--on-navy)}
 
 /* Las etiquetas del sitio son cajas rectas con borde fino, no píldoras. */
 .badge{display:inline-flex;align-items:center;gap:7px;border-radius:0;padding:5px 11px;font-family:var(--mono);
@@ -373,12 +389,36 @@ code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);border:
 
 <div class="stack" id="avisos"></div>
 
-<section class="card" id="card-rapido" data-n="2" hidden>
+<section class="card" id="card-via" data-n="2" hidden>
   <header>
     <span class="step">Paso 2</span>
+    <h2>¿Con cuánto material contás?</h2>
+    <p class="sm muted">Los dos caminos usan el mismo motor y el mismo cuadro tarifario de tu
+    distribuidora. Lo que cambia es cuánto te pide y cuánto te devuelve.</p>
+  </header>
+  <div class="vias">
+    <button class="via" data-via="rapida">
+      <span class="t">Tengo una factura a mano</span>
+      <span class="d">Tres números que están en la primera hoja: el total, los kWh del mes y
+      los kW contratados. Treinta segundos.</span>
+      <span class="c">Te devuelve un rango</span>
+    </button>
+    <button class="via" data-via="exacta">
+      <span class="t">Tengo las doce del año</span>
+      <span class="d">Las cargás a mano o soltás los PDF y la página los lee sola. Reconstruye
+      cada factura concepto por concepto y verifica que cierre.</span>
+      <span class="c">Te devuelve el número exacto</span>
+    </button>
+  </div>
+</section>
+
+<section class="card" id="card-rapido" data-n="3" hidden>
+  <header>
+    <span class="step">Paso 3</span>
     <h2>Agarrá una factura y copiá tres números</h2>
     <p class="sm muted">Con una sola factura ya se puede acotar el ahorro. Los tres números están
-    en la primera hoja. El número exacto sale de las doce, y ese es el paso que sigue.</p>
+    en la primera hoja.</p>
+    <p class="sm"><button class="volver" data-via="exacta">Tengo las doce facturas, prefiero el número exacto</button></p>
   </header>
   <div class="pickrow">
     <label>Total de la factura, en pesos
@@ -404,6 +444,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);border:
 <section class="card" id="card-fact" data-n="3" hidden>
   <header>
     <span class="step">Paso 3</span>
+    <p class="sm" style="order:9"><button class="volver" data-via="rapida">¿No tenés las doce? Probá con una sola</button></p>
     <h2>Tus últimas doce facturas</h2>
     <p class="sm muted">Hace falta un año completo. El costo de la energía cambia mucho entre invierno y verano, así que con menos meses el resultado puede dar cualquier cosa según cuáles cargues.</p>
   </header>
@@ -1027,6 +1068,8 @@ let catKey = null;
 let demo = false;
 let datos = EJEMPLO.map(o => ({...o}));
 let precio = PRECIO_REF, costoFijo = 0;
+let via = null;      // "rapida" | "exacta", elegida en el paso 2
+let vioExacta = false;
 let impUsuario = {};   // alícuota editada por jurisdicción
 
 /* Las columnas de la tabla dependen de la jurisdicción: qué potencia pide, si prorratea
@@ -1305,8 +1348,9 @@ function renderRapido(){
   const j = motorActivo();
   const sec = document.getElementById("card-rapido");
   const caja = document.getElementById("hero-rapido");
-  sec.hidden = !j;
-  if(!j){ caja.innerHTML = ""; return; }
+  const activa = j && via === "rapida";
+  sec.hidden = !activa;
+  if(!activa){ caja.innerHTML = ""; return; }
 
   const ars = valRapido("r-ars"), kwh = valRapido("r-kwh"), kw = valRapido("r-kw");
   const formaK = document.getElementById("r-forma").value;
@@ -1369,7 +1413,8 @@ function renderRapido(){
     <b>Con tus doce facturas el número deja de ser un rango</b>, y además aparece todo lo que
     hoy estás pagando de más sin saberlo.</div>
   <div class="btnrow">
-    <a class="hablemos" href="${correoRapido(E, kw, ars, kwh)}">Quiero el número exacto</a>
+    <a class="hablemos" href="${correoRapido(E, kw, ars, kwh)}">Hablemos</a>
+    <button class="volver" data-via="exacta">Prefiero cargar mis doce facturas</button>
   </div>
 </section>`;
 }
@@ -1380,11 +1425,48 @@ function render(){
   pintarDistribuidora();
   renderRapido();
   const j = motorActivo();
-  if(!j) return;
-  pintarTabla();
-  const R = analizar(datos, j, catKey, impActivo(j), costoFijo);
-  pintarGate(R);
-  pintarResultado(R);
+  if(j){
+    pintarTabla();
+    const R = analizar(datos, j, catKey, impActivo(j), costoFijo);
+    pintarGate(R);
+    pintarResultado(R);
+  }
+  pintarVia();
+}
+
+/* El visitante elige un camino y ve solamente ese. Esta función corre última, después de
+   que las demás decidieron qué mostrar, y apaga todo lo que pertenece al camino que no eligió. */
+function pintarVia(){
+  const hay = !!motorActivo();
+  document.getElementById("card-via").hidden = !hay;
+  for(const b of document.querySelectorAll(".via"))
+    b.classList.toggle("sel", b.dataset.via === via);
+
+  if(!(hay && via === "rapida")){
+    document.getElementById("card-rapido").hidden = true;
+    document.getElementById("hero-rapido").innerHTML = "";
+  }
+  if(!(hay && via === "exacta")){
+    for(const id of ["card-fact","card-mes","card-tec","card-limit"])
+      document.getElementById(id).hidden = true;
+    document.getElementById("hero").innerHTML = "";
+    document.getElementById("cta").hidden = true;
+  }
+}
+
+function elegirVia(v){
+  via = v;
+  /* La tabla arranca con el caso de ejemplo cargado, que sirve para mostrar la página pero no
+     para alguien que acaba de pedir su propio número: vería un resultado ajeno como si fuera
+     suyo. La primera vez que entra al camino exacto se vacía; el ejemplo queda a un botón. */
+  if(v === "exacta" && !vioExacta){
+    vioExacta = true;
+    const j = motorActivo();
+    if(j) datos = vacio(j);
+  }
+  render();
+  const d = document.getElementById(v === "rapida" ? "card-rapido" : "card-fact");
+  if(d && !d.hidden) d.scrollIntoView({behavior:"smooth", block:"start"});
 }
 
 function pintarGate(R){
@@ -2077,6 +2159,11 @@ zona.addEventListener("drop", ev => {
 
 /* 100vw cuenta la barra de desplazamiento; clientWidth no. Sin esto las franjas
    desbordarian unos pixeles a la derecha en los navegadores de escritorio. */
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-via]");
+  if(b) elegirVia(b.dataset.via);
+});
+
 for(const id of ["r-ars","r-kwh","r-kw","r-forma"])
   document.getElementById(id).addEventListener("input", renderRapido);
 
