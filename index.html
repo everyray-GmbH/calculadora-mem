@@ -287,11 +287,12 @@ button.quiet:hover{background:transparent;color:var(--navy)}
 .cta ul::marker,.cta li::marker{color:var(--cyan)}
 /* Una cara con nombre al lado del botón convierte mejor que una casilla sola. */
 .firma{display:flex;flex-direction:column;gap:17px}
-.quienes{display:flex;flex-wrap:wrap;gap:16px 34px}
-.persona{display:flex;gap:13px;align-items:center;min-width:0}
+.quienes{display:flex;flex-wrap:wrap;gap:18px 34px}
+.persona{display:flex;gap:13px;align-items:flex-start;min-width:0;flex:1 1 320px}
 .persona .retrato{width:74px;height:74px;object-fit:cover;object-position:center top;
   flex:0 0 auto;border:1px solid var(--dark-line);display:block}
-.persona .quien{display:flex;flex-direction:column;gap:2px;min-width:0}
+.persona .quien{display:flex;flex-direction:column;gap:3px;min-width:0}
+.persona .quien .bio{font-size:.83rem;line-height:1.45;color:var(--dark-muted);margin-top:2px}
 .persona .quien b{font-family:var(--display);font-weight:600;font-size:1.02rem;color:var(--on-navy)}
 .persona .quien .rol{font-family:var(--mono);font-size:.62rem;letter-spacing:.09em;
   text-transform:uppercase;color:var(--cyan)}
@@ -627,11 +628,11 @@ es a quién le pagás la energía, y que ese precio deja de fijarlo el Estado pa
     <div class="quienes">
       <div class="persona">
         <img class="retrato" src="https://cdn.prod.website-files.com/6a1ec9a260c30e2217190960/6a8d9957c2deecfdd621c80c_WhatsApp%20Image%202026-08-25%20at%2010.31.52.jpeg" alt="Camila Mackinnon" width="74" height="74" loading="lazy">
-        <div class="quien"><b>Camila Mackinnon</b><span class="rol">everyray · Buenos Aires</span></div>
+        <div class="quien"><b>Camila Mackinnon</b><span class="rol">Ingeniera · Argentina</span></div>
       </div>
       <div class="persona">
         <img class="retrato" src="https://cdn.prod.website-files.com/6a1ec9a260c30e2217190960/6a959816bf0c7b36d1eed878_WhatsApp%20Image%202026-08-31%20at%2012.04.30.jpeg" alt="Iciar Vargas" width="74" height="74" loading="lazy">
-        <div class="quien"><b>Iciar Vargas</b><span class="rol">Directora para Argentina</span></div>
+        <div class="quien"><b>Iciar Vargas</b><span class="rol">Directora para Argentina</span><span class="bio">Más de 20 años dirigiendo proyectos EPC industriales y de energía en Latinoamérica y Europa.</span></div>
       </div>
     </div>
     <p>Nos escribís a nosotras. Miramos tus facturas, te decimos con números si el cambio
