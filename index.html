@@ -211,6 +211,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 .stats{display:flex;flex-wrap:wrap;gap:24px 32px;padding-block:56px 8px}
 .stats>div{flex:1 1 220px;min-width:0;border-top:2px solid var(--blue);padding-top:16px;display:flex;flex-direction:column;gap:6px}
 .stats .n{font-family:var(--display);font-weight:600;font-size:52px;line-height:1;color:var(--blue)}
+@media (max-width:640px){.stats{gap:24px 20px;padding-block:44px 0}.stats>div{flex:1 1 140px;font-size:14px;line-height:1.45}.stats .n{font-size:38px}}
 </style>
 <section class="wrap stats" aria-label="Cifras">
 <div class="rv"><p class="n"><span aria-hidden="true" class="cnt cv" style="--to:31"></span><span class="sr">31</span></p><p data-i18n="stat1">distribuidoras en Argentina. Todas reciben una respuesta.</p></div>
@@ -230,11 +231,27 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 .flow{height:24px;margin-top:calc(clamp(56px,8vw,88px)/2 - 12px);background:linear-gradient(90deg,var(--cyan) 50%,transparent 50%) 0 50%/24px 2px repeat-x;animation:flow .9s linear infinite}
 .pay{align-self:center;border-radius:9999px;padding:14px 22px;display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.35;background-image:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.35) 50%,transparent 58%);background-size:220% 100%;background-repeat:no-repeat;animation:shine 2.6s linear infinite}
 .pay svg{flex:none}.pay b{font-weight:600}.pay.d{grid-column:3/6;background-color:var(--blue)}.pay.g{grid-column:1/6;background-color:var(--teal);color:var(--navy)}
-@media (max-width:640px){.pay{border-radius:24px}.pay.d{grid-column:2/6}}
+.pay.s{padding-block:10px}.money{display:contents}.trk{display:none}
+@keyframes cobro{to{background-position:-14px 0}}
+/* En el teléfono las píldoras no entran: cada pago es una flecha fina que sale de la planta y termina
+   debajo de quien cobra (las tres marcas verticales son las columnas de arriba), con el texto debajo. */
+@media (max-width:640px){
+.stage{padding:28px 20px 26px;gap:12px 0}
+.node{gap:8px}.node span{font-size:13px;line-height:1.3;width:max-content;max-width:112px}
+.money{display:block;grid-column:1/-1}.money .lane{margin:26px 0 10px}
+.pay,.pay.d,.pay.g,.pay.s{display:block;background:none;animation:none;border-radius:0;padding:0;color:var(--group);margin-bottom:20px}
+.pay:last-child{margin-bottom:0}.pay>svg{display:none}
+.pay p{font-size:15px;line-height:1.45}.pay b{display:block;color:#fff;font-size:17px;line-height:1.3;margin-bottom:2px}
+.trk{--c:var(--blue);--l:50%;--m:rgba(159,182,232,.32);display:block;position:relative;height:22px;margin-bottom:10px;
+background:radial-gradient(circle,var(--c) 4.5px,transparent 5px) calc(90% + 4px) 50%/10px 10px no-repeat,linear-gradient(var(--m),var(--m)) 10% 0/1px 100% no-repeat,linear-gradient(var(--m),var(--m)) 50% 0/1px 100% no-repeat,linear-gradient(var(--m),var(--m)) 90% 0/1px 100% no-repeat}
+.pay.g .trk{--c:var(--teal);--l:10%}
+.trk::before{content:"";position:absolute;top:9.5px;height:3px;left:var(--l);right:10%;background:linear-gradient(90deg,var(--c) 62%,transparent 62%) 0 0/14px 3px repeat-x;animation:cobro .7s linear infinite}
+.trk::after{content:"";position:absolute;top:6px;left:calc(var(--l) - 1px);width:10px;height:10px;border-left:3px solid var(--c);border-bottom:3px solid var(--c);transform:rotate(45deg)}
+}
 .stack{background:var(--zebra);border-radius:24px;padding:36px clamp(20px,4vw,48px) 32px;display:flex;flex-direction:column;gap:22px}
 .stack-top{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;justify-content:space-between}.stack h3{font-size:28px;line-height:1.12}
 .legend{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}.legend li{display:flex;align-items:center;gap:8px}.legend i{width:14px;height:14px;border-radius:4px}.legend i.ln{width:18px;height:3px;border-radius:2px}
-.srow{display:flex;flex-direction:column;gap:8px}.srow .t{display:flex;justify-content:space-between;gap:16px;font-weight:600}
+.srow{display:flex;flex-direction:column;gap:8px}.srow .t{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-weight:600}.srow .t span:last-child{flex:none;white-space:nowrap}
 .segs{display:flex;gap:2px;height:52px}.segs div{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap}
 .seg-d{background:var(--blue);color:#fff}.seg-g{background:var(--teal);color:var(--navy)}.seg-k{background:var(--mint-tint);border:1.5px dashed var(--mint-ink)}
 .segs div:first-child{border-radius:4px 0 0 4px}.segs div:last-child{border-radius:0 4px 4px 0}.segs div:only-child{border-radius:4px;justify-content:flex-start;padding:0 16px}
@@ -254,11 +271,13 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <div class="node"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21l3-18 3 18M5.5 8h13M7 13h10M10.3 13L6 8M13.7 13L18 8M8 21h8"/></svg></i><span data-i18n="node2">La red de tu distribuidora</span></div>
 <div class="flow" aria-hidden="true"></div>
 <div class="node"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V11l6 3v-3l6 3V4h4v17H3zM7 17.5h2M12 17.5h2"/></svg></i><span data-i18n="node3">Tu planta</span></div>
+<div class="money">
 <p class="lane" style="color:var(--soft)" data-i18n="how_today">La plata hoy</p>
-<div class="pay d"><svg aria-hidden="true" width="26" height="16" viewBox="0 0 28 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 8H2M8 2L2 8l6 6"/></svg><p data-i18n="how_bar1"><b>Una sola factura a tu distribuidora.</b> Energía y transporte juntos, a un precio que fija el Estado.</p></div>
+<div class="pay d"><i class="trk" aria-hidden="true"></i><svg aria-hidden="true" width="26" height="16" viewBox="0 0 28 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 8H2M8 2L2 8l6 6"/></svg><p data-i18n="how_bar1"><b>Una sola factura a tu distribuidora.</b> Energía y transporte juntos, a un precio que fija el Estado.</p></div>
 <p class="lane" style="color:var(--mint)" data-i18n="how_mem">La plata en el mercado mayorista</p>
-<div class="pay g"><svg aria-hidden="true" width="26" height="16" viewBox="0 0 28 16" fill="none" stroke="#01103d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 8H2M8 2L2 8l6 6"/></svg><p data-i18n="how_bar2"><b>Energía: directo al generador.</b> En dólares, a un precio fijo que negociás vos.</p></div>
-<div class="pay d" style="padding-block:10px"><svg aria-hidden="true" width="26" height="16" viewBox="0 0 28 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 8H2M8 2L2 8l6 6"/></svg><p data-i18n="how_bar3"><b>Peaje: a tu distribuidora.</b> Solo el transporte, regulado.</p></div>
+<div class="pay g"><i class="trk" aria-hidden="true"></i><svg aria-hidden="true" width="26" height="16" viewBox="0 0 28 16" fill="none" stroke="#01103d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 8H2M8 2L2 8l6 6"/></svg><p data-i18n="how_bar2"><b>Energía: directo al generador.</b> En dólares, a un precio fijo que negociás vos.</p></div>
+<div class="pay d s"><i class="trk" aria-hidden="true"></i><svg aria-hidden="true" width="26" height="16" viewBox="0 0 28 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 8H2M8 2L2 8l6 6"/></svg><p data-i18n="how_bar3"><b>Peaje: a tu distribuidora.</b> Solo el transporte, regulado.</p></div>
+</div>
 </div>
 <div class="stack rv">
 <div class="stack-top"><h3 data-i18n="stack_h">Qué le pasa al precio de un MWh, agosto de 2026</h3>
@@ -328,6 +347,7 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 #get .c3{background:var(--deep)}#get .c3 h3{font-size:26px;line-height:1.12}#get .c3 p.b{color:var(--group)}
 .photo{position:relative;overflow:hidden;border-radius:24px;min-height:380px;display:flex;align-items:flex-end}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}.photo .sh{position:absolute;inset:0;background:linear-gradient(to top,rgba(1,16,61,.92),rgba(1,16,61,.15) 70%)}
+@media (max-width:640px){.photo{min-height:540px}.photo img{object-position:50% 30%}.photo .sh{background:linear-gradient(to top,rgba(1,16,61,.97) 46%,rgba(1,16,61,.35) 72%,rgba(1,16,61,.05))}.photo .p{font-size:16px}}
 .photo .tx{position:relative;padding:32px clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:10px;max-width:46em}.photo .disp{font-size:clamp(24px,3vw,34px);line-height:1.15}.photo .p{font-size:18px}.photo .c{font-size:13px;color:var(--group)}
 </style>
 <section id="get">
@@ -345,7 +365,8 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 
 <style>
 #six{padding-block:96px}#six .wrap{display:flex;flex-direction:column;gap:40px}
-.six{display:flex;flex-wrap:wrap;gap:36px 48px}.six>div{flex:1 1 320px;min-width:0;display:flex;gap:18px}.six b.n{flex:none;font-family:var(--display);font-weight:600;font-size:40px;line-height:1;color:var(--group)}
+.six{display:flex;flex-wrap:wrap;gap:36px 48px}.six>div{flex:1 1 320px;min-width:0;display:flex;gap:18px}.six b.n{flex:none;width:1.35em;font-family:var(--display);font-weight:600;font-size:40px;line-height:1;color:var(--group)}
+@media (max-width:640px){.six{gap:28px}.six>div{gap:10px}.six b.n{font-size:28px;line-height:1.1}}
 .six h3{font-family:var(--body);font-size:18px;line-height:1.3;margin-bottom:6px}.six p{color:var(--muted)}
 </style>
 <section id="six">
@@ -367,6 +388,7 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 .team-l{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px}.team-l .eyebrow{color:var(--deep)}.team-l .btn{align-self:flex-start;margin-top:8px;background:var(--blue);color:#fff}
 .team-r{flex:999 1 520px;min-width:0;display:flex;flex-wrap:wrap;gap:24px}
 .person{flex:1 1 240px;min-width:0;background:#fff;border-radius:24px;overflow:hidden}.person .im{overflow:hidden;height:340px}.person img{width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+@media (max-width:640px){.team-r{gap:14px}.person{flex:1 1 100%;display:flex;align-items:stretch}.person .im{flex:none;width:118px;height:auto;min-height:150px}.person .tx{padding:16px 18px;justify-content:center}.person h3{font-size:20px}.person .bio{font-size:14px;line-height:1.45}}
 .person .tx{padding:22px 24px 26px;display:flex;flex-direction:column;gap:4px}.person h3{font-size:24px}.person .role{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--deep)}.person .bio{color:var(--muted);margin-top:6px}
 </style>
 <section id="team">
@@ -382,7 +404,7 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 <style>
 #faq{padding-block:96px}#faq .wrap{max-width:880px;display:flex;flex-direction:column;gap:8px}
 #faq details{border-bottom:1px solid var(--g300);padding:8px 0}#faq summary{font-weight:600;font-size:19px;padding:14px 0;min-height:44px;cursor:pointer;list-style:none}#faq summary::-webkit-details-marker{display:none}
-#faq summary::before{content:"+";display:inline-block;width:1.2em;color:var(--blue)}#faq details[open] summary::before{content:"–"}#faq details p{margin:0 0 16px 1.4em;max-width:44em}
+#faq summary{display:flex}#faq summary::before{content:"+";flex:none;width:1.2em;color:var(--blue)}#faq details[open] summary::before{content:"–"}#faq details p{margin:0 0 16px 1.4em;max-width:44em}
 .cta{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding-block:104px}
 .cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}.cta .sh{position:absolute;inset:0;background:linear-gradient(to top right,rgba(1,16,61,.96),rgba(14,49,137,.86) 60%,rgba(0,100,255,.55))}
 .cta .wrap{position:relative;display:flex;flex-direction:column;gap:24px;align-items:flex-start}.cta .eyebrow{color:var(--cyan)}.cta h2{font-size:clamp(34px,4.4vw,56px);max-width:16em}
