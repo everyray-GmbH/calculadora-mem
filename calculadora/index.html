@@ -1439,7 +1439,7 @@ function estimar(j, cat, arsMes, kwhMes, kwContr, precio, formaK){
         periodo:p,
         kwhPico: kwhMes*f.s[0]*ciclo[i], kwhResto: kwhMes*f.s[1]*ciclo[i],
         kwhValle:kwhMes*f.s[2]*ciclo[i],
-        potContratada:kwContr, potContratadaFP:kwContr,
+        potContratada:kwContr, potContratadaFP:kwContr, potContratadaPunta:kwContr,
         potRegFP:kwContr*frac, potRegPico:kwContr*frac,
         dias:30, totalARS:0, fx:FX[p] || 1400
       }));
@@ -1623,6 +1623,7 @@ function completarAno(obs, j, cat, imp, ciclo, fRel, fNiv){
     const E = k*ciclo[i]*(fNiv || 1);
     const m = {periodo:p, kwhPico:E*rep[0], kwhResto:E*rep[1], kwhValle:E*rep[2],
       potContratada:prom("potContratada"), potContratadaFP:prom("potContratadaFP"),
+      potContratadaPunta:prom("potContratadaPunta"),
       potRegFP:prom("potRegFP"), potRegPico:prom("potRegPico"),
       dias:30, fx:FX[p] || fxProm, totalARS:0};
     if(aliProm != null) m.ali = aliProm;
