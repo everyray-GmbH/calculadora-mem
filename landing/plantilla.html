@@ -153,7 +153,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 .side .err{color:var(--navy);background:var(--group)}
 .ghost{background:none;border:0;color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:44px;text-align:center}
 .side ol{padding-left:20px;display:flex;flex-direction:column;gap:10px;color:var(--group)}
-.btn.line{background:none;color:#fff;border:1px solid #fff}
+.btn.line{background:none;color:#fff;border:1px solid #fff}.btn[disabled]{opacity:.6;cursor:progress}
 </style>
 <section id="result" hidden aria-live="polite">
 <div class="wrap res">
@@ -186,10 +186,11 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <div class="f"><label for="l-company" data-i18n="lbl_company">Empresa</label><input id="l-company" type="text" autocomplete="organization"></div>
 <div class="f"><label for="l-email" data-i18n="lbl_email">Email de trabajo</label><input id="l-email" type="text" inputmode="email" autocomplete="email"></div>
 <div class="f"><label for="l-phone" data-i18n="lbl_phone">Teléfono o WhatsApp <span>(opcional)</span></label><input id="l-phone" type="text" inputmode="tel" autocomplete="tel"></div>
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="l-web">Web</label><input id="l-web" type="text" tabindex="-1" autocomplete="off"></div>
 <label class="chk"><input type="checkbox" id="l-bills"><span data-i18n="lead_bills">Tengo mis últimas 12 facturas a mano</span></label>
 <p class="ph" style="font-size:13px" id="lead-attach"></p>
 <p class="err" id="lead-err" role="alert" hidden data-i18n="lead_err">Nombre, empresa y un email válido, por favor.</p>
-<button class="btn" type="submit" data-i18n="lead_btn">Pedir mi evaluación</button>
+<button class="btn" type="submit" id="btn-send" data-i18n="lead_btn">Pedir mi evaluación</button>
 <p class="ph" style="font-size:13px" data-i18n="lead_priv">Usamos tus datos solo para responder a tu pedido. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Privacidad</a></p>
 <button class="ghost" type="button" id="btn-back" data-i18n="lead_back">Volver a la estimación</button>
 </form>

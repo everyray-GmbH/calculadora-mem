@@ -7,10 +7,13 @@ const M = window.MEM_ENGINE;
 
 /* ── lo que se configura sin tocar el resto ─────────────────────────────── */
 const CONFIG = {
+  // Dirección del script de Google (servidor/pedido.gs) que envía cada pedido por correo: a Camila,
+  // con copia a Iciar. Los destinatarios se cambian en ese script, no acá.
+  endpoint: "https://script.google.com/macros/s/AKfycbzyaT6KWi9dEb03BMph8bnxy37ndH86jlgcQ5h7U81UjtsrTxPDmxWiWq8e-3Z_h19fXQ/exec",
+  // Solo si el envío falla o no hay endpoint: se abre el programa de correo del visitante con el
+  // mensaje ya escrito para estas direcciones.
   correo: "camila.mackinnon@everyray.com",
-  // Dirección de un servicio de formularios (Formspree, HubSpot, un Worker propio) que acepte un POST
-  // con JSON. Vacío: se abre el programa de correo del visitante con el mensaje ya escrito.
-  endpoint: "",
+  copia: "iv@everyray.com",
   // Plazo y honorario de la evaluación, por idioma. Vacío: no se muestra nada.
   condiciones: {es: "", en: "", de: ""},
   // Link para agendar una primera llamada. Vacío: no se muestra el botón.
@@ -269,7 +272,7 @@ attach: s => `Va con tu estimación: ${s}.`,
 done_h_mail: n => `Un paso más, ${n}.`,
 done_p_mail: c => `Tu mensaje para Camila quedó escrito en tu programa de correo: falta enviarlo. Si no se abrió, copiá el mensaje y mandalo a <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
 done_h_sent: n => `Gracias, ${n}.`, done_p_sent: e => `Recibimos tu pedido. Camila o Iciar te escriben a ${e}.`,
-copied: "Copiado",
+copied: "Copiado", sending: "Enviando…",
 th: ["Mes", "Hoy", "Contrato a 60", "Sin contrato"],
 sk_today: "Hoy, a tu distribuidora", sk_mem: "En el mercado mayorista, con contrato a 60 USD",
 sk_toll: "peaje", sk_gen: "generador y mercado", sk_keep: "te queda",
@@ -322,7 +325,7 @@ attach: s => `Sent with your estimate: ${s}.`,
 done_h_mail: n => `One more step, ${n}.`,
 done_p_mail: c => `Your message to Camila is written in your mail program: it still has to be sent. If it did not open, copy the message and send it to <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
 done_h_sent: n => `Thank you, ${n}.`, done_p_sent: e => `We have received your request. Camila or Iciar will write to ${e}.`,
-copied: "Copied",
+copied: "Copied", sending: "Sending…",
 th: ["Month", "Today", "60 USD contract", "No contract"],
 sk_today: "Today, to your distributor", sk_mem: "On the wholesale market, with a 60 USD contract",
 sk_toll: "toll", sk_gen: "generator and market", sk_keep: "you keep",
@@ -375,7 +378,7 @@ attach: s => `Ihre Schätzung geht mit: ${s}.`,
 done_h_mail: n => `Noch ein Schritt, ${n}.`,
 done_p_mail: c => `Ihre Nachricht an Camila steht in Ihrem E-Mail-Programm: Sie muss noch gesendet werden. Falls es sich nicht geöffnet hat, kopieren Sie die Nachricht und senden Sie sie an <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
 done_h_sent: n => `Vielen Dank, ${n}.`, done_p_sent: e => `Ihre Anfrage ist bei uns eingegangen. Camila oder Iciar schreiben Ihnen an ${e}.`,
-copied: "Kopiert",
+copied: "Kopiert", sending: "Wird gesendet…",
 th: ["Monat", "Heute", "Vertrag zu 60", "Ohne Vertrag"],
 sk_today: "Heute, an Ihren Versorger", sk_mem: "Am Großhandelsmarkt, mit Vertrag zu 60 USD",
 sk_toll: "Netzentgelt", sk_gen: "Erzeuger und Markt", sk_keep: "bleibt bei Ihnen",
@@ -621,18 +624,31 @@ function pedir(ev){
   if(!ok) return;
   const m = mensaje(f);
   S.msg = m.cuerpo; S.nombre = f.nombre; S.email = f.email;
+  // Plan B, para que el pedido no se pierda si el envío automático falla.
   const porCorreo = () => {
-    window.location.href = "mailto:" + CONFIG.correo + "?subject=" + encodeURIComponent(m.asunto) + "&body=" + encodeURIComponent(m.cuerpo);
+    window.location.href = "mailto:" + CONFIG.correo + "?" + (CONFIG.copia ? "cc=" + encodeURIComponent(CONFIG.copia) + "&" : "") +
+      "subject=" + encodeURIComponent(m.asunto) + "&body=" + encodeURIComponent(m.cuerpo);
     listo(false);
   };
   if(!CONFIG.endpoint){ porCorreo(); return; }
-  const R = S.R || {};
-  fetch(CONFIG.endpoint, {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
-    body: JSON.stringify(Object.assign({}, f, {distribuidora: M.DIST[S.d].nombre, clave: S.d, facturaARS: S.ars, kWh: S.kwh, kW: S.kw,
-      precioContrato: S.p, ahorroMin: R.lo != null ? Math.round(R.lo) : null, ahorroMax: R.hi != null ? Math.round(R.hi) : null,
-      tipo: R.modo || null, idioma: lang, mensaje: m.cuerpo, _subject: m.asunto}))})
-    .then(r => { if(!r.ok) throw new Error(String(r.status)); listo(true); })
-    .catch(porCorreo);
+  const R = S.R || {}, D = M.DIST[S.d], con = R.lo != null, red = v => v == null ? null : Math.round(v);
+  const datos = Object.assign({}, f, {web: $("l-web").value, idioma: lang, pagina: window.location.origin + window.location.pathname,
+    distribuidora: D.nombre, provincia: D.prov, clave: S.d, tipo: R.modo || "nada",
+    ars: S.ars, kwh: S.kwh, kw: S.kw, mwh: Math.round(S.kwh * 12 / 1000), precio: con ? S.p : null,
+    ahorroMin: con ? nice(R.lo) : null, ahorroMax: con ? nice(R.hi) : null,
+    pctMin: con ? red(R.lo / R.gudi * 100) : null, pctMax: con ? red(R.hi / R.gudi * 100) : null,
+    hoyUSDMWh: con ? red(R.mono) : null, hoyUSD: con ? nice(R.gudi) : null,
+    umbralMin: con ? red(R.um[0]) : null, umbralMax: con ? red(R.um[1]) : null,
+    positivos: R.modo === "ref" ? R.pos : null, cuadros: R.modo === "ref" ? R.n : null});
+  /* Sale como text/plain a propósito: así el navegador no hace la consulta previa (preflight),
+     que las aplicaciones web de Google Apps Script no contestan. El script lee el JSON igual. */
+  const btn = $("btn-send"), ctl = new AbortController(), reloj = setTimeout(() => ctl.abort(), 20000);
+  btn.disabled = true; btn.textContent = T().sending;
+  fetch(CONFIG.endpoint, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(datos), signal: ctl.signal})
+    .then(r => r.json())
+    .then(j => { if(!j || j.ok !== true) throw new Error((j && j.error) || "sin respuesta"); listo(true); })
+    .catch(porCorreo)
+    .then(() => { clearTimeout(reloj); btn.disabled = false; btn.innerHTML = I18N[lang].lead_btn; });
 }
 function copiar(){
   const fin = () => { $("btn-copy").textContent = T().copied; };
@@ -739,5 +755,5 @@ const q = new URLSearchParams(window.location.search).get("lang");
 if(q && I18N[q]) inicial = q;
 pintarCinta();
 setLang(inicial, false);
-window.MEM_LANDING = {S, EJ, calcular, setLang};   // para las pruebas
+window.MEM_LANDING = {S, EJ, CONFIG, calcular, setLang};   // para las pruebas
 })();

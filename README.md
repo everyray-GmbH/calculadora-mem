@@ -42,6 +42,7 @@ de ese ejemplo; el promedio de sus doce meses es 14%, y la página lo aclara.
 | `construir_landing.py` | Arma `index.html` con la plantilla, `app.js` y el motor de la calculadora. |
 | `calculadora/index.html` | La calculadora. Un solo archivo; de acá sale el motor de cálculo. |
 | `construir.py` | Regenera la calculadora desde el artifact de trabajo. |
+| `servidor/pedido.gs` | El script de Google Apps Script que envía cada pedido de evaluación por correo. Copia de referencia: el que corre vive en script.google.com. |
 | `img/` | Fotos y logo de la página de entrada. |
 | `CNAME` | El dominio de GitHub Pages. Cambiar acá si se mueve de subdominio. |
 | `.nojekyll` | Evita que Pages procese el repo con Jekyll. |
@@ -76,15 +77,31 @@ El script avisa si a un texto le falta la traducción.
 
 Al principio de `landing/app.js`, en `CONFIG`:
 
-- `correo`: a quién le llega el pedido de evaluación.
-- `endpoint`: dirección de un servicio de formularios que acepte un POST con JSON. Vacío, la
-  página abre el programa de correo del visitante con el mensaje ya escrito, y no hay
-  registro de los pedidos que no se llegan a enviar.
+- `endpoint`: la dirección del script de Google que envía los pedidos (ver abajo).
+- `correo` y `copia`: solo para el plan B. Si el envío automático falla, la página abre el
+  programa de correo del visitante con el mensaje ya escrito para esas direcciones.
 - `condiciones`: plazo y honorario de la evaluación, por idioma. Vacío, no se muestra nada.
 - `agenda`: link para agendar una primera llamada. Vacío, no se muestra el botón.
 
 El idioma por defecto es español. `?lang=en` y `?lang=de` abren la página en inglés o alemán,
 y el conmutador recuerda la elección del visitante.
+
+## Pedidos de evaluación por correo
+
+Cuando el visitante pide su evaluación, la página manda los datos al script de
+`servidor/pedido.gs`, publicado como aplicación web de Google Apps Script en la cuenta
+jw@everyray.com (proyecto "mem.everyray.com – Pedidos por correo"). El script envía el correo
+al instante: a Camila, con copia a Iciar, y con "Responder" apuntando al cliente. No guarda
+nada. El visitante se queda en la página y ve la confirmación al lado de su resultado.
+
+- **Cambiar destinatarios:** `PARA` y `COPIA` al principio del script, en script.google.com.
+  Después: Implementar > Administrar implementaciones > editar > versión nueva. La dirección
+  no cambia.
+- **Probar sin molestar a nadie:** un pedido con `prueba: true` llega solo a `PRUEBAS`. La
+  función `probar` del script hace lo mismo desde el editor.
+- **Límites:** 40 pedidos por hora, como freno contra el abuso, y un campo trampa para bots.
+- El remitente es la cuenta que publicó el script. Si esa cuenta se da de baja, hay que
+  publicarlo de nuevo desde otra y actualizar `endpoint`.
 
 ## Pendiente
 
@@ -92,6 +109,6 @@ y el conmutador recuerda la elección del visitante.
   o se pierden la próxima vez que se regenere: las tres filas del cuadro de EDESAL con un
   dígito de más (MT13,2 <300 kW en nov-25 y dic-25, MT33G Riego <300 kW en dic-25) y el
   campo `potContratadaPunta` en `estimar` y `completarAno`, que usa Energía San Juan.
-- Decidir `endpoint`, `condiciones` y `agenda`.
+- Decidir `condiciones` y `agenda`.
 - El "42%" del título se apoya en el ejemplo modelado. Conviene respaldarlo con una factura
   real antes de usarlo en campañas.
