@@ -69,6 +69,16 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 .ticks svg,.checks svg{flex:none;margin-top:2px}
 .hero .note{font-size:13px;color:var(--soft);max-width:44em;margin-top:8px}
 .card{flex:1 1 440px;max-width:460px;background:#fff;color:var(--navy);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px}
+/* Cuántas facturas tiene el visitante. Las dos últimas no estiman acá: abren la
+   calculadora, que es la que sabe trabajar con varios meses. */
+.vias{display:flex;gap:6px;background:var(--g100);border-radius:9999px;padding:4px}
+.vias .via{flex:1 1 0;min-width:0;border:0;border-radius:9999px;background:transparent;
+  color:var(--navy);font:inherit;font-size:14px;font-weight:600;padding:9px 6px;
+  cursor:pointer;white-space:nowrap;transition:background .15s ease}
+.vias .via:hover{background:#fff}
+.vias .via[aria-pressed="true"]{background:var(--navy);color:#fff}
+#via-otra{display:flex;flex-direction:column;gap:14px}
+#via-otra .hint{font-size:15px;color:var(--navy);line-height:1.5}
 .card h2{font-size:28px}
 .f{display:flex;flex-direction:column;gap:6px}.f label,.lbl{font-weight:600;font-size:14px}
 .f input[type=text],.f select{width:100%;font-size:16px;color:var(--navy);background:#fff;border:1px solid var(--g300);border-radius:4px;padding:12px 14px;min-height:48px}
@@ -107,6 +117,12 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 </div>
 <form id="estimate" class="card in d2" novalidate>
 <div class="f" style="gap:8px"><p class="eyebrow" data-i18n="form_eyebrow">Estimación en 30 segundos</p><h2 data-i18n="form_h">¿Qué dice tu factura?</h2></div>
+<div class="vias">
+<button type="button" class="via" data-via="una" aria-pressed="true" data-i18n="via_una">Una factura</button>
+<button type="button" class="via" data-via="algunas" aria-pressed="false" data-i18n="via_alg">Algunas</button>
+<button type="button" class="via" data-via="doce" aria-pressed="false" data-i18n="via_doce">Las doce</button>
+</div>
+<div id="via-una">
 <div class="f"><label for="dist" data-i18n="lbl_dist">¿Quién te factura la luz?</label><select id="dist"></select><p class="hint st"><span class="dot8" id="st-dot" aria-hidden="true"></span><span id="st-txt"></span></p></div>
 <div class="f"><label for="ars" data-i18n="lbl_ars">Total de la factura de un mes (ARS)</label><input id="ars" type="text" inputmode="numeric" autocomplete="off" placeholder="52.845.450"></div>
 <div class="row">
@@ -117,6 +133,12 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <p class="err" id="form-err" role="alert" hidden data-i18n="form_err">Elegí tu distribuidora y completá los tres números de tu factura.</p>
 <button class="btn" type="submit" data-i18n="form_btn">Calcular mi ahorro</button>
 <button class="linkbtn" type="button" id="btn-example" data-i18n="form_ex">¿No tenés una factura a mano? Usá un ejemplo</button>
+</div>
+<div id="via-otra" hidden>
+<p class="hint" id="via-txt"></p>
+<p class="hint" id="via-txt2" data-i18n="via_pie">Es la misma cuenta y el mismo cuadro tarifario; lo que cambia es cuánto le das y cuánto te devuelve.</p>
+<a class="btn" id="via-ir" href="calculadora/"><span data-i18n="via_ir">Abrir la calculadora</span></a>
+</div>
 </form>
 </div>
 </header>

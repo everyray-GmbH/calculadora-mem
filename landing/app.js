@@ -24,6 +24,9 @@ const CONFIG = {
 const I18N = {
 en: {
 nav_how: "How it works", nav_cov: "Your distributor", nav_get: "What you get", nav_team: "Team", nav_cta: "Estimate my savings",
+via_una: "One bill", via_alg: "Some of them", via_doce: "All twelve",
+via_pie: "Same arithmetic, same tariff tables. What changes is how much you give it and how much it gives back.",
+via_ir: "Open the calculator",
 hero_eyebrow: "Wholesale electricity for companies in Argentina",
 hero_h1: `<span>Pay up to</span><span class="big"><span class="cnt" style="--to:42" aria-hidden="true"></span><span class="sr">42</span>%</span><span>less for electricity.</span>`,
 hero_sub: "August 2026, a 600 kW plant in Greater Buenos Aires: USD 23,500 less in a single month, buying power where your distributor buys it: on the wholesale market. Over six months: USD 62,000. Same cable, same quality.",
@@ -124,6 +127,9 @@ foot_note: "The example cases are modelled: they do not correspond to any client
 },
 de: {
 nav_how: "So funktioniert es", nav_cov: "Ihr Versorger", nav_get: "Was Sie bekommen", nav_team: "Team", nav_cta: "Ersparnis berechnen",
+via_una: "Eine Rechnung", via_alg: "Einige", via_doce: "Alle zwölf",
+via_pie: "Dieselbe Rechnung, dieselben Tarifblätter. Es ändert sich nur, wie viel Sie hineingeben und wie viel zurückkommt.",
+via_ir: "Rechner öffnen",
 hero_eyebrow: "Strom vom Großhandelsmarkt für Unternehmen in Argentinien",
 hero_h1: `<span>Zahlen Sie bis zu</span><span class="big"><span class="cnt" style="--to:42" aria-hidden="true"></span><span class="sr">42</span>%</span><span>weniger für Ihren Strom.</span>`,
 hero_sub: "August 2026, ein Werk mit 600 kW im Großraum Buenos Aires: 23.500 USD weniger in einem einzigen Monat, weil der Strom dort gekauft wird, wo ihn auch der Versorger kauft: am Großhandelsmarkt. In sechs Monaten: 62.000 USD. Gleiches Kabel, gleiche Qualität.",
@@ -231,6 +237,8 @@ title: "Pagá hasta 42% menos por tu energía eléctrica — everyray",
 desc: "Comprá la energía de tu empresa directamente en el Mercado Eléctrico Mayorista en lugar de a la distribuidora. Con tres números de una factura estimás tu ahorro, para las 31 distribuidoras del país.",
 meses: ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],
 sel_ph: "Elegí tu distribuidora", grp_nat: "Jurisdicción nacional",
+via_alg_txt: "Cargás las que tengas, de dos en adelante. La calculadora completa el año que falta probando muchos escenarios y te dice hasta dónde se mueve el resultado.",
+via_doce_txt: "El cálculo mes por mes, sin estimar nada: la calculadora reconstruye cada factura concepto por concepto y verifica que cierre.",
 st_ok: "Verificada contra facturas reales.", st_pre: "Cuadros oficiales cargados. Falta validarlos con una factura real.",
 st_ref: "Su cuadro de peaje todavía no está cargado: te damos una estimación de referencia.",
 b_ok: "Verificada", b_pre: "Falta validar", b_ref: "Estimación de referencia",
@@ -284,6 +292,8 @@ title: "Pay up to 42% less for electricity — everyray",
 desc: "Buy your company's electricity directly on Argentina's wholesale market instead of from the distributor. Three numbers from one bill give you a savings estimate, for all 31 distributors in the country.",
 meses: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
 sel_ph: "Choose your distributor", grp_nat: "National jurisdiction",
+via_alg_txt: "Load the ones you have, from two upwards. The calculator fills in the rest of the year across many scenarios and tells you how far the result can move.",
+via_doce_txt: "Month by month, nothing estimated: the calculator rebuilds every bill charge by charge and checks that it adds up.",
 st_ok: "Verified against real bills.", st_pre: "Official tables loaded. Not yet validated against a real bill.",
 st_ref: "Its toll table is not loaded yet: you get a reference estimate.",
 b_ok: "Verified", b_pre: "Not yet validated", b_ref: "Reference estimate",
@@ -337,6 +347,8 @@ title: "Bis zu 42 % weniger für Strom zahlen — everyray",
 desc: "Kaufen Sie den Strom Ihres Unternehmens direkt am argentinischen Großhandelsmarkt statt beim Versorger. Drei Zahlen aus einer Rechnung ergeben eine Schätzung Ihrer Ersparnis, für alle 31 Versorger des Landes.",
 meses: ["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],
 sel_ph: "Versorger wählen", grp_nat: "Nationale Zuständigkeit",
+via_alg_txt: "Laden Sie hoch, was Sie haben, ab zwei Rechnungen. Der Rechner ergänzt das fehlende Jahr über viele Szenarien und zeigt, wie weit das Ergebnis wandern kann.",
+via_doce_txt: "Monat für Monat, nichts geschätzt: der Rechner baut jede Rechnung Posten für Posten nach und prüft, ob sie aufgeht.",
 st_ok: "Mit echten Rechnungen verifiziert.", st_pre: "Offizielle Tabellen geladen. Noch nicht mit einer echten Rechnung validiert.",
 st_ref: "Die Netzentgelttabelle ist noch nicht geladen: Sie erhalten eine Referenzschätzung.",
 b_ok: "Verifiziert", b_pre: "Validierung steht aus", b_ref: "Referenzschätzung",
@@ -437,6 +449,7 @@ function setLang(l, guardar){
   if(guardar){ try{ localStorage.setItem("mem-lang", lang); }catch(e){} }
   ["ars", "kwh", "kw"].forEach(id => { const v = leer(id); if(v > 0) $(id).value = nf(v); });
   pintarSelect(); pintarEstado(); pintarCondiciones(); pintarGrafico(); pintarPila();
+  if(typeof pintarVia === "function") pintarVia();
   if(S.visto) pintarResultado();
 }
 
@@ -748,6 +761,26 @@ $("plot").addEventListener("focusin", ev => { const b = ev.target.closest("butto
 $("plot").addEventListener("pointerleave", () => hover(null));
 $("plot").addEventListener("focusout", () => hover(null));
 
+/* ── cuántas facturas tiene el visitante ──────────────────────────────────
+   Con una, la estimación se hace acá mismo. Con algunas o con las doce hace falta la
+   tabla mes a mes, que vive en la calculadora: el enlace la abre ya parada en ese
+   camino, así no tiene que volver a elegir. */
+const VIA_DESTINO = {algunas: "calculadora/#algunas", doce: "calculadora/#doce"};
+let viaElegida = "una";
+function pintarVia(){
+  for(const b of document.querySelectorAll(".vias .via"))
+    b.setAttribute("aria-pressed", String(b.dataset.via === viaElegida));
+  const otra = viaElegida !== "una";
+  $("via-una").hidden = otra;
+  $("via-otra").hidden = !otra;
+  if(otra){
+    $("via-txt").textContent = T()[viaElegida === "algunas" ? "via_alg_txt" : "via_doce_txt"];
+    $("via-ir").setAttribute("href", VIA_DESTINO[viaElegida]);
+  }
+}
+for(const b of document.querySelectorAll(".vias .via"))
+  b.addEventListener("click", () => { viaElegida = b.dataset.via; pintarVia(); });
+
 /* ── arranque: ?lang= manda, después lo que el visitante eligió antes; si no, español ── */
 let inicial = "es";
 try{ inicial = localStorage.getItem("mem-lang") || "es"; }catch(e){}
@@ -755,5 +788,6 @@ const q = new URLSearchParams(window.location.search).get("lang");
 if(q && I18N[q]) inicial = q;
 pintarCinta();
 setLang(inicial, false);
+pintarVia();
 window.MEM_LANDING = {S, EJ, CONFIG, calcular, setLang};   // para las pruebas
 })();

@@ -2523,7 +2523,26 @@ const anchoReal = () => document.documentElement.style
 anchoReal();
 addEventListener("resize", anchoReal);
 
+/* La página de entrada manda al visitante acá con el camino ya elegido. Solo se admite
+   un nombre de los tres: cualquier otra cosa en la dirección se ignora, y entonces el
+   paso 2 se muestra sin elegir, como si hubiera entrado de cero. */
+const VIA_DIRECCION = {una:"rapida", rapida:"rapida", algunas:"parcial",
+                       parcial:"parcial", doce:"exacta", exacta:"exacta"};
+function viaPedida(){
+  return VIA_DIRECCION[(location.hash || "").replace(/^#/, "").toLowerCase()] || null;
+}
+addEventListener("hashchange", () => {
+  const v = viaPedida();
+  if(v && v !== via) elegirVia(v);
+});
+
 render();
+
+/* Se elige con la misma función que usa el botón, y no poniendo la variable a mano: así
+   el camino de las facturas arranca con la tabla vacía, y no con el caso de ejemplo que
+   trae la calculadora, que el visitante podría tomar por suyo. */
+const pedida = viaPedida();
+if(pedida) elegirVia(pedida);
 </script>
 </body>
 </html>
