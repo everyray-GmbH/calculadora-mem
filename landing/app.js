@@ -238,6 +238,8 @@ res_eyebrow: n => `Tu estimación · ${n}`,
 mega: (a, b) => `${a} <small>a</small> ${b} <small>USD por año</small>`,
 mega1: a => `${a} <small>USD por año</small>`,
 mega_neg: p => `A ${p} USD/MWh el cambio no se paga solo.`,
+mega_juego: a => `<small>hasta</small> ${a} <small>USD por año</small>`,
+sub_juego: n => `Es lo que está en juego en tu factura, para un lado o para el otro: de qué lado caés lo define el cuadro de peaje de ${n}, que todavía no cargamos.`,
 sub_pos: (a, b) => a === b ? `Cerca del ${a}% de lo que pagás hoy por la electricidad.` : `Entre ${a}% y ${b}% de lo que pagás hoy por la electricidad.`,
 sub_mix: "Con tu consumo el resultado está en el límite: depende de tu perfil horario.",
 sub_mix_ref: (n, t) => `Con tu factura, el cambio conviene en ${n} de los ${t} cuadros de peaje que tenemos cargados.`,
@@ -265,7 +267,7 @@ as_own: (t, a, b, p) => `Supuestos: una factura leída como mes promedio; tres p
 as_ref: (t, p) => `Supuestos: una factura leída como mes promedio; tres perfiles horarios y tres estacionales; potencia registrada entre el 85% y el 100% de la contratada; los ${t} cuadros de peaje cargados, de media tensión; contrato a ${p} USD/MWh; impuestos incluidos. No incluye los costos de ser agente del mercado.`,
 calc: `¿Tenés tus 12 facturas a mano? La <a href="calculadora/">calculadora detallada</a> hace el cálculo mes por mes.`,
 p_pos_t: "Convertí el rango en un número.", p_pos_p: "Con tus 12 facturas reconstruimos cada concepto y te decimos tu ahorro exacto, no un rango.",
-p_ref_t: n => `Cargamos el cuadro de ${n} para vos.`, p_ref_p: "Tu estimación es un rango ancho porque todavía no tenemos el cuadro de peaje de tu distribuidora. Con tus 12 facturas lo cargamos y lo convertimos en un número.",
+p_ref_t: n => `Cargamos el cuadro de ${n} para vos.`, p_ref_p: "Lo que decide tu resultado es el cuadro de peaje de tu distribuidora, y todavía no lo tenemos cargado. Con tus 12 facturas lo cargamos, lo verificamos y la estimación pasa a ser un número con signo.",
 p_fix_t: "Revisá los datos y probá de nuevo.", p_fix_p: "Si los números de tu factura no cierran, mandánosla y la leemos con vos.",
 p_neg_t: "Puede que tu palanca sea otra.", p_neg_p: "A este precio el cambio no se paga solo. La potencia contratada y el factor de potencia suelen rendir antes: los revisamos con tus facturas.",
 attach: s => `Va con tu estimación: ${s}.`,
@@ -293,6 +295,8 @@ res_eyebrow: n => `Your estimate · ${n}`,
 mega: (a, b) => `<small>USD</small> ${a} <small>to</small> ${b} <small>a year</small>`,
 mega1: a => `<small>USD</small> ${a} <small>a year</small>`,
 mega_neg: p => `At ${p} USD/MWh, switching does not pay for itself.`,
+mega_juego: a => `<small>up to USD</small> ${a} <small>a year</small>`,
+sub_juego: n => `That is what is at stake in your bill, in one direction or the other: which side you land on is decided by the ${n} toll table, which we have not loaded yet.`,
 sub_pos: (a, b) => a === b ? `About ${a}% of what you pay for electricity today.` : `Between ${a}% and ${b}% of what you pay for electricity today.`,
 sub_mix: "With your consumption the result is borderline: it depends on your hourly profile.",
 sub_mix_ref: (n, t) => `With your bill, switching pays under ${n} of the ${t} toll tables we have loaded.`,
@@ -320,7 +324,7 @@ as_own: (t, a, b, p) => `Assumptions: one bill read as an average month; three h
 as_ref: (t, p) => `Assumptions: one bill read as an average month; three hourly and three seasonal profiles; registered power between 85% and 100% of contracted power; the ${t} medium-voltage toll tables loaded; contract at ${p} USD/MWh; taxes included. Excludes the cost of being a market agent.`,
 calc: `Have your 12 bills at hand? The <a href="calculadora/">detailed calculator</a> (in Spanish) does the month-by-month calculation.`,
 p_pos_t: "Turn the range into one number.", p_pos_p: "With your 12 bills we rebuild every line item and tell you your exact savings, not a range.",
-p_ref_t: n => `We load the ${n} table for you.`, p_ref_p: "Your estimate is a wide range because we do not have your distributor's toll table yet. With your 12 bills we load it and turn the range into one number.",
+p_ref_t: n => `We load the ${n} table for you.`, p_ref_p: "What decides your result is your distributor's toll table, and we have not loaded it yet. With your 12 bills we load it, verify it, and the estimate becomes one number with a sign.",
 p_fix_t: "Check the figures and try again.", p_fix_p: "If the numbers on your bill do not add up, send it to us and we will read it with you.",
 p_neg_t: "Your lever may be a different one.", p_neg_p: "At this price, switching does not pay for itself. Contracted power and power factor usually pay off first: we review them with your bills.",
 attach: s => `Sent with your estimate: ${s}.`,
@@ -348,6 +352,8 @@ res_eyebrow: n => `Ihre Schätzung · ${n}`,
 mega: (a, b) => `${a} <small>bis</small> ${b} <small>USD pro Jahr</small>`,
 mega1: a => `${a} <small>USD pro Jahr</small>`,
 mega_neg: p => `Bei ${p} USD/MWh trägt sich der Wechsel nicht.`,
+mega_juego: a => `<small>bis zu</small> ${a} <small>USD pro Jahr</small>`,
+sub_juego: n => `So viel steht in Ihrer Rechnung auf dem Spiel – in die eine oder die andere Richtung: Welche Seite es wird, entscheidet die Netzentgelttabelle von ${n}, die uns noch fehlt.`,
 sub_pos: (a, b) => a === b ? `Rund ${a} % dessen, was Sie heute für Strom zahlen.` : `Zwischen ${a} % und ${b} % dessen, was Sie heute für Strom zahlen.`,
 sub_mix: "Bei Ihrem Verbrauch liegt das Ergebnis an der Grenze: Es hängt von Ihrem Stundenprofil ab.",
 sub_mix_ref: (n, t) => `Mit Ihrer Rechnung lohnt sich der Wechsel in ${n} der ${t} geladenen Netzentgelttabellen.`,
@@ -375,7 +381,7 @@ as_own: (t, a, b, p) => `Annahmen: eine Rechnung als Durchschnittsmonat gelesen;
 as_ref: (t, p) => `Annahmen: eine Rechnung als Durchschnittsmonat gelesen; drei Stunden- und drei Saisonprofile; gemessene Leistung zwischen 85 % und 100 % der Vertragsleistung; die ${t} geladenen Netzentgelttabellen der Mittelspannung; Vertrag zu ${p} USD/MWh; Steuern enthalten. Ohne die Kosten als Marktteilnehmer.`,
 calc: `Haben Sie Ihre 12 Rechnungen zur Hand? Der <a href="calculadora/">Detailrechner</a> (auf Spanisch) rechnet Monat für Monat.`,
 p_pos_t: "Machen Sie aus der Spanne eine Zahl.", p_pos_p: "Mit Ihren 12 Rechnungen rechnen wir jede Position nach und nennen Ihnen Ihre genaue Ersparnis, keine Spanne.",
-p_ref_t: n => `Wir laden die Tabelle von ${n} für Sie.`, p_ref_p: "Ihre Schätzung ist eine breite Spanne, weil uns die Netzentgelttabelle Ihres Versorgers noch fehlt. Mit Ihren 12 Rechnungen laden wir sie und machen daraus eine Zahl.",
+p_ref_t: n => `Wir laden die Tabelle von ${n} für Sie.`, p_ref_p: "Über Ihr Ergebnis entscheidet die Netzentgelttabelle Ihres Versorgers, die uns noch fehlt. Mit Ihren 12 Rechnungen laden und prüfen wir sie, und aus der Schätzung wird eine Zahl mit Vorzeichen.",
 p_fix_t: "Bitte prüfen Sie die Angaben und versuchen Sie es erneut.", p_fix_p: "Wenn die Zahlen Ihrer Rechnung nicht zusammenpassen, schicken Sie sie uns und wir lesen sie gemeinsam.",
 p_neg_t: "Vielleicht ist Ihr Hebel ein anderer.", p_neg_p: "Bei diesem Preis trägt sich der Wechsel nicht. Vertragsleistung und Leistungsfaktor bringen meist früher etwas: Wir prüfen beides anhand Ihrer Rechnungen.",
 attach: s => `Ihre Schätzung geht mit: ${s}.`,
@@ -550,8 +556,18 @@ function pintarResultado(){
   }
   pan.hidden = false;
   const lo = nice(R.lo), hi = nice(R.hi), ref = R.modo === "ref";
+  /* Sin cuadro propio, el signo del resultado lo decide el peaje — que es justo lo que no
+     sabemos de este visitante. Mostrar el extremo bueno del rango sería dar el mejor de los
+     ocho casos cuando la mitad son pérdida, así que se muestra cuánto está en juego. */
+  const mezcla = ref && R.pts.length && R.pos > 0 && R.pos < R.n;
   let mega, sub;
-  if(R.lo > 0){
+  if(mezcla){
+    // El máximo es el extremo del rango, no el punto más alto: así el número del titular
+    // es uno de los dos que se leen debajo de la barra.
+    const mag = Math.max(Math.abs(lo), Math.abs(hi));
+    mega = t.mega_juego(nf(mag));
+    sub = t.sub_juego(D.nombre) + " " + t.sub_mix_ref(R.pos, R.n);
+  } else if(R.lo > 0){
     mega = lo === hi ? t.mega1(nf(lo)) : t.mega(nf(lo), nf(hi));
     sub = t.sub_pos(nf(Math.round(R.lo / R.gudi * 100)), nf(Math.round(R.hi / R.gudi * 100)));
     if(ref) sub += " " + t.sub_mix_ref(R.pos, R.n);
