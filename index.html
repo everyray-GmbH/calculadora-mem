@@ -41,6 +41,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}@keyframes cnt{from{--n:0}to{--n:var(--to)}}@keyframes flow{to{background-position:24px 50%}}@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}@keyframes marq{to{transform:translateX(-50%)}}@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
 .in{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}.d5{animation-delay:.6s}.d6{animation-delay:.72s}.d7{animation-delay:.84s}.d8{animation-delay:.96s}
 .cnt{--n:var(--to);counter-reset:n var(--n);animation:cnt 2s cubic-bezier(.2,.7,.2,1) .4s both}.cnt::after{content:counter(n)}
+.cnt.b{counter-reset:m var(--n)}.cnt.b::after{content:counter(m)}
 @supports (animation-timeline:view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}.wp{animation:wipe linear both;animation-timeline:view();animation-range:entry 25% cover 38%}.cv{animation:cnt linear both;animation-timeline:view();animation-range:entry 10% entry 100%}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -106,13 +107,13 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <div class="hero-l">
 <p class="eyebrow in" data-i18n="hero_eyebrow">Energía mayorista para empresas en Argentina</p>
 <h1 class="in d1" data-i18n="hero_h1"><span>Pagá hasta</span><span class="big"><span class="cnt" style="--to:42" aria-hidden="true"></span><span class="sr">42</span>%</span><span>menos por tu energía eléctrica.</span></h1>
-<p class="lead in d2" data-i18n="hero_sub">Agosto de 2026, una planta de 600 kW en el Gran Buenos Aires: USD 23.500 menos en un solo mes, comprando la energía donde la compra tu distribuidora: en el mercado mayorista. En seis meses, USD 62.000. Mismo cable, misma calidad.</p>
+<p class="lead in d2" data-i18n="hero_sub">Agosto de 2026, una planta de 600 kW en el Gran Buenos Aires: USD 24.100 menos en un solo mes, comprando la energía donde la compra tu distribuidora: en el mercado mayorista. En seis meses, USD 66.000. Mismo cable, misma calidad.</p>
 <ul class="ticks in d3">
 <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="hero_b1">Todas las distribuidoras</span></li>
 <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="hero_b2">Tu número en 30 segundos</span></li>
 <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="hero_b3">Sin registrarte</span></li>
 </ul>
-<p class="note in d4" data-i18n="hero_note">Ejemplo modelado: cuadros tarifarios y de peaje oficiales de Edenor, contrato de energía a 60 USD/MWh, 2.924 MWh al año. Promedio de doce meses: 14%. Tu resultado depende de tu distribuidora. Foto: parque solar Lönnewitz, Alemania, un proyecto de everyray.</p>
+<p class="note in d4" data-i18n="hero_note">Ejemplo modelado: cuadros tarifarios y de peaje oficiales de Edenor, contrato de energía a 58 USD/MWh, 2.924 MWh al año. Promedio de doce meses: 16%. Tu resultado depende de tu distribuidora. Foto: parque solar Lönnewitz, Alemania, un proyecto de everyray.</p>
 </div>
 <form id="estimate" class="card in d2" novalidate>
 <div class="f" style="gap:8px"><p class="eyebrow" data-i18n="form_eyebrow">Estimación en 30 segundos</p><h2 data-i18n="form_h">¿Qué dice tu factura?</h2></div>
@@ -242,7 +243,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 @media (max-width:640px){.stats{gap:24px 20px;padding-block:44px 0}.stats>div{flex:1 1 140px;font-size:14px;line-height:1.45}.stats .n{font-size:38px}}
 </style>
 <section class="wrap stats" aria-label="Cifras">
-<div class="rv"><p class="n"><span aria-hidden="true"><span class="cnt cv" style="--to:50"></span>–<span class="cnt cv" style="--to:70"></span></span><span class="sr">50–70</span></p><p data-i18n="stat2">USD por MWh. Ahí se negocian hoy los contratos de energía.</p></div>
+<div class="rv"><p class="n"><span aria-hidden="true"><span class="cnt cv" style="--to:50"></span>–<span class="cnt cv b" style="--to:70"></span></span><span class="sr">50–70</span></p><p data-i18n="stat2">USD por MWh. Ahí se negocian hoy los contratos de energía.</p></div>
 <div class="rv"><p class="n"><span aria-hidden="true"><span class="cnt cv" style="--to:30"></span> kW</span><span class="sr">30 kW</span></p><p data-i18n="stat4">de demanda alcanzan para comprar en el mercado mayorista.</p></div>
 </section>
 
@@ -333,7 +334,7 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 <p class="eyebrow" data-i18n="ch_eyebrow">El segundo beneficio</p>
 <h2 class="h2" data-i18n="ch_h">Más bajo. Y previsible.</h2>
 <p class="lead" data-i18n="ch_p1">El precio regulado se mueve con cada resolución tarifaria. En nuestro ejemplo fue de 117 a 244 USD por MWh en doce meses.</p>
-<p data-i18n="ch_p2">Un contrato en dólares mantuvo a la misma planta entre 119 y 142. Sabés lo que vas a pagar antes de que empiece el mes.</p>
+<p data-i18n="ch_p2">Un contrato en dólares mantuvo a la misma planta entre 116 y 139. Sabés lo que vas a pagar antes de que empiece el mes.</p>
 <p class="urg" data-i18n="ch_p3"><b>Y lo que viene todavía no llegó a tu factura.</b> El precio spot que paga tu distribuidora pasó de 55,5 a 189,1 USD por MWh entre noviembre de 2025 y junio de 2026, y en julio seguía en 168,6. El precio regulado que te cobran a vos subió 38% en el mismo período: de 51,1 a 70,7. La diferencia se traslada con cada resolución tarifaria.</p>
 <p class="ph" data-i18n="ch_src">Precio monómico del MEM, Síntesis del Mercado Eléctrico Mayorista, julio de 2026.</p>
 </div>
@@ -1051,9 +1052,9 @@ via_ir: "Send us the bills",
 attach_via: "You are asking for the full analysis: we will reply with how to send the bills.",
 hero_eyebrow: "Wholesale electricity for companies in Argentina",
 hero_h1: `<span>Pay up to</span><span class="big"><span class="cnt" style="--to:42" aria-hidden="true"></span><span class="sr">42</span>%</span><span>less for electricity.</span>`,
-hero_sub: "August 2026, a 600 kW plant in Greater Buenos Aires: USD 23,500 less in a single month, buying power where your distributor buys it: on the wholesale market. Over six months: USD 62,000. Same cable, same quality.",
+hero_sub: "August 2026, a 600 kW plant in Greater Buenos Aires: USD 24,100 less in a single month, buying power where your distributor buys it: on the wholesale market. Over six months: USD 66,000. Same cable, same quality.",
 hero_b1: "Every distributor", hero_b2: "Your number in 30 seconds", hero_b3: "No sign-up",
-hero_note: "Modelled example: official Edenor tariff and toll tables, energy contract at 60 USD/MWh, 2,924 MWh a year. Average over twelve months: 14%. Your result depends on your distributor. Photo: Lönnewitz solar park, Germany, an everyray project.",
+hero_note: "Modelled example: official Edenor tariff and toll tables, energy contract at 58 USD/MWh, 2,924 MWh a year. Average over twelve months: 16%. Your result depends on your distributor. Photo: Lönnewitz solar park, Germany, an everyray project.",
 form_eyebrow: "30-second estimate", form_h: "What does your bill say?",
 lbl_dist: "Who bills your electricity?", lbl_ars: "Bill total for one month (ARS)", lbl_kwh: "Consumption (kWh)", lbl_kw: "Contracted power (kW)",
 form_hint: "All three numbers are on the first page of your bill.",
@@ -1099,7 +1100,7 @@ ch_eyebrow: "The second benefit", ch_h: "Lower. And predictable.",
 ch_p1: "The regulated price moves with every tariff resolution. In our example it went from 117 to 244 USD per MWh within twelve months.",
 ch_p3: "<b>And what is coming has not reached your bill yet.</b> The spot price your distributor pays went from 55.5 to 189.1 USD per MWh between November 2025 and June 2026, and in July it was still 168.6. The regulated price you are charged rose 38% over the same period: from 51.1 to 70.7. The gap is passed through with each tariff resolution.",
 ch_src: "MEM monomic price, Wholesale Electricity Market Report, July 2026.",
-ch_p2: "A dollar contract kept the same plant between 119 and 142. You know what you will pay before the month begins.",
+ch_p2: "A dollar contract kept the same plant between 116 and 139. You know what you will pay before the month begins.",
 ch_title: "All-in price per MWh, month by month",
 lg_today: "Today, through the distributor", lg_contract: "Wholesale with a 60 USD contract", lg_spot: "Wholesale without a contract",
 ch_show: "Show the numbers",
@@ -1159,9 +1160,9 @@ via_ir: "Rechnungen schicken",
 attach_via: "Sie fordern die vollständige Analyse an: Wir antworten mit dem Weg für die Rechnungen.",
 hero_eyebrow: "Strom vom Großhandelsmarkt für Unternehmen in Argentinien",
 hero_h1: `<span>Zahlen Sie bis zu</span><span class="big"><span class="cnt" style="--to:42" aria-hidden="true"></span><span class="sr">42</span>%</span><span>weniger für Ihren Strom.</span>`,
-hero_sub: "August 2026, ein Werk mit 600 kW im Großraum Buenos Aires: 23.500 USD weniger in einem einzigen Monat, weil der Strom dort gekauft wird, wo ihn auch der Versorger kauft: am Großhandelsmarkt. In sechs Monaten: 62.000 USD. Gleiches Kabel, gleiche Qualität.",
+hero_sub: "August 2026, ein Werk mit 600 kW im Großraum Buenos Aires: 24.100 USD weniger in einem einzigen Monat, weil der Strom dort gekauft wird, wo ihn auch der Versorger kauft: am Großhandelsmarkt. In sechs Monaten: 66.000 USD. Gleiches Kabel, gleiche Qualität.",
 hero_b1: "Jeder Versorger", hero_b2: "Ihre Zahl in 30 Sekunden", hero_b3: "Ohne Anmeldung",
-hero_note: "Modellbeispiel: offizielle Tarif- und Netzentgelttabellen von Edenor, Energievertrag zu 60 USD/MWh, 2.924 MWh pro Jahr. Durchschnitt über zwölf Monate: 14 %. Ihr Ergebnis hängt von Ihrem Versorger ab. Foto: Solarpark Lönnewitz, Deutschland, ein Projekt von everyray.",
+hero_note: "Modellbeispiel: offizielle Tarif- und Netzentgelttabellen von Edenor, Energievertrag zu 58 USD/MWh, 2.924 MWh pro Jahr. Durchschnitt über zwölf Monate: 16 %. Ihr Ergebnis hängt von Ihrem Versorger ab. Foto: Solarpark Lönnewitz, Deutschland, ein Projekt von everyray.",
 form_eyebrow: "Schätzung in 30 Sekunden", form_h: "Was steht auf Ihrer Rechnung?",
 lbl_dist: "Wer stellt Ihre Stromrechnung?", lbl_ars: "Rechnungsbetrag eines Monats (ARS)", lbl_kwh: "Verbrauch (kWh)", lbl_kw: "Vertragsleistung (kW)",
 form_hint: "Alle drei Zahlen stehen auf der ersten Seite Ihrer Rechnung.",
@@ -1207,7 +1208,7 @@ ch_eyebrow: "Der zweite Vorteil", ch_h: "Niedriger. Und planbar.",
 ch_p1: "Der regulierte Preis bewegt sich mit jedem Tarifbeschluss. In unserem Beispiel stieg er in zwölf Monaten von 117 auf 244 USD pro MWh.",
 ch_p3: "<b>Und was kommt, steht noch nicht auf Ihrer Rechnung.</b> Der Spotpreis, den Ihr Versorger zahlt, stieg zwischen November 2025 und Juni 2026 von 55,5 auf 189,1 USD pro MWh, im Juli lag er noch bei 168,6. Der regulierte Preis, den Sie zahlen, stieg im selben Zeitraum um 38 %: von 51,1 auf 70,7. Die Differenz wird mit jedem Tarifbeschluss weitergereicht.",
 ch_src: "Monomischer MEM-Preis, Bericht zum Großhandelsmarkt, Juli 2026.",
-ch_p2: "Ein Dollar-Vertrag hielt dasselbe Werk zwischen 119 und 142. Sie wissen vor Monatsbeginn, was Sie zahlen.",
+ch_p2: "Ein Dollar-Vertrag hielt dasselbe Werk zwischen 116 und 139. Sie wissen vor Monatsbeginn, was Sie zahlen.",
 ch_title: "Gesamtpreis pro MWh, Monat für Monat",
 lg_today: "Heute, über den Versorger", lg_contract: "Großhandel mit Vertrag zu 60 USD", lg_spot: "Großhandel ohne Vertrag",
 ch_show: "Zahlen anzeigen",
