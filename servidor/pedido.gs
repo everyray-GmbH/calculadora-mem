@@ -14,6 +14,8 @@ const COPIA = "iv@everyray.com";
 const PRUEBAS = "jw@everyray.com";   // los pedidos marcados como prueba llegan solo acá
 const MAX_POR_HORA = 40;             // freno por si alguien usa la dirección para mandar basura
 
+/* Qué pidió el visitante: el que manda facturas es el contacto más caliente. */
+const VIAS = {una: "estimación de una factura", algunas: "análisis con algunas facturas", doce: "análisis con las doce facturas"};
 const TIPO = {
   ok: "cuadros propios, verificados contra facturas",
   pre: "cuadros propios, sin validar",
@@ -47,7 +49,7 @@ function enviar(d) {
   const signo = v => (v > 0 ? "+" : "") + miles(v);
   const tramo = (a, b, f) => f(a) === f(b) ? f(a) : f(a) + " a " + f(b);
 
-  const nombre = txt(d.nombre), empresa = txt(d.empresa), email = txt(d.email), tel = txt(d.tel, 60);
+  const nombre = txt(d.nombre), empresa = txt(d.empresa), email = txt(d.email);
   if (!nombre || !empresa || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "datos";
   if (!hayCupo()) return "cupo";
   if (MailApp.getRemainingDailyQuota() < 2) return "cuota";
@@ -56,8 +58,13 @@ function enviar(d) {
   const ars = num(d.ars), kwh = num(d.kwh), kw = num(d.kw), mwh = num(d.mwh), precio = num(d.precio);
   const lo = num(d.ahorroMin), hi = num(d.ahorroMax);
   const f = [];   // [etiqueta, valor]; null separa bloques
-  f.push(["Nombre", nombre], ["Empresa", empresa], ["Email", email], ["Teléfono", tel || "—"],
-         ["Tiene sus 12 facturas a mano", d.facturas ? "sí" : "no"], null);
+  /* El pedido chico (informe mensual de precios) viaja por el mismo canal: no trae
+     factura ni estimación, y lleva su propio asunto para que se distinga de un lead. */
+  const esInforme = txt(d.pedido, 10) === "informe";
+  f.push(["Nombre", nombre], ["Empresa", empresa], ["Email", email],
+         ["Qué pidió", esInforme ? "el informe mensual de precios" : (VIAS[txt(d.via, 10)] || "estimación de una factura")]);
+  if (!esInforme) f.push(["Tiene sus 12 facturas a mano", d.facturas ? "sí" : "no"]);
+  f.push(null);
   f.push(["Distribuidora", dist + (prov ? " — " + prov : "")]);
   if (ars != null) f.push(["Factura del mes", "$ " + miles(ars)]);
   if (kwh != null) f.push(["Consumo del mes", miles(kwh) + " kWh"]);
@@ -77,7 +84,9 @@ function enviar(d) {
   f.push(null, ["Idioma de la página", txt(d.idioma, 5) || "—"], ["Enviado desde", txt(d.pagina, 120) || "—"]);
 
   const prueba = d.prueba === true;
-  const asunto = (prueba ? "[PRUEBA] " : "") + "Pedido MEM: " + empresa + " · " + dist + (kw != null ? " · " + miles(kw) + " kW" : "");
+  const asunto = (prueba ? "[PRUEBA] " : "") + (esInforme
+    ? "Informe mensual: " + empresa
+    : "Pedido MEM: " + empresa + " · " + dist + (kw != null ? " · " + miles(kw) + " kW" : ""));
   const cabeza = "Nuevo pedido de evaluación desde mem.everyray.com.";
   const pie = "Para contestarle, usá Responder: la respuesta le llega a " + email + ".";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -109,7 +118,7 @@ function salida(o) {
 /** Para correr una vez desde el editor: pide el permiso de envío y manda una prueba a PRUEBAS. */
 function probar() {
   const error = enviar({prueba: true, nombre: "Ana Pérez", empresa: "Alimentos del Sur S.A.", email: "ana.perez@example.com",
-    tel: "+54 11 5555 0000", facturas: true, distribuidora: "EDENOR", provincia: "CABA y GBA norte/oeste", tipo: "ok",
+    via: "doce", facturas: true, distribuidora: "EDENOR", provincia: "CABA y GBA norte/oeste", tipo: "ok",
     ars: 52845450, kwh: 243667, kw: 600, mwh: 2924, precio: 60, ahorroMin: 59500, ahorroMax: 64500, pctMin: 13, pctMax: 15,
     hoyUSDMWh: 151, hoyUSD: 442000, umbralMin: 76, umbralMax: 77, idioma: "es", pagina: "prueba desde el editor"});
   console.log(error ? "No salió: " + error : "Prueba enviada a " + PRUEBAS);

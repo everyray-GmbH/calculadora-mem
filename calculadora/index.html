@@ -22,6 +22,11 @@
 </style>
 </head>
 <body>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#01103d">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Lexend:wght@500;600;700&display=swap">
@@ -668,7 +673,7 @@ es a quién le pagás la energía, y que ese precio deja de fijarlo el Estado pa
   <div id="veredicto"></div>
   <div class="ctl">
     <label for="sl-precio">Probá otro precio de contrato
-      <input type="range" id="sl-precio" min="40" max="100" step="1" value="60">
+      <input type="range" id="sl-precio" min="40" max="100" step="1" value="58">
     </label>
     <div>
       <div class="readout"><span id="rd-precio">60</span><span class="sm muted"> USD/MWh</span></div>
@@ -997,7 +1002,9 @@ const MEM = {
 
 const IVA = 0.27;
 const MATER = [55,70];
-const PRECIO_REF = 60;
+/* 58: es donde se cotizan hoy los contratos anuales planos. Arrancar en 60 ponía
+   el peor de los precios reales como valor por defecto. */
+const PRECIO_REF = 58;
 
 /* Caso de ejemplo de San Luis — 9 facturas reales de EDESAL, todas reconstruidas
    concepto por concepto desde el cuadro oficial, sin una sola discrepancia. */

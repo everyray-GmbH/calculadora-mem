@@ -15,9 +15,15 @@ const CONFIG = {
   correo: "camila.mackinnon@everyray.com",
   copia: "iv@everyray.com",
   // Plazo y honorario de la evaluación, por idioma. Vacío: no se muestra nada.
-  condiciones: {es: "", en: "", de: ""},
+  condiciones: {
+    es: "El informe llega dentro de los 3 días hábiles de recibidas tus facturas.",
+    en: "The report arrives within 3 business days of receiving your bills.",
+    de: "Der Bericht kommt innerhalb von 3 Werktagen nach Eingang Ihrer Rechnungen."},
   // Link para agendar una primera llamada. Vacío: no se muestra el botón.
-  agenda: "https://calendly.com/iciar-vargas/30min"
+  agenda: "https://calendly.com/iciar-vargas/30min",
+  /* Analítica. Vacío: no se carga ningún script y no sale ni un pedido a ningún lado.
+     Con el dominio puesto se carga Plausible y se miden los pasos del embudo. */
+  analitica: ""
 };
 
 /* ── textos fijos: inglés y alemán (el español se lee del HTML al cargar) ── */
@@ -25,36 +31,46 @@ const I18N = {
 en: {
 nav_how: "How it works", nav_cov: "Your distributor", nav_get: "What you get", nav_team: "Team", nav_cta: "Estimate my savings",
 via_una: "One bill", via_alg: "Some of them", via_doce: "All twelve",
-via_pie: "Same arithmetic, same tariff tables. What changes is how much you give it and how much it gives back.",
-via_ir: "Open the calculator",
+via_ir: "Send us the bills",
+attach_via: "You are asking for the full analysis: we will reply with how to send the bills.",
 hero_eyebrow: "Wholesale electricity for companies in Argentina",
 hero_h1: `<span>Pay up to</span><span class="big"><span class="cnt" style="--to:42" aria-hidden="true"></span><span class="sr">42</span>%</span><span>less for electricity.</span>`,
-hero_sub: "August 2026, a 600 kW plant in Greater Buenos Aires: USD 23,500 less in a single month, buying power where your distributor buys it: on the wholesale market. Over six months: USD 62,000. Same cable, same quality.",
+hero_sub: "August 2026, a 600 kW plant in Greater Buenos Aires: USD 24,100 less in a single month, buying power where your distributor buys it: on the wholesale market. Over six months: USD 66,000. Same cable, same quality.",
 hero_b1: "Every distributor", hero_b2: "Your number in 30 seconds", hero_b3: "No sign-up",
-hero_note: "Modelled example: official Edenor tariff and toll tables, energy contract at 60 USD/MWh, 2,924 MWh a year. Average over twelve months: 14%. Your result depends on your distributor. Photo: Lönnewitz solar park, Germany, an everyray project.",
+hero_note: "Modelled example: official Edenor tariff and toll tables, energy contract at 58 USD/MWh, 2,924 MWh a year. Average over twelve months: 16%. Your result depends on your distributor. Photo: Lönnewitz solar park, Germany, an everyray project.",
 form_eyebrow: "30-second estimate", form_h: "What does your bill say?",
 lbl_dist: "Who bills your electricity?", lbl_ars: "Bill total for one month (ARS)", lbl_kwh: "Consumption (kWh)", lbl_kw: "Contracted power (kW)",
 form_hint: "All three numbers are on the first page of your bill.",
 form_err: "Choose your distributor and enter the three numbers from your bill.",
 form_btn: "Estimate my savings", form_ex: "No bill at hand? Use example figures",
-price_lbl: "Energy contract price", price_hint: "Contracts trade between 55 and 70 USD/MWh today.",
+inf_eyebrow: "Not the right moment yet", inf_h: "The MEM price, once a month.",
+inf_p: "If you are not ready to send bills today, follow the price anyway. Once a month we send you what happened to the spot price, to the regulated price and to what is being signed. No calls, and you can unsubscribe whenever you want.",
+lbl_name_s: "Your name", lbl_company_s: "Company", lbl_email_s: "Work email",
+inf_err: "Name, company and a valid email, please.", inf_ok: "Done. The next one is on its way.",
+inf_btn: "Send me the report",
+inf_subj: "Monthly MEM price report",
+stat2: "is how much the spot price behind your tariff rose between November 2025 and June 2026. A dollar contract does not move.",
+faq6_q: "When can I enter?", faq6_a: "Until now, entry to the wholesale market was requested in quarterly windows. Resolution 293/2026 replaced them with a monthly procedure, in force since 1 December 2026: the first approval month is January 2027, so the first admissions under the new regime can take effect on 1 February. To be in that window, the assessment has to be done before.",
+mid_btn: "See what it would be for you",
+price_lbl: "Energy contract price", price_hint: "This is the price you would negotiate with the generator. Move it to see how much your result changes.",
 pitch_eyebrow: "Next step",
-pitch_b1: "Your exact savings and your break-even contract price",
-pitch_b2: "A review of contracted power and power factor, the levers that need no change of regime",
-pitch_b3: "A straight answer: if switching does not pay, we tell you that too",
+pitch_b1: "The contract price being signed today for your size and your region — market data you cannot work out from a bill",
+pitch_b2: "A review of contracted power and power factor: in two sites in Tucumán that was half of the total saving, with no change of regime",
+pitch_prueba: "We have already done this with companies in Buenos Aires, Córdoba, Tucumán and San Luis: twelve bills each, rebuilt one by one against their distributor's official table.",
+pitch_b3: "All of it in a PDF report with your exact figure, ready to take into the meeting. And a straight answer: if switching does not pay, we tell you that too",
 pitch_people: "Your request goes straight to Camila and Iciar.",
-pitch_btn: "Get my exact number", pitch_change: "Change my figures",
+pitch_btn: "I want the full analysis", pitch_change: "Change my figures",
+pitch_link: "Copy the link to my result",
 lead_eyebrow: "Request your assessment", lead_h: "Where should we send it?",
-lbl_name: "Your name", lbl_company: "Company", lbl_email: "Work email", lbl_phone: "Phone or WhatsApp <span>(optional)</span>",
+lbl_name: "Your name", lbl_company: "Company", lbl_email: "Work email",
 lead_bills: "I have my last 12 bills at hand", lead_err: "Name, company and a valid email, please.",
 lead_btn: "Request my assessment", lead_back: "Back to the estimate",
 lead_priv: `We use your details only to answer your request. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Privacy</a>`,
 done_s1: "You send us your last 12 bills as PDF.",
 done_s2: "We load your distributor's official tables and rebuild each bill line by line.",
-done_s3: "You get your number, your break-even contract price and our recommendation.",
+done_s3: "You get a PDF report with your exact number, the contract price and our recommendation.",
 done_cal: "Book a call", done_copy: "Copy the message", done_btn: "Run another estimate",
 stat1: "distributors in Argentina. Every one gets an answer.",
-stat2: "USD per MWh. That is where energy contracts trade today.",
 stat3: "unit prices matched when we rebuilt real EDESAL bills.",
 stat4: "of demand is enough to buy on the wholesale market.",
 how_eyebrow: "How it works", how_h: "Same cable.<b>Different seller.</b>",
@@ -69,7 +85,9 @@ stack_h: "What happens to the price of one MWh, August 2026",
 lg_dist: "You pay your distributor", lg_gen: "You pay the generator and the market", lg_keep: "You keep",
 ch_eyebrow: "The second benefit", ch_h: "Lower. And predictable.",
 ch_p1: "The regulated price moves with every tariff resolution. In our example it went from 117 to 244 USD per MWh within twelve months.",
-ch_p2: "A dollar contract kept the same plant between 119 and 142. You know what you will pay before the month begins.",
+ch_p3: "<b>And what is coming has not reached your bill yet.</b> The spot price your distributor pays went from 55.5 to 189.1 USD per MWh between November 2025 and June 2026, and in July it was still 168.6. The regulated price you are charged rose 38% over the same period: from 51.1 to 70.7. The gap is passed through with each tariff resolution.",
+ch_src: "MEM monomic price, Wholesale Electricity Market Report, July 2026.",
+ch_p2: "A dollar contract kept the same plant between 116 and 139. You know what you will pay before the month begins.",
 ch_title: "All-in price per MWh, month by month",
 lg_today: "Today, through the distributor", lg_contract: "Wholesale with a 60 USD contract", lg_spot: "Wholesale without a contract",
 ch_show: "Show the numbers",
@@ -84,8 +102,9 @@ cov3_p: "We run your bill against the eight toll tables we have loaded and show 
 get_eyebrow: "What you get", get_h: "From a rough range to a signed contract.",
 get1_h: "Estimate. Now, on this page.",
 get1_p: "Three numbers from one bill, thirty seconds. You see what you pay per MWh today, what the wholesale market costs and where switching could land.",
-get2_h: "Assessment. With your 12 bills.",
-get2_p: "We load your distributor's tables and rebuild each bill line by line. You get the exact savings, your break-even contract price and a review of contracted power and power factor.",
+get2_h: "Assessment. We do the work.",
+team_btn: "Book 20 minutes", cta_btn2_mail: "Write to Camila",
+get2_p: "You send us your bills and from there it is our work: we load your distributor's official tables and rebuild each bill line by line. You get a PDF report with the exact savings, the price contracts are being signed at today, and a review of contracted power and power factor.",
 get3_h: "Switch. We do it with you.",
 get3_p: "Load-curve analysis to size the backup capacity you buy from CAMMESA. Contract negotiation with generators. Registration with the Secretaría de Energía and CAMMESA.",
 photo_h: "Changing regime is only half the savings.",
@@ -116,7 +135,7 @@ faq4_q: "How reliable is the estimate?",
 faq4_a: "The arithmetic itself comes from official tariff tables and from your own figures. The uncertainty lies ahead, and it is twofold: the price at which you close the energy contract, which you negotiate yourself, and how your distributor's tariff tables move over the coming years, which is exactly what you would stop paying. The saving is the difference between those two.",
 faq5_q: "Can I go back?",
 faq5_a: "Yes. The condition is to stay at least twelve months buying on the wholesale market before going back to your distributor.",
-cta_eyebrow: "Let's talk energy", cta_h: "Know your number before you negotiate.", cta_btn2: "Write to Camila",
+cta_eyebrow: "Let's talk energy", cta_h: "Know your number before you negotiate.", cta_btn2: "Book 20 minutes",
 foot_imprint: "Imprint", foot_privacy: "Privacy", foot_calc: "Detailed calculator with 12 bills",
 foot_src: "Wholesale prices: CAMMESA Monthly Report, spot market. FNEE: Res. SE 190/2026. List of distributors: Secretaría de Energía. The estimate reads one bill as an average month and does not replace an analysis.",
 foot_note: "The example cases are modelled: they do not correspond to any client. Closing photo: Jettenbach solar park, Germany."
@@ -124,36 +143,46 @@ foot_note: "The example cases are modelled: they do not correspond to any client
 de: {
 nav_how: "So funktioniert es", nav_cov: "Ihr Versorger", nav_get: "Was Sie bekommen", nav_team: "Team", nav_cta: "Ersparnis berechnen",
 via_una: "Eine Rechnung", via_alg: "Einige", via_doce: "Alle zwölf",
-via_pie: "Dieselbe Rechnung, dieselben Tarifblätter. Es ändert sich nur, wie viel Sie hineingeben und wie viel zurückkommt.",
-via_ir: "Rechner öffnen",
+via_ir: "Rechnungen schicken",
+attach_via: "Sie fordern die vollständige Analyse an: Wir antworten mit dem Weg für die Rechnungen.",
 hero_eyebrow: "Strom vom Großhandelsmarkt für Unternehmen in Argentinien",
 hero_h1: `<span>Zahlen Sie bis zu</span><span class="big"><span class="cnt" style="--to:42" aria-hidden="true"></span><span class="sr">42</span>%</span><span>weniger für Ihren Strom.</span>`,
-hero_sub: "August 2026, ein Werk mit 600 kW im Großraum Buenos Aires: 23.500 USD weniger in einem einzigen Monat, weil der Strom dort gekauft wird, wo ihn auch der Versorger kauft: am Großhandelsmarkt. In sechs Monaten: 62.000 USD. Gleiches Kabel, gleiche Qualität.",
+hero_sub: "August 2026, ein Werk mit 600 kW im Großraum Buenos Aires: 24.100 USD weniger in einem einzigen Monat, weil der Strom dort gekauft wird, wo ihn auch der Versorger kauft: am Großhandelsmarkt. In sechs Monaten: 66.000 USD. Gleiches Kabel, gleiche Qualität.",
 hero_b1: "Jeder Versorger", hero_b2: "Ihre Zahl in 30 Sekunden", hero_b3: "Ohne Anmeldung",
-hero_note: "Modellbeispiel: offizielle Tarif- und Netzentgelttabellen von Edenor, Energievertrag zu 60 USD/MWh, 2.924 MWh pro Jahr. Durchschnitt über zwölf Monate: 14 %. Ihr Ergebnis hängt von Ihrem Versorger ab. Foto: Solarpark Lönnewitz, Deutschland, ein Projekt von everyray.",
+hero_note: "Modellbeispiel: offizielle Tarif- und Netzentgelttabellen von Edenor, Energievertrag zu 58 USD/MWh, 2.924 MWh pro Jahr. Durchschnitt über zwölf Monate: 16 %. Ihr Ergebnis hängt von Ihrem Versorger ab. Foto: Solarpark Lönnewitz, Deutschland, ein Projekt von everyray.",
 form_eyebrow: "Schätzung in 30 Sekunden", form_h: "Was steht auf Ihrer Rechnung?",
 lbl_dist: "Wer stellt Ihre Stromrechnung?", lbl_ars: "Rechnungsbetrag eines Monats (ARS)", lbl_kwh: "Verbrauch (kWh)", lbl_kw: "Vertragsleistung (kW)",
 form_hint: "Alle drei Zahlen stehen auf der ersten Seite Ihrer Rechnung.",
 form_err: "Bitte wählen Sie Ihren Versorger und tragen Sie die drei Zahlen Ihrer Rechnung ein.",
 form_btn: "Ersparnis berechnen", form_ex: "Keine Rechnung zur Hand? Beispielwerte verwenden",
-price_lbl: "Preis des Energievertrags", price_hint: "Verträge werden heute zwischen 55 und 70 USD/MWh verhandelt.",
+inf_eyebrow: "Noch nicht der richtige Moment", inf_h: "Der MEM-Preis, einmal im Monat.",
+inf_p: "Wenn Sie heute noch keine Rechnungen schicken wollen, verfolgen Sie den Preis trotzdem. Einmal im Monat schicken wir Ihnen, was mit dem Spotpreis, dem regulierten Preis und den abgeschlossenen Verträgen passiert ist. Keine Anrufe, Abmeldung jederzeit.",
+lbl_name_s: "Ihr Name", lbl_company_s: "Unternehmen", lbl_email_s: "Geschäftliche E-Mail",
+inf_err: "Name, Unternehmen und eine gültige E-Mail, bitte.", inf_ok: "Erledigt. Der nächste kommt.",
+inf_btn: "Bericht anfordern",
+inf_subj: "Monatlicher MEM-Preisbericht",
+stat2: "ist der Anstieg des Spotpreises hinter Ihrem Tarif zwischen November 2025 und Juni 2026. Ein Dollar-Vertrag bewegt sich nicht.",
+faq6_q: "Wann kann ich einsteigen?", faq6_a: "Bisher wurde der Zugang zum Großhandelsmarkt in Quartalsfenstern beantragt. Die Resolution 293/2026 ersetzte sie durch ein monatliches Verfahren, in Kraft seit dem 1. Dezember 2026: Der erste Genehmigungsmonat ist Januar 2027, die ersten Aufnahmen nach der neuen Regelung können also zum 1. Februar wirksam werden. Wer in diesem Fenster sein will, braucht die Analyse vorher.",
+mid_btn: "Sehen, was bei Ihnen herauskommt",
+price_lbl: "Preis des Energievertrags", price_hint: "Das ist der Preis, den Sie mit dem Erzeuger verhandeln würden. Bewegen Sie ihn, um zu sehen, wie stark sich Ihr Ergebnis ändert.",
 pitch_eyebrow: "Nächster Schritt",
-pitch_b1: "Ihre genaue Ersparnis und Ihr Break-even-Vertragspreis",
-pitch_b2: "Prüfung von Vertragsleistung und Leistungsfaktor, den Hebeln ohne Wechsel des Regimes",
-pitch_b3: "Eine klare Antwort: Wenn sich der Wechsel nicht lohnt, sagen wir Ihnen auch das",
+pitch_b1: "Den Vertragspreis, der heute für Ihre Größe und Ihre Region unterschrieben wird – eine Marktinformation, die aus keiner Rechnung hervorgeht",
+pitch_b2: "Prüfung von Vertragsleistung und Leistungsfaktor: An zwei Standorten in Tucumán war das die Hälfte der gesamten Ersparnis – ganz ohne Regimewechsel",
+pitch_prueba: "Wir haben das bereits für Unternehmen in Buenos Aires, Córdoba, Tucumán und San Luis gemacht: jeweils zwölf Rechnungen, einzeln gegen die offizielle Tabelle ihres Versorgers nachgerechnet.",
+pitch_b3: "Alles in einem PDF-Bericht mit Ihrer genauen Zahl, fertig für die Sitzung. Und eine klare Antwort: Wenn sich der Wechsel nicht lohnt, sagen wir Ihnen auch das",
 pitch_people: "Ihre Anfrage geht direkt an Camila und Iciar.",
-pitch_btn: "Genaue Zahl anfordern", pitch_change: "Angaben ändern",
+pitch_btn: "Vollständige Analyse anfordern", pitch_change: "Angaben ändern",
+pitch_link: "Link zu meinem Ergebnis kopieren",
 lead_eyebrow: "Analyse anfordern", lead_h: "Wohin dürfen wir sie schicken?",
-lbl_name: "Ihr Name", lbl_company: "Unternehmen", lbl_email: "Geschäftliche E-Mail", lbl_phone: "Telefon oder WhatsApp <span>(optional)</span>",
+lbl_name: "Ihr Name", lbl_company: "Unternehmen", lbl_email: "Geschäftliche E-Mail",
 lead_bills: "Ich habe meine letzten 12 Rechnungen zur Hand", lead_err: "Bitte Name, Unternehmen und eine gültige E-Mail-Adresse angeben.",
 lead_btn: "Analyse anfordern", lead_back: "Zurück zur Schätzung",
 lead_priv: `Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Datenschutz</a>`,
 done_s1: "Sie schicken uns Ihre letzten 12 Rechnungen als PDF.",
 done_s2: "Wir laden die offiziellen Tabellen Ihres Versorgers und rechnen jede Rechnung Position für Position nach.",
-done_s3: "Sie erhalten Ihre Zahl, Ihren Break-even-Vertragspreis und unsere Empfehlung.",
+done_s3: "Sie erhalten einen PDF-Bericht mit Ihrer genauen Zahl, dem Vertragspreis und unserer Empfehlung.",
 done_cal: "Termin buchen", done_copy: "Nachricht kopieren", done_btn: "Neue Schätzung",
 stat1: "Versorger in Argentinien. Jeder bekommt eine Antwort.",
-stat2: "USD pro MWh. In diesem Bereich werden Energieverträge heute verhandelt.",
 stat3: "Einzelpreise stimmten beim Nachrechnen echter EDESAL-Rechnungen überein.",
 stat4: "Leistung genügen, um am Großhandelsmarkt einzukaufen.",
 how_eyebrow: "So funktioniert es", how_h: "Gleiches Kabel.<b>Anderer Verkäufer.</b>",
@@ -168,7 +197,9 @@ stack_h: "Was mit dem Preis einer MWh passiert, August 2026",
 lg_dist: "Zahlen Sie an Ihren Versorger", lg_gen: "Zahlen Sie an Erzeuger und Markt", lg_keep: "Bleibt bei Ihnen",
 ch_eyebrow: "Der zweite Vorteil", ch_h: "Niedriger. Und planbar.",
 ch_p1: "Der regulierte Preis bewegt sich mit jedem Tarifbeschluss. In unserem Beispiel stieg er in zwölf Monaten von 117 auf 244 USD pro MWh.",
-ch_p2: "Ein Dollar-Vertrag hielt dasselbe Werk zwischen 119 und 142. Sie wissen vor Monatsbeginn, was Sie zahlen.",
+ch_p3: "<b>Und was kommt, steht noch nicht auf Ihrer Rechnung.</b> Der Spotpreis, den Ihr Versorger zahlt, stieg zwischen November 2025 und Juni 2026 von 55,5 auf 189,1 USD pro MWh, im Juli lag er noch bei 168,6. Der regulierte Preis, den Sie zahlen, stieg im selben Zeitraum um 38 %: von 51,1 auf 70,7. Die Differenz wird mit jedem Tarifbeschluss weitergereicht.",
+ch_src: "Monomischer MEM-Preis, Bericht zum Großhandelsmarkt, Juli 2026.",
+ch_p2: "Ein Dollar-Vertrag hielt dasselbe Werk zwischen 116 und 139. Sie wissen vor Monatsbeginn, was Sie zahlen.",
 ch_title: "Gesamtpreis pro MWh, Monat für Monat",
 lg_today: "Heute, über den Versorger", lg_contract: "Großhandel mit Vertrag zu 60 USD", lg_spot: "Großhandel ohne Vertrag",
 ch_show: "Zahlen anzeigen",
@@ -183,8 +214,9 @@ cov3_p: "Wir rechnen Ihre Rechnung gegen die acht geladenen Netzentgelttabellen 
 get_eyebrow: "Was Sie bekommen", get_h: "Von einer groben Spanne zum unterschriebenen Vertrag.",
 get1_h: "Schätzung. Jetzt, auf dieser Seite.",
 get1_p: "Drei Zahlen aus einer Rechnung, dreißig Sekunden. Sie sehen, was Sie heute pro MWh zahlen, was der Großhandelsmarkt kostet und wo der Wechsel landen könnte.",
-get2_h: "Analyse. Mit Ihren 12 Rechnungen.",
-get2_p: "Wir laden die Tabellen Ihres Versorgers und rechnen jede Rechnung Position für Position nach. Sie erhalten die genaue Ersparnis, Ihren Break-even-Vertragspreis und eine Prüfung von Vertragsleistung und Leistungsfaktor.",
+get2_h: "Analyse. Wir machen die Arbeit.",
+team_btn: "20 Minuten buchen", cta_btn2_mail: "Camila schreiben",
+get2_p: "Sie schicken uns Ihre Rechnungen, ab da ist es unsere Arbeit: Wir laden die offiziellen Tabellen Ihres Versorgers und rechnen jede Rechnung Position für Position nach. Sie erhalten einen PDF-Bericht mit der genauen Ersparnis, dem Preis, zu dem heute Verträge unterschrieben werden, und einer Prüfung von Vertragsleistung und Leistungsfaktor.",
 get3_h: "Wechsel. Wir machen ihn mit Ihnen.",
 get3_p: "Lastganganalyse, um die Reserveleistung zu bemessen, die Sie bei CAMMESA einkaufen. Vertragsverhandlung mit Erzeugern. Anmeldung bei der Secretaría de Energía und bei CAMMESA.",
 photo_h: "Der Wechsel des Regimes ist nur die halbe Ersparnis.",
@@ -215,7 +247,7 @@ faq4_q: "Wie sicher ist die Schätzung?",
 faq4_a: "Die Rechnung selbst stammt aus offiziellen Tarifblättern und Ihren eigenen Zahlen. Die Unsicherheit liegt in der Zukunft, und sie ist zweifach: zu welchem Preis Sie den Energievertrag abschließen, den Sie selbst verhandeln, und wie sich die Tarifblätter Ihres Versorgers in den kommenden Jahren entwickeln — genau das, was Sie nicht mehr zahlen würden. Die Ersparnis ist die Differenz zwischen beidem.",
 faq5_q: "Kann ich zurück?",
 faq5_a: "Ja. Bedingung ist, mindestens zwölf Monate am Großhandelsmarkt zu kaufen, bevor Sie zu Ihrem Versorger zurückkehren.",
-cta_eyebrow: "Sprechen wir über Energie", cta_h: "Kennen Sie Ihre Zahl, bevor Sie verhandeln.", cta_btn2: "Camila schreiben",
+cta_eyebrow: "Sprechen wir über Energie", cta_h: "Kennen Sie Ihre Zahl, bevor Sie verhandeln.", cta_btn2: "20 Minuten buchen",
 foot_imprint: "Impressum", foot_privacy: "Datenschutz", foot_calc: "Detailrechner mit 12 Rechnungen",
 foot_src: "Großhandelspreise: Monatsbericht von CAMMESA, Spotmarkt. FNEE: Res. SE 190/2026. Liste der Versorger: Secretaría de Energía. Die Schätzung liest eine Rechnung als Durchschnittsmonat und ersetzt keine Analyse.",
 foot_note: "Die Beispielfälle sind modelliert: Sie entsprechen keinem Kunden. Schlussfoto: Solarpark Jettenbach, Deutschland."
@@ -229,8 +261,8 @@ title: "Pagá hasta 42% menos por tu energía eléctrica — everyray",
 desc: "Comprá la energía de tu empresa directamente en el Mercado Eléctrico Mayorista en lugar de a la distribuidora. Con tres números de una factura estimás tu ahorro, para cualquier distribuidora del país.",
 meses: ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],
 sel_ph: "Elegí tu distribuidora", grp_nat: "Jurisdicción nacional",
-via_alg_txt: "Cargás las que tengas, de dos en adelante. La calculadora completa el año que falta probando muchos escenarios y te dice hasta dónde se mueve el resultado.",
-via_doce_txt: "El cálculo mes por mes, sin estimar nada: la calculadora reconstruye cada factura concepto por concepto y verifica que cierre.",
+via_alg_txt: "Mandanos las que tengas, de dos en adelante. Cuantas más nos mandes, más preciso es el resultado: con varias facturas la estimación es bastante mejor que con una sola, y no tenés que cargar un solo número.",
+via_doce_txt: "Es el análisis completo, sin estimar nada: reconstruimos cada factura concepto por concepto, verificamos que cierre con lo que pagaste y te decimos el número exacto.",
 st_ok: "Verificada contra facturas reales.", st_pre: "Cuadros oficiales cargados. Falta validarlos con una factura real.",
 st_ref: "Su cuadro de peaje todavía no está cargado: te damos una estimación de referencia.",
 b_ok: "Verificada", b_pre: "Falta validar", b_ref: "Estimación de referencia",
@@ -266,11 +298,13 @@ none_h: "No pudimos estimar con esos números.", none_p: "Revisá los tres datos
 as_own: (t, a, b, p) => `Supuestos: una factura leída como mes promedio; tres perfiles horarios y tres estacionales; potencia registrada entre el 85% y el 100% de la contratada; tarifa ${t}; cuadros de ${a} a ${b}; contrato a ${p} USD/MWh; impuestos incluidos. No incluye los costos de ser agente del mercado.`,
 as_ref: (t, p) => `Supuestos: una factura leída como mes promedio; tres perfiles horarios y tres estacionales; potencia registrada entre el 85% y el 100% de la contratada; los ${t} cuadros de peaje cargados, de media tensión; contrato a ${p} USD/MWh; impuestos incluidos. No incluye los costos de ser agente del mercado.`,
 calc: `¿Tenés tus 12 facturas a mano? La <a href="calculadora/">calculadora detallada</a> hace el cálculo mes por mes.`,
-p_pos_t: "Convertí el rango en un número.", p_pos_p: "Con tus 12 facturas reconstruimos cada concepto y te decimos tu ahorro exacto, no un rango.",
+p_pos_t: "Ya sabés que hay algo. Falta saber a cuánto podés firmar.", p_pos_p: "Esa parte no sale de ninguna factura: es el precio al que se están firmando los contratos hoy, para tu tamaño y tu zona. Lo ponemos sobre tus números y te decimos el ahorro exacto.",
 p_ref_t: n => `Cargamos el cuadro de ${n} para vos.`, p_ref_p: "Lo que decide tu resultado es el cuadro de peaje de tu distribuidora, y todavía no lo tenemos cargado. Con tus 12 facturas lo cargamos, lo verificamos y la estimación pasa a ser un número con signo.",
 p_fix_t: "Revisá los datos y probá de nuevo.", p_fix_p: "Si los números de tu factura no cierran, mandánosla y la leemos con vos.",
-p_neg_t: "Puede que tu palanca sea otra.", p_neg_p: "A este precio el cambio no se paga solo. La potencia contratada y el factor de potencia suelen rendir antes: los revisamos con tus facturas.",
+p_neg_t: "Tu plata está en otro lado, y te decimos dónde.", p_neg_p: "A este precio el cambio de régimen no se paga solo, pero casi nunca es la única palanca. En dos locales de Tucumán, ajustar la potencia contratada y el factor de potencia fue la mitad del ahorro total, sin cambiar de régimen y sin firmar ningún contrato. Eso lo vemos en tus facturas.",
 attach: s => `Va con tu estimación: ${s}.`,
+attach_via: "Estás pidiendo el análisis completo: te contestamos con cómo mandarnos las facturas.",
+inf_subj: "Informe mensual de precios del MEM",
 done_h_mail: n => `Un paso más, ${n}.`,
 done_p_mail: c => `Tu mensaje para Camila quedó escrito en tu programa de correo: falta enviarlo. Si no se abrió, copiá el mensaje y mandalo a <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
 done_h_sent: n => `Gracias, ${n}.`, done_p_sent: e => `Recibimos tu pedido. Camila o Iciar te escriben a ${e}.`,
@@ -286,8 +320,8 @@ title: "Pay up to 42% less for electricity — everyray",
 desc: "Buy your company's electricity directly on Argentina's wholesale market instead of from the distributor. Three numbers from one bill give you a savings estimate, for any distributor in the country.",
 meses: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
 sel_ph: "Choose your distributor", grp_nat: "National jurisdiction",
-via_alg_txt: "Load the ones you have, from two upwards. The calculator fills in the rest of the year across many scenarios and tells you how far the result can move.",
-via_doce_txt: "Month by month, nothing estimated: the calculator rebuilds every bill charge by charge and checks that it adds up.",
+via_alg_txt: "Send us the ones you have, from two upwards. The more you send, the sharper the result: with several bills the estimate is considerably better than with just one, and you type nothing.",
+via_doce_txt: "The full analysis, nothing estimated: we rebuild every bill charge by charge, check it against what you actually paid, and give you the exact number.",
 st_ok: "Verified against real bills.", st_pre: "Official tables loaded. Not yet validated against a real bill.",
 st_ref: "Its toll table is not loaded yet: you get a reference estimate.",
 b_ok: "Verified", b_pre: "Not yet validated", b_ref: "Reference estimate",
@@ -323,10 +357,10 @@ none_h: "We could not estimate with those numbers.", none_p: "Check the three fi
 as_own: (t, a, b, p) => `Assumptions: one bill read as an average month; three hourly and three seasonal profiles; registered power between 85% and 100% of contracted power; tariff ${t}; tables from ${a} to ${b}; contract at ${p} USD/MWh; taxes included. Excludes the cost of being a market agent.`,
 as_ref: (t, p) => `Assumptions: one bill read as an average month; three hourly and three seasonal profiles; registered power between 85% and 100% of contracted power; the ${t} medium-voltage toll tables loaded; contract at ${p} USD/MWh; taxes included. Excludes the cost of being a market agent.`,
 calc: `Have your 12 bills at hand? The <a href="calculadora/">detailed calculator</a> (in Spanish) does the month-by-month calculation.`,
-p_pos_t: "Turn the range into one number.", p_pos_p: "With your 12 bills we rebuild every line item and tell you your exact savings, not a range.",
+p_pos_t: "You know there is something there. What is missing is the price you can sign at.", p_pos_p: "That part is on no bill: it is the price contracts are being signed at today, for your size and your region. We put it against your figures and give you the exact saving.",
 p_ref_t: n => `We load the ${n} table for you.`, p_ref_p: "What decides your result is your distributor's toll table, and we have not loaded it yet. With your 12 bills we load it, verify it, and the estimate becomes one number with a sign.",
 p_fix_t: "Check the figures and try again.", p_fix_p: "If the numbers on your bill do not add up, send it to us and we will read it with you.",
-p_neg_t: "Your lever may be a different one.", p_neg_p: "At this price, switching does not pay for itself. Contracted power and power factor usually pay off first: we review them with your bills.",
+p_neg_t: "Your money is somewhere else, and we will tell you where.", p_neg_p: "At this price a change of regime does not pay for itself, but it is almost never the only lever. In two sites in Tucumán, adjusting contracted power and power factor was half of the total saving, with no change of regime and no contract to sign. We find that in your bills.",
 attach: s => `Sent with your estimate: ${s}.`,
 done_h_mail: n => `One more step, ${n}.`,
 done_p_mail: c => `Your message to Camila is written in your mail program: it still has to be sent. If it did not open, copy the message and send it to <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
@@ -343,8 +377,8 @@ title: "Bis zu 42 % weniger für Strom zahlen — everyray",
 desc: "Kaufen Sie den Strom Ihres Unternehmens direkt am argentinischen Großhandelsmarkt statt beim Versorger. Drei Zahlen aus einer Rechnung ergeben eine Schätzung Ihrer Ersparnis, für jeden Versorger des Landes.",
 meses: ["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],
 sel_ph: "Versorger wählen", grp_nat: "Nationale Zuständigkeit",
-via_alg_txt: "Laden Sie hoch, was Sie haben, ab zwei Rechnungen. Der Rechner ergänzt das fehlende Jahr über viele Szenarien und zeigt, wie weit das Ergebnis wandern kann.",
-via_doce_txt: "Monat für Monat, nichts geschätzt: der Rechner baut jede Rechnung Posten für Posten nach und prüft, ob sie aufgeht.",
+via_alg_txt: "Schicken Sie uns, was Sie haben, ab zwei Rechnungen. Je mehr es sind, desto genauer das Ergebnis: Mit mehreren Rechnungen wird die Schätzung deutlich besser als mit einer einzigen – und Sie tippen keine einzige Zahl ein.",
+via_doce_txt: "Die vollständige Analyse, nichts geschätzt: Wir bauen jede Rechnung Posten für Posten nach, prüfen sie gegen das, was Sie gezahlt haben, und nennen Ihnen die genaue Zahl.",
 st_ok: "Mit echten Rechnungen verifiziert.", st_pre: "Offizielle Tabellen geladen. Noch nicht mit einer echten Rechnung validiert.",
 st_ref: "Die Netzentgelttabelle ist noch nicht geladen: Sie erhalten eine Referenzschätzung.",
 b_ok: "Verifiziert", b_pre: "Validierung steht aus", b_ref: "Referenzschätzung",
@@ -380,10 +414,10 @@ none_h: "Mit diesen Zahlen war keine Schätzung möglich.", none_p: "Bitte prüf
 as_own: (t, a, b, p) => `Annahmen: eine Rechnung als Durchschnittsmonat gelesen; drei Stunden- und drei Saisonprofile; gemessene Leistung zwischen 85 % und 100 % der Vertragsleistung; Tarif ${t}; Tabellen von ${a} bis ${b}; Vertrag zu ${p} USD/MWh; Steuern enthalten. Ohne die Kosten als Marktteilnehmer.`,
 as_ref: (t, p) => `Annahmen: eine Rechnung als Durchschnittsmonat gelesen; drei Stunden- und drei Saisonprofile; gemessene Leistung zwischen 85 % und 100 % der Vertragsleistung; die ${t} geladenen Netzentgelttabellen der Mittelspannung; Vertrag zu ${p} USD/MWh; Steuern enthalten. Ohne die Kosten als Marktteilnehmer.`,
 calc: `Haben Sie Ihre 12 Rechnungen zur Hand? Der <a href="calculadora/">Detailrechner</a> (auf Spanisch) rechnet Monat für Monat.`,
-p_pos_t: "Machen Sie aus der Spanne eine Zahl.", p_pos_p: "Mit Ihren 12 Rechnungen rechnen wir jede Position nach und nennen Ihnen Ihre genaue Ersparnis, keine Spanne.",
+p_pos_t: "Dass da etwas ist, wissen Sie. Offen ist, zu welchem Preis Sie unterschreiben können.", p_pos_p: "Das steht auf keiner Rechnung: Es ist der Preis, zu dem heute Verträge unterschrieben werden – für Ihre Größe und Ihre Region. Wir legen ihn über Ihre Zahlen und nennen Ihnen die genaue Ersparnis.",
 p_ref_t: n => `Wir laden die Tabelle von ${n} für Sie.`, p_ref_p: "Über Ihr Ergebnis entscheidet die Netzentgelttabelle Ihres Versorgers, die uns noch fehlt. Mit Ihren 12 Rechnungen laden und prüfen wir sie, und aus der Schätzung wird eine Zahl mit Vorzeichen.",
 p_fix_t: "Bitte prüfen Sie die Angaben und versuchen Sie es erneut.", p_fix_p: "Wenn die Zahlen Ihrer Rechnung nicht zusammenpassen, schicken Sie sie uns und wir lesen sie gemeinsam.",
-p_neg_t: "Vielleicht ist Ihr Hebel ein anderer.", p_neg_p: "Bei diesem Preis trägt sich der Wechsel nicht. Vertragsleistung und Leistungsfaktor bringen meist früher etwas: Wir prüfen beides anhand Ihrer Rechnungen.",
+p_neg_t: "Ihr Geld liegt woanders – und wir sagen Ihnen, wo.", p_neg_p: "Bei diesem Preis trägt sich der Regimewechsel nicht, aber er ist fast nie der einzige Hebel. An zwei Standorten in Tucumán war die Anpassung von Vertragsleistung und Leistungsfaktor die Hälfte der gesamten Ersparnis – ohne Regimewechsel und ohne Vertrag. Das sehen wir in Ihren Rechnungen.",
 attach: s => `Ihre Schätzung geht mit: ${s}.`,
 done_h_mail: n => `Noch ein Schritt, ${n}.`,
 done_p_mail: c => `Ihre Nachricht an Camila steht in Ihrem E-Mail-Programm: Sie muss noch gesendet werden. Falls es sich nicht geöffnet hat, kopieren Sie die Nachricht und senden Sie sie an <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
@@ -400,14 +434,16 @@ sk_small: (toll, mkt, fnee, iva, tot, hoy) => `Netzentgelt ${toll} + Vertrag 60 
 /* El pedido le llega al equipo de Argentina: en español, o en inglés si la página no está en español. */
 const MAIL = {
 es: {subj: e => `Mercado mayorista: quiero mi número exacto (${e})`, hola: "Hola Camila:", intro: "Usé la estimación de mem.everyray.com y quiero el número exacto.",
-  nombre: "Nombre", empresa: "Empresa", email: "Email", tel: "Teléfono", fact: "Tengo mis 12 facturas a mano", si: "sí", no: "no",
+  nombre: "Nombre", empresa: "Empresa", email: "Email", fact: "Tengo mis 12 facturas a mano", si: "sí", no: "no",
   dist: "Distribuidora", ars: "Factura del mes", kwh: "Consumo del mes", kw: "Potencia contratada", precio: "Precio de contrato usado",
   est: "Estimación de la página", rango: (a, b) => `entre ${a} y ${b} USD por año`, sin: "sin estimación",
+  via: "Qué pidió", vias: {una: "estimación de una factura", algunas: "análisis con algunas facturas", doce: "análisis con las doce facturas"},
   tipo: {ok: "cuadros propios, verificados", pre: "cuadros propios, sin validar", ref: "estimación de referencia, sin cuadro propio"}},
 en: {subj: e => `Wholesale market: I would like my exact number (${e})`, hola: "Hello Camila,", intro: "I used the estimate on mem.everyray.com and would like the exact number.",
-  nombre: "Name", empresa: "Company", email: "Email", tel: "Phone", fact: "I have my 12 bills at hand", si: "yes", no: "no",
+  nombre: "Name", empresa: "Company", email: "Email", fact: "I have my 12 bills at hand", si: "yes", no: "no",
   dist: "Distributor", ars: "Monthly bill", kwh: "Monthly consumption", kw: "Contracted power", precio: "Contract price used",
   est: "Estimate shown on the page", rango: (a, b) => `between ${a} and ${b} USD a year`, sin: "no estimate",
+  via: "What they asked for", vias: {una: "estimate from one bill", algunas: "analysis with some bills", doce: "analysis with all twelve bills"},
   tipo: {ok: "own tables, verified", pre: "own tables, not yet validated", ref: "reference estimate, no own table"}}
 };
 
@@ -489,9 +525,21 @@ function pintarCinta(){
 function pintarCondiciones(){
   const c = CONFIG.condiciones[lang] || "";
   ["terms-1", "terms-2"].forEach(id => { $(id).textContent = c; $(id).hidden = !c; });
+  /* Los tres botones de agenda comparten el link de CONFIG; sin link, los dos de la página
+     vuelven al comportamiento viejo en vez de quedar muertos. */
   const a = $("cal-link");
   a.hidden = !CONFIG.agenda;
   if(CONFIG.agenda) a.href = CONFIG.agenda;
+  for(const id of ["cal-link", "team-cal", "cta-cal"])
+    if($(id) && !$(id).dataset.medido){ $(id).dataset.medido = "1";
+      $(id).addEventListener("click", () => marca("Agenda", {desde: id})); }
+  for(const id of ["team-cal", "cta-cal"]){
+    const e = $(id); if(!e) continue;
+    e.href = CONFIG.agenda || (id === "team-cal" ? "#estimate" : "mailto:" + CONFIG.correo);
+    if(CONFIG.agenda){ e.target = "_blank"; e.rel = "noopener"; }
+    else{ e.removeAttribute("target"); e.removeAttribute("rel");
+          e.textContent = T()[id === "team-cal" ? "nav_cta" : "cta_btn2_mail"] || e.textContent; }
+  }
 }
 
 /* ── la estimación ──────────────────────────────────────────────────────── */
@@ -555,6 +603,7 @@ function pintarResultado(){
     return;
   }
   pan.hidden = false;
+  $("result").classList.remove("solo");
   const lo = nice(R.lo), hi = nice(R.hi), ref = R.modo === "ref";
   /* Sin cuadro propio, el signo del resultado lo decide el peaje — que es justo lo que no
      sabemos de este visitante. Mostrar el extremo bueno del rango sería dar el mejor de los
@@ -618,9 +667,9 @@ function mensaje(f){
   const L = MAIL[lang === "es" ? "es" : "en"], D = M.DIST[S.d], R = S.R;
   const l = [L.hola, "", L.intro, "",
     L.nombre + ": " + f.nombre, L.empresa + ": " + f.empresa, L.email + ": " + f.email];
-  if(f.tel) l.push(L.tel + ": " + f.tel);
-  l.push(L.fact + ": " + (f.facturas ? L.si : L.no), "",
-    L.dist + ": " + D.nombre + " — " + D.prov,
+  l.push(L.fact + ": " + (f.facturas ? L.si : L.no), L.via + ": " + L.vias[viaElegida], "");
+  /* Por el camino de varias facturas no hay distribuidora ni números: el pedido sale igual. */
+  if(D) l.push(L.dist + ": " + D.nombre + " — " + D.prov,
     L.ars + ": $ " + nf(S.ars), L.kwh + ": " + nf(S.kwh) + " kWh", L.kw + ": " + nf(S.kw) + " kW");
   if(R && R.lo != null){
     l.push(L.precio + ": " + S.p + " USD/MWh",
@@ -640,12 +689,13 @@ function listo(enviado){
 function pedir(ev){
   ev.preventDefault();
   const f = {nombre: $("l-name").value.trim(), empresa: $("l-company").value.trim(), email: $("l-email").value.trim(),
-             tel: $("l-phone").value.trim(), facturas: $("l-bills").checked};
+             facturas: $("l-bills").checked};
   const ok = f.nombre && f.empresa && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email);
   $("lead-err").hidden = !!ok;
   if(!ok) return;
   const m = mensaje(f);
   S.msg = m.cuerpo; S.nombre = f.nombre; S.email = f.email;
+  marca("Pedido", {via: viaElegida, facturas: f.facturas ? "sí" : "no"});
   // Plan B, para que el pedido no se pierda si el envío automático falla.
   const porCorreo = () => {
     window.location.href = "mailto:" + CONFIG.correo + "?" + (CONFIG.copia ? "cc=" + encodeURIComponent(CONFIG.copia) + "&" : "") +
@@ -653,9 +703,9 @@ function pedir(ev){
     listo(false);
   };
   if(!CONFIG.endpoint){ porCorreo(); return; }
-  const R = S.R || {}, D = M.DIST[S.d], con = R.lo != null, red = v => v == null ? null : Math.round(v);
+  const R = S.R || {}, D = M.DIST[S.d] || {nombre: "", prov: ""}, con = R.lo != null, red = v => v == null ? null : Math.round(v);
   const datos = Object.assign({}, f, {web: $("l-web").value, idioma: lang, pagina: window.location.origin + window.location.pathname,
-    distribuidora: D.nombre, provincia: D.prov, clave: S.d, tipo: R.modo || "nada",
+    via: viaElegida, distribuidora: D.nombre, provincia: D.prov, clave: S.d, tipo: R.modo || "nada",
     ars: S.ars, kwh: S.kwh, kw: S.kw, mwh: Math.round(S.kwh * 12 / 1000), precio: con ? S.p : null,
     ahorroMin: con ? nice(R.lo) : null, ahorroMax: con ? nice(R.hi) : null,
     pctMin: con ? red(R.lo / R.gudi * 100) : null, pctMax: con ? red(R.hi / R.gudi * 100) : null,
@@ -733,6 +783,54 @@ function pintarPila(){
     `<div class="stack-b"><p class="disp">${esc(t.sk_line(nf(queda), nf(pct)))}</p><p class="small">${esc(t.sk_small(nf(o.peaje), nf(o.noE, 1), nf(o.fnee, 1), nf(o.iva, 1), nf(o.c), nf(o.g)))}</p></div>`;
 }
 
+/* ── el resultado se puede mandar ───────────────────────────────────────────
+   Quien corre la estimación casi nunca es quien firma. Los datos viajan en la
+   dirección, así el número llega entero a quien decide. */
+function guardarEnURL(){
+  try{
+    const q = new URLSearchParams({d: S.d, ars: S.ars, kwh: S.kwh, kw: S.kw, p: S.p});
+    history.replaceState(null, "", location.pathname + "?" + q);
+  }catch(e){}
+}
+function leerDeURL(){
+  let q;
+  try{ q = new URLSearchParams(location.search); }catch(e){ return false; }
+  const d = q.get("d"), ars = +q.get("ars"), kwh = +q.get("kwh"), kw = +q.get("kw"), pr = +q.get("p");
+  if(!d || !M.DIST[d] || !(ars > 0) || !(kwh > 0) || !(kw > 0)) return false;
+  $("dist").value = d; pintarEstado();
+  $("ars").value = nf(ars); $("kwh").value = nf(kwh); $("kw").value = nf(kw);
+  if(pr >= 50 && pr <= 70){ S.p = pr; $("price").value = pr; }
+  Object.assign(S, {d, ars, kwh, kw, visto: true});
+  $("result").hidden = false; panel("pitch"); pintarResultado();
+  return true;
+}
+function copiarLink(){
+  const btn = $("btn-link"), fin = () => { btn.textContent = T().copied; marca("Link copiado"); };
+  guardarEnURL();
+  const url = location.href;
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(fin, () => {}); return; }
+  const ta = document.createElement("textarea");
+  ta.value = url; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ if(document.execCommand("copy")) fin(); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ── analítica ──────────────────────────────────────────────────────────── */
+/* Un solo lugar para medir. Sin dominio configurado, marca() no hace nada: la página
+   funciona igual y no se carga ningún script de terceros. */
+function marca(ev, props){
+  if(!CONFIG.analitica) return;
+  try{ (window.plausible = window.plausible || function(){ (window.plausible.q = window.plausible.q || []).push(arguments); })(ev, props ? {props} : undefined); }
+  catch(e){}
+}
+if(CONFIG.analitica){
+  const sc = document.createElement("script");
+  sc.defer = true; sc.src = "https://plausible.io/js/script.js";
+  sc.setAttribute("data-domain", CONFIG.analitica);
+  document.head.appendChild(sc);
+}
+
 /* ── eventos ────────────────────────────────────────────────────────────── */
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
 $("dist").addEventListener("change", pintarEstado);
@@ -745,6 +843,8 @@ $("estimate").addEventListener("submit", ev => {
   $("form-err").hidden = !!ok;
   if(!ok) return;
   Object.assign(S, {d, ars, kwh, kw, visto: true});
+  marca("Estimación", {distribuidora: M.DIST[d].nombre, via: viaElegida});
+  guardarEnURL();
   panel("pitch");
   $("result").hidden = false;
   pintarResultado();
@@ -759,9 +859,40 @@ $("price").addEventListener("input", ev => { S.p = +ev.target.value; pintarResul
 $("btn-lead").addEventListener("click", () => { panel("lead"); $("l-name").focus(); });
 $("btn-back").addEventListener("click", () => panel("pitch"));
 $("pane-lead").addEventListener("submit", pedir);
+
+/* El pedido chico: el que no está listo para mandar facturas sigue el precio igual.
+   Viaja por el mismo canal, con tipo "informe" para que se distinga en el correo. */
+$("pane-inf").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const f = {nombre: $("i-name").value.trim(), empresa: $("i-company").value.trim(),
+             email: $("i-email").value.trim(), web: $("i-web").value};
+  const ok = f.nombre && f.empresa && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email);
+  $("inf-err").hidden = !!ok;
+  if(!ok) return;
+  const btn = $("btn-inf");
+  marca("Informe mensual");
+  const fin = () => { $("inf-ok").hidden = false; $("pane-inf").querySelectorAll(".f").forEach(e => e.hidden = true); btn.hidden = true; };
+  if(!CONFIG.endpoint){
+    window.location.href = "mailto:" + CONFIG.correo + "?subject=" + encodeURIComponent(T().inf_subj) +
+      "&body=" + encodeURIComponent(f.nombre + " — " + f.empresa + " — " + f.email);
+    fin(); return;
+  }
+  const ctl = new AbortController(), reloj = setTimeout(() => ctl.abort(), 20000);
+  btn.disabled = true; btn.textContent = T().sending;
+  fetch(CONFIG.endpoint, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"},
+    body: JSON.stringify(Object.assign({}, f, {pedido: "informe", via: "informe", facturas: false,
+      idioma: lang, pagina: window.location.origin + window.location.pathname})), signal: ctl.signal})
+    .then(r => r.json())
+    .then(j => { if(!j || j.ok !== true) throw new Error("sin respuesta"); })
+    /* Si el canal falla, el pedido no se pierde: se abre el correo del visitante. */
+    .catch(() => { window.location.href = "mailto:" + CONFIG.correo + "?subject=" + encodeURIComponent(T().inf_subj) +
+        "&body=" + encodeURIComponent(f.nombre + " — " + f.empresa + " — " + f.email); })
+    .then(() => { clearTimeout(reloj); btn.disabled = false; btn.textContent = I18N[lang].inf_btn; fin(); });
+});
 $("btn-copy").addEventListener("click", copiar);
+$("btn-link").addEventListener("click", copiarLink);
 $("btn-reset").addEventListener("click", () => {
-  S.visto = false; $("result").hidden = true; panel("pitch");
+  S.visto = false; $("result").hidden = true; $("result").classList.remove("solo"); panel("pitch");
   $("estimate").scrollIntoView({behavior: calmo() ? "auto" : "smooth", block: "center"});
   $("dist").focus();
 });
@@ -774,7 +905,6 @@ $("plot").addEventListener("focusout", () => hover(null));
    Con una, la estimación se hace acá mismo. Con algunas o con las doce hace falta la
    tabla mes a mes, que vive en la calculadora: el enlace la abre ya parada en ese
    camino, así no tiene que volver a elegir. */
-const VIA_DESTINO = {algunas: "calculadora/#algunas", doce: "calculadora/#doce"};
 let viaElegida = "una";
 function pintarVia(){
   for(const b of document.querySelectorAll(".vias .via"))
@@ -782,13 +912,24 @@ function pintarVia(){
   const otra = viaElegida !== "una";
   $("via-una").hidden = otra;
   $("via-otra").hidden = !otra;
-  if(otra){
-    $("via-txt").textContent = T()[viaElegida === "algunas" ? "via_alg_txt" : "via_doce_txt"];
-    $("via-ir").setAttribute("href", VIA_DESTINO[viaElegida]);
-  }
+  if(otra) $("via-txt").textContent = T()[viaElegida === "algunas" ? "via_alg_txt" : "via_doce_txt"];
 }
 for(const b of document.querySelectorAll(".vias .via"))
   b.addEventListener("click", () => { viaElegida = b.dataset.via; pintarVia(); });
+
+/* El que ya juntó varias facturas es el mejor contacto del día: va derecho al formulario,
+   y no a hacerse el trabajo solo en la calculadora. La calculadora sigue en el pie. */
+$("via-ir").addEventListener("click", () => {
+  S.visto = false; S.R = null; S.d = ""; S.ars = 0; S.kwh = 0; S.kw = 0;
+  $("result").hidden = false;
+  $("result").classList.add("solo");
+  $("res-top").innerHTML = ""; $("res-bottom").innerHTML = ""; $("price-pan").hidden = true;
+  $("l-bills").checked = true;
+  $("lead-attach").textContent = T().attach_via;
+  panel("lead");
+  $("result").scrollIntoView({behavior: calmo() ? "auto" : "smooth", block: "start"});
+  $("l-name").focus({preventScroll: true});
+});
 
 /* ── arranque: ?lang= manda, después lo que el visitante eligió antes; si no, español ── */
 let inicial = "es";
@@ -798,5 +939,7 @@ if(q && I18N[q]) inicial = q;
 pintarCinta();
 setLang(inicial, false);
 pintarVia();
+/* Si la dirección trae una estimación, se abre directamente en el resultado. */
+if(leerDeURL()) setTimeout(() => $("result").scrollIntoView({block: "start"}), 60);
 window.MEM_LANDING = {S, EJ, CONFIG, calcular, setLang};   // para las pruebas
 })();

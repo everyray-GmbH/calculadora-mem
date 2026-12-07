@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pagá hasta 42% menos por tu energía eléctrica — everyray</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#01103d">
 <meta name="description" id="meta-desc" content="Comprá la energía de tu empresa directamente en el Mercado Eléctrico Mayorista en lugar de a la distribuidora. Con tres números de una factura estimás tu ahorro, para cualquier distribuidora del país.">
 <link rel="canonical" href="https://mem.everyray.com/">
 <link rel="alternate" hreflang="es-AR" href="https://mem.everyray.com/">
@@ -41,6 +45,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}@keyframes cnt{from{--n:0}to{--n:var(--to)}}@keyframes flow{to{background-position:24px 50%}}@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}@keyframes marq{to{transform:translateX(-50%)}}@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
 .in{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}.d5{animation-delay:.6s}.d6{animation-delay:.72s}.d7{animation-delay:.84s}.d8{animation-delay:.96s}
 .cnt{--n:var(--to);counter-reset:n var(--n);animation:cnt 2s cubic-bezier(.2,.7,.2,1) .4s both}.cnt::after{content:counter(n)}
+.cnt.b{counter-reset:m var(--n)}.cnt.b::after{content:counter(m)}
 @supports (animation-timeline:view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}.wp{animation:wipe linear both;animation-timeline:view();animation-range:entry 25% cover 38%}.cv{animation:cnt linear both;animation-timeline:view();animation-range:entry 10% entry 100%}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -106,13 +111,13 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <div class="hero-l">
 <p class="eyebrow in" data-i18n="hero_eyebrow">Energía mayorista para empresas en Argentina</p>
 <h1 class="in d1" data-i18n="hero_h1"><span>Pagá hasta</span><span class="big"><span class="cnt" style="--to:42" aria-hidden="true"></span><span class="sr">42</span>%</span><span>menos por tu energía eléctrica.</span></h1>
-<p class="lead in d2" data-i18n="hero_sub">Agosto de 2026, una planta de 600 kW en el Gran Buenos Aires: USD 23.500 menos en un solo mes, comprando la energía donde la compra tu distribuidora: en el mercado mayorista. En seis meses, USD 62.000. Mismo cable, misma calidad.</p>
+<p class="lead in d2" data-i18n="hero_sub">Agosto de 2026, una planta de 600 kW en el Gran Buenos Aires: USD 24.100 menos en un solo mes, comprando la energía donde la compra tu distribuidora: en el mercado mayorista. En seis meses, USD 66.000. Mismo cable, misma calidad.</p>
 <ul class="ticks in d3">
 <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="hero_b1">Todas las distribuidoras</span></li>
 <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="hero_b2">Tu número en 30 segundos</span></li>
 <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="hero_b3">Sin registrarte</span></li>
 </ul>
-<p class="note in d4" data-i18n="hero_note">Ejemplo modelado: cuadros tarifarios y de peaje oficiales de Edenor, contrato de energía a 60 USD/MWh, 2.924 MWh al año. Promedio de doce meses: 14%. Tu resultado depende de tu distribuidora. Foto: parque solar Lönnewitz, Alemania, un proyecto de everyray.</p>
+<p class="note in d4" data-i18n="hero_note">Ejemplo modelado: cuadros tarifarios y de peaje oficiales de Edenor, contrato de energía a 58 USD/MWh, 2.924 MWh al año. Promedio de doce meses: 16%. Tu resultado depende de tu distribuidora. Foto: parque solar Lönnewitz, Alemania, un proyecto de everyray.</p>
 </div>
 <form id="estimate" class="card in d2" novalidate>
 <div class="f" style="gap:8px"><p class="eyebrow" data-i18n="form_eyebrow">Estimación en 30 segundos</p><h2 data-i18n="form_h">¿Qué dice tu factura?</h2></div>
@@ -135,8 +140,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 </div>
 <div id="via-otra" hidden>
 <p class="hint" id="via-txt"></p>
-<p class="hint" id="via-txt2" data-i18n="via_pie">Es la misma cuenta y el mismo cuadro tarifario; lo que cambia es cuánto le das y cuánto te devuelve.</p>
-<a class="btn" id="via-ir" href="calculadora/"><span data-i18n="via_ir">Abrir la calculadora</span></a>
+<button class="btn" type="button" id="via-ir" data-i18n="via_ir">Mandanos las facturas</button>
 </div>
 </form>
 </div>
@@ -144,7 +148,18 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 
 <style>
 #result{background:var(--zebra);padding-block:72px}
+.urg{border-left:3px solid var(--cyan);padding-left:18px;margin-block:4px}
+.mid{margin-top:22px}
+.prueba{font-size:.88rem;line-height:1.5;opacity:.9;border-top:1px solid rgba(255,255,255,.18);padding-top:14px;margin-top:4px}
+#informe{background:var(--zebra)}
+.inf{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.inf-t{flex:999 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.inf-f{flex:1 1 320px;max-width:400px;display:flex;flex-direction:column;gap:14px}
+.inf-f .ok{color:var(--deep);font-weight:600}
 .res{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+/* Cuando se pide el análisis sin pasar por la estimación, el formulario queda solo. */
+.res.solo .res-main{display:none}
+.res.solo .side{flex:1 1 100%;max-width:560px;margin-inline:auto}
 .res-main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .res-main .eyebrow{color:var(--deep)}.res-part{display:flex;flex-direction:column;gap:24px}.res-part:empty{display:none}
 .mega{font-family:var(--display);font-weight:600;font-size:clamp(32px,4vw,52px);line-height:1.08;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.mega small{font-size:.42em;font-weight:400}
@@ -180,7 +195,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <div class="wrap res">
 <div class="res-main">
 <div class="res-part" id="res-top"></div>
-<div class="pan price" id="price-pan"><label class="lbl" for="price" data-i18n="price_lbl">Precio del contrato de energía</label><input type="range" id="price" min="55" max="70" step="1" value="60"><output id="price-out" for="price">60 USD/MWh</output><p class="hint" style="flex-basis:100%" data-i18n="price_hint">Hoy los contratos se negocian entre 55 y 70 USD/MWh.</p></div>
+<div class="pan price" id="price-pan"><label class="lbl" for="price" data-i18n="price_lbl">Precio del contrato de energía</label><input type="range" id="price" min="50" max="70" step="1" value="58"><output id="price-out" for="price">58 USD/MWh</output><p class="hint" style="flex-basis:100%" data-i18n="price_hint">Es el precio que negociarías con el generador. Movelo para ver cuánto cambia tu resultado.</p></div>
 <div class="res-part" id="res-bottom"></div>
 </div>
 <aside class="side">
@@ -189,13 +204,15 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <h2 id="pitch-t"></h2>
 <p class="t" id="pitch-p"></p>
 <ul class="checks">
-<li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="pitch_b1">Tu ahorro exacto y tu precio de contrato de equilibrio</span></li>
-<li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="pitch_b2">Revisión de potencia contratada y factor de potencia, las palancas que no necesitan cambiar de régimen</span></li>
-<li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="pitch_b3">Una respuesta directa: si el cambio no conviene, también te lo decimos</span></li>
+<li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="pitch_b1">El precio de contrato que se está firmando hoy para tu tamaño y tu zona, que no sale de ninguna factura</span></li>
+<li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="pitch_b2">Revisión de potencia contratada y factor de potencia: en dos locales de Tucumán fue la mitad del ahorro total, sin cambiar de régimen</span></li>
+<li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="pitch_b3">Todo en un informe en PDF con tu número exacto, para que lo lleves a la reunión. Y una respuesta directa: si el cambio no conviene, también te lo decimos</span></li>
 </ul>
 <p class="people"><span class="av"><img src="img/camila.jpg" alt="Camila Mackinnon" width="52" height="52"><img src="img/iciar.jpg" alt="Iciar Vargas" width="52" height="52"></span><span data-i18n="pitch_people">Tu pedido les llega directo a Camila y a Iciar.</span></p>
+<p class="prueba" data-i18n="pitch_prueba">Ya lo hicimos con empresas de Buenos Aires, Córdoba, Tucumán y San Luis: doce facturas de cada una, reconstruidas una por una contra el cuadro oficial de su distribuidora.</p>
 <p class="ph" id="terms-1" hidden></p>
-<button class="btn" type="button" id="btn-lead" data-i18n="pitch_btn">Quiero mi número exacto</button>
+<button class="btn" type="button" id="btn-lead" data-i18n="pitch_btn">Quiero el análisis completo</button>
+<button class="ghost" type="button" id="btn-link" data-i18n="pitch_link">Copiar el link de mi resultado</button>
 <a class="ghost" href="#estimate" data-i18n="pitch_change">Cambiar mis datos</a>
 </div>
 <form id="pane-lead" hidden novalidate>
@@ -206,7 +223,6 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <div class="f"><label for="l-name" data-i18n="lbl_name">Tu nombre</label><input id="l-name" type="text" autocomplete="name"></div>
 <div class="f"><label for="l-company" data-i18n="lbl_company">Empresa</label><input id="l-company" type="text" autocomplete="organization"></div>
 <div class="f"><label for="l-email" data-i18n="lbl_email">Email de trabajo</label><input id="l-email" type="text" inputmode="email" autocomplete="email"></div>
-<div class="f"><label for="l-phone" data-i18n="lbl_phone">Teléfono o WhatsApp <span>(opcional)</span></label><input id="l-phone" type="text" inputmode="tel" autocomplete="tel"></div>
 <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="l-web">Web</label><input id="l-web" type="text" tabindex="-1" autocomplete="off"></div>
 <label class="chk"><input type="checkbox" id="l-bills"><span data-i18n="lead_bills">Tengo mis últimas 12 facturas a mano</span></label>
 <p class="ph" style="font-size:13px" id="lead-attach"></p>
@@ -219,7 +235,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>
 <h2 id="done-h"></h2>
 <p class="t" id="done-p"></p>
-<ol><li data-i18n="done_s1">Nos mandás tus últimas 12 facturas en PDF.</li><li data-i18n="done_s2">Cargamos los cuadros oficiales de tu distribuidora y reconstruimos cada factura concepto por concepto.</li><li data-i18n="done_s3">Recibís tu número, tu precio de contrato de equilibrio y nuestra recomendación.</li></ol>
+<ol><li data-i18n="done_s1">Nos mandás tus últimas 12 facturas en PDF.</li><li data-i18n="done_s2">Cargamos los cuadros oficiales de tu distribuidora y reconstruimos cada factura concepto por concepto.</li><li data-i18n="done_s3">Recibís un informe en PDF con tu número exacto, el precio de contrato y nuestra recomendación.</li></ol>
 <a class="btn" id="cal-link" hidden target="_blank" rel="noopener" data-i18n="done_cal">Agendar una llamada</a>
 <button class="ghost" type="button" id="btn-copy" data-i18n="done_copy">Copiar el mensaje</button>
 <button class="btn line" type="button" id="btn-reset" data-i18n="done_btn">Hacer otra estimación</button>
@@ -235,7 +251,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 @media (max-width:640px){.stats{gap:24px 20px;padding-block:44px 0}.stats>div{flex:1 1 140px;font-size:14px;line-height:1.45}.stats .n{font-size:38px}}
 </style>
 <section class="wrap stats" aria-label="Cifras">
-<div class="rv"><p class="n"><span aria-hidden="true"><span class="cnt cv" style="--to:55"></span>–<span class="cnt cv" style="--to:70"></span></span><span class="sr">55–70</span></p><p data-i18n="stat2">USD por MWh. Ahí se negocian hoy los contratos de energía.</p></div>
+<div class="rv"><p class="n">×3,4</p><p data-i18n="stat2">subió el precio spot que está detrás de tu tarifa, entre noviembre de 2025 y junio de 2026. Un contrato en dólares no se mueve.</p></div>
 <div class="rv"><p class="n"><span aria-hidden="true"><span class="cnt cv" style="--to:30"></span> kW</span><span class="sr">30 kW</span></p><p data-i18n="stat4">de demanda alcanzan para comprar en el mercado mayorista.</p></div>
 </section>
 
@@ -326,7 +342,10 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 <p class="eyebrow" data-i18n="ch_eyebrow">El segundo beneficio</p>
 <h2 class="h2" data-i18n="ch_h">Más bajo. Y previsible.</h2>
 <p class="lead" data-i18n="ch_p1">El precio regulado se mueve con cada resolución tarifaria. En nuestro ejemplo fue de 117 a 244 USD por MWh en doce meses.</p>
-<p data-i18n="ch_p2">Un contrato en dólares mantuvo a la misma planta entre 119 y 142. Sabés lo que vas a pagar antes de que empiece el mes.</p>
+<p data-i18n="ch_p2">Un contrato en dólares mantuvo a la misma planta entre 116 y 139. Sabés lo que vas a pagar antes de que empiece el mes.</p>
+<p class="urg" data-i18n="ch_p3"><b>Y lo que viene todavía no llegó a tu factura.</b> El precio spot que paga tu distribuidora pasó de 55,5 a 189,1 USD por MWh entre noviembre de 2025 y junio de 2026, y en julio seguía en 168,6. El precio regulado que te cobran a vos subió 38% en el mismo período: de 51,1 a 70,7. La diferencia se traslada con cada resolución tarifaria.</p>
+<p class="ph" data-i18n="ch_src">Precio monómico del MEM, Síntesis del Mercado Eléctrico Mayorista, julio de 2026.</p>
+<p class="mid"><a class="btn" href="#estimate" data-i18n="mid_btn">Ver cuánto te tocaría a vos</a></p>
 </div>
 <div class="chartcard rv">
 <h3 data-i18n="ch_title">Precio todo incluido por MWh, mes a mes</h3>
@@ -354,7 +373,7 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 <div class="head rv"><p class="eyebrow" data-i18n="get_eyebrow">Qué te llevás</p><h2 class="h2" data-i18n="get_h">De un rango aproximado a un contrato firmado.</h2></div>
 <div class="cards3">
 <div class="c3 rv lift"><p class="num">1</p><h3 data-i18n="get1_h">Estimación. Ahora, en esta página.</h3><p class="b" data-i18n="get1_p">Tres números de una factura, treinta segundos. Ves cuánto pagás hoy por MWh, cuánto cuesta el mercado mayorista y dónde podría caer el cambio.</p></div>
-<div class="c3 rv lift"><p class="num">2</p><h3 data-i18n="get2_h">Evaluación. Con tus 12 facturas.</h3><p class="b" data-i18n="get2_p">Cargamos los cuadros de tu distribuidora y reconstruimos cada factura concepto por concepto. Te llevás el ahorro exacto, tu precio de contrato de equilibrio y una revisión de potencia contratada y factor de potencia.</p><p class="ph" id="terms-2" hidden></p></div>
+<div class="c3 rv lift"><p class="num">2</p><h3 data-i18n="get2_h">Evaluación. La hacemos nosotros.</h3><p class="b" data-i18n="get2_p">Nos mandás tus facturas y de ahí en más es trabajo nuestro: cargamos los cuadros oficiales de tu distribuidora y reconstruimos cada factura concepto por concepto. Te llevás un informe en PDF con el ahorro exacto, el precio al que se firman los contratos hoy y una revisión de potencia contratada y factor de potencia.</p><p class="ph" id="terms-2" hidden></p></div>
 <div class="c3 rv lift"><p class="num">3</p><h3 data-i18n="get3_h">Cambio. Lo hacemos con vos.</h3><p class="b" data-i18n="get3_p">Análisis de la curva de carga para dimensionar la potencia de respaldo que le comprás a CAMMESA. Negociación del contrato con generadores. Alta ante la Secretaría de Energía y CAMMESA.</p></div>
 </div>
 <div class="photo rv lift"><img class="zoom" src="img/hilton-pilar.jpg" alt="Vista aérea del hotel Hilton Pilar con paneles solares en los techos" data-i18n-alt="alt_hilton" loading="lazy"><div class="sh" aria-hidden="true"></div>
@@ -390,7 +409,7 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 </style>
 <section id="team">
 <div class="wrap">
-<div class="team-l rv"><p class="eyebrow" data-i18n="team_eyebrow">Con quién hablás</p><h2 class="h2" data-i18n="team_h">Les escribís a quienes hacen las cuentas.</h2><p class="lead" data-i18n="team_lead">Miramos tus facturas y te decimos, con números, si el cambio conviene en tu caso. Si no conviene, también te lo decimos.</p><a class="btn" href="#estimate" data-i18n="nav_cta">Calcular mi ahorro</a></div>
+<div class="team-l rv"><p class="eyebrow" data-i18n="team_eyebrow">Con quién hablás</p><h2 class="h2" data-i18n="team_h">Les escribís a quienes hacen las cuentas.</h2><p class="lead" data-i18n="team_lead">Miramos tus facturas y te decimos, con números, si el cambio conviene en tu caso. Si no conviene, también te lo decimos.</p><a class="btn" id="team-cal" href="#estimate" data-i18n="team_btn">Agendar 20 minutos</a></div>
 <div class="team-r">
 <div class="person rv lift"><div class="im"><img class="zoom" src="img/camila.jpg" alt="Camila Mackinnon" loading="lazy"></div><div class="tx"><h3>Camila Mackinnon</h3><p class="role" data-i18n="team_c_role">Ingeniera · Argentina</p></div></div>
 <div class="person rv lift"><div class="im"><img class="zoom" src="img/iciar.jpg" alt="Iciar Vargas" loading="lazy"></div><div class="tx"><h3>Iciar Vargas</h3><p class="role" data-i18n="team_i_role">Directora para Argentina</p><p class="bio" data-i18n="team_i_bio">Más de 20 años dirigiendo proyectos EPC industriales y de energía en Latinoamérica y Europa.</p></div></div>
@@ -415,6 +434,7 @@ footer{background:var(--navy);color:var(--soft);padding-block:40px 56px;font-siz
 <details><summary data-i18n="faq2_q">¿Quién puede comprar en el mercado mayorista?</summary><p data-i18n="faq2_a">Empresas desde 30 kW de demanda. Hasta 2.000 kW entrás como Gran Usuario Menor (GUME). Por encima, como Gran Usuario Mayor (GUMA): el contrato tiene que cubrir al menos la mitad de tu demanda y el resto se compra al precio del día.</p></details>
 <details><summary data-i18n="faq3_q">¿Conviene para un suministro chico?</summary><p data-i18n="faq3_a">Por debajo de unos 1.000 MWh al año, el mercado mayorista casi nunca es la palanca: los costos fijos de ser agente se reparten entre muy pocos MWh. La potencia contratada y el factor de potencia suelen rendir antes, y revisamos las dos.</p></details>
 <details><summary data-i18n="faq4_q">¿Qué tan segura es la estimación?</summary><p data-i18n="faq4_a">La cuenta en sí sale de cuadros tarifarios oficiales y de tus propios números. La incertidumbre está hacia adelante, y es doble: a qué precio conseguís el contrato de energía, que lo negociás vos, y cómo se muevan los cuadros tarifarios de tu distribuidora en los próximos años, que es justamente lo que dejarías de pagar. El ahorro es la diferencia entre esas dos cosas.</p></details>
+<details><summary data-i18n="faq6_q">¿Cuándo puedo entrar?</summary><p data-i18n="faq6_a">Hasta ahora el ingreso al mercado mayorista se pedía por ventanas trimestrales. La Resolución 293/2026 las reemplazó por un trámite mensual, vigente desde el 1 de diciembre de 2026: el primer mes de aprobación es enero de 2027, así que las primeras incorporaciones bajo el régimen nuevo pueden concretarse el 1 de febrero. Si querés estar en esa ventana, la evaluación tiene que estar hecha antes.</p></details>
 <details><summary data-i18n="faq5_q">¿Puedo volver atrás?</summary><p data-i18n="faq5_a">Sí. La condición es permanecer al menos doce meses comprando en el mercado mayorista antes de volver a comprarle a tu distribuidora.</p></details>
 </div>
 </section>
@@ -423,10 +443,29 @@ footer{background:var(--navy);color:var(--soft);padding-block:40px 56px;font-siz
 <div class="wrap rv">
 <p class="eyebrow" data-i18n="cta_eyebrow">Hablemos de energía</p>
 <h2 data-i18n="cta_h">Conocé tu número antes de negociar.</h2>
-<div class="bts"><a class="btn" href="#estimate" data-i18n="nav_cta">Calcular mi ahorro</a><a class="btn line" href="mailto:camila.mackinnon@everyray.com?subject=Mercado%20mayorista" data-i18n="cta_btn2">Escribirle a Camila</a></div>
+<div class="bts"><a class="btn" href="#estimate" data-i18n="nav_cta">Calcular mi ahorro</a><a class="btn line" id="cta-cal" href="mailto:camila.mackinnon@everyray.com?subject=Mercado%20mayorista" data-i18n="cta_btn2">Agendar 20 minutos</a></div>
 <p class="addr"><a href="mailto:camila.mackinnon@everyray.com">camila.mackinnon@everyray.com</a></p>
 </div>
 </section>
+<section id="informe">
+<div class="wrap inf rv">
+<div class="inf-t">
+<p class="eyebrow" data-i18n="inf_eyebrow">Todavía no es el momento</p>
+<h2 class="h2" data-i18n="inf_h">El precio del MEM, una vez por mes.</h2>
+<p data-i18n="inf_p">Si no estás para mandar facturas hoy, seguí el precio igual. Una vez por mes te mandamos qué pasó con el spot, con el precio regulado y con lo que se está firmando. Sin llamadas y te das de baja cuando quieras.</p>
+</div>
+<form class="inf-f" id="pane-inf" novalidate>
+<div class="f"><label for="i-name" data-i18n="lbl_name_s">Tu nombre</label><input id="i-name" type="text" autocomplete="name"></div>
+<div class="f"><label for="i-company" data-i18n="lbl_company_s">Empresa</label><input id="i-company" type="text" autocomplete="organization"></div>
+<div class="f"><label for="i-email" data-i18n="lbl_email_s">Email de trabajo</label><input id="i-email" type="text" inputmode="email" autocomplete="email"></div>
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="i-web">Web</label><input id="i-web" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="err" id="inf-err" role="alert" hidden data-i18n="inf_err">Nombre, empresa y un email válido, por favor.</p>
+<p class="ok" id="inf-ok" role="status" hidden data-i18n="inf_ok">Listo. Te llega el próximo.</p>
+<button class="btn" type="submit" id="btn-inf" data-i18n="inf_btn">Quiero el informe</button>
+</form>
+</div>
+</section>
+
 <footer>
 <div class="wrap">
 <p><b>everyray GmbH · Kurfürstendamm 196, 10707 Berlin</b> · <a href="https://www.everyray.com/imprint" data-i18n="foot_imprint">Aviso legal</a> · <a href="https://www.everyray.com/privacy-policy" data-i18n="foot_privacy">Privacidad</a> · <a href="calculadora/" data-i18n="foot_calc">Calculadora detallada con 12 facturas</a></p>
