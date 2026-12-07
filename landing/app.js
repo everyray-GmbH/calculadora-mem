@@ -37,7 +37,13 @@ lbl_dist: "Who bills your electricity?", lbl_ars: "Bill total for one month (ARS
 form_hint: "All three numbers are on the first page of your bill.",
 form_err: "Choose your distributor and enter the three numbers from your bill.",
 form_btn: "Estimate my savings", form_ex: "No bill at hand? Use example figures",
-price_lbl: "Energy contract price", price_hint: "Contracts trade between 55 and 70 USD/MWh today.",
+inf_eyebrow: "Not the right moment yet", inf_h: "The MEM price, once a month.",
+inf_p: "If you are not ready to send bills today, follow the price anyway. Once a month we send you what happened to the spot price, to the regulated price and to what is being signed. No calls, and you can unsubscribe whenever you want.",
+lbl_name_s: "Your name", lbl_company_s: "Company", lbl_email_s: "Work email",
+inf_err: "Name, company and a valid email, please.", inf_ok: "Done. The next one is on its way.",
+inf_btn: "Send me the report",
+inf_subj: "Monthly MEM price report",
+price_lbl: "Energy contract price", price_hint: "This is the price you would negotiate with the generator. Move it to see how much your result changes.",
 pitch_eyebrow: "Next step",
 pitch_b1: "The contract price being signed today for your size and your region — market data you cannot work out from a bill",
 pitch_b2: "A review of contracted power and power factor: in two sites in Tucumán that was half of the total saving, with no change of regime",
@@ -69,6 +75,8 @@ stack_h: "What happens to the price of one MWh, August 2026",
 lg_dist: "You pay your distributor", lg_gen: "You pay the generator and the market", lg_keep: "You keep",
 ch_eyebrow: "The second benefit", ch_h: "Lower. And predictable.",
 ch_p1: "The regulated price moves with every tariff resolution. In our example it went from 117 to 244 USD per MWh within twelve months.",
+ch_p3: "<b>And what is coming has not reached your bill yet.</b> The spot price your distributor pays went from 55.5 to 189.1 USD per MWh between November 2025 and June 2026, and in July it was still 168.6. The regulated price you are charged rose 38% over the same period: from 51.1 to 70.7. The gap is passed through with each tariff resolution.",
+ch_src: "MEM monomic price, Wholesale Electricity Market Report, July 2026.",
 ch_p2: "A dollar contract kept the same plant between 119 and 142. You know what you will pay before the month begins.",
 ch_title: "All-in price per MWh, month by month",
 lg_today: "Today, through the distributor", lg_contract: "Wholesale with a 60 USD contract", lg_spot: "Wholesale without a contract",
@@ -137,7 +145,13 @@ lbl_dist: "Wer stellt Ihre Stromrechnung?", lbl_ars: "Rechnungsbetrag eines Mona
 form_hint: "Alle drei Zahlen stehen auf der ersten Seite Ihrer Rechnung.",
 form_err: "Bitte wählen Sie Ihren Versorger und tragen Sie die drei Zahlen Ihrer Rechnung ein.",
 form_btn: "Ersparnis berechnen", form_ex: "Keine Rechnung zur Hand? Beispielwerte verwenden",
-price_lbl: "Preis des Energievertrags", price_hint: "Verträge werden heute zwischen 55 und 70 USD/MWh verhandelt.",
+inf_eyebrow: "Noch nicht der richtige Moment", inf_h: "Der MEM-Preis, einmal im Monat.",
+inf_p: "Wenn Sie heute noch keine Rechnungen schicken wollen, verfolgen Sie den Preis trotzdem. Einmal im Monat schicken wir Ihnen, was mit dem Spotpreis, dem regulierten Preis und den abgeschlossenen Verträgen passiert ist. Keine Anrufe, Abmeldung jederzeit.",
+lbl_name_s: "Ihr Name", lbl_company_s: "Unternehmen", lbl_email_s: "Geschäftliche E-Mail",
+inf_err: "Name, Unternehmen und eine gültige E-Mail, bitte.", inf_ok: "Erledigt. Der nächste kommt.",
+inf_btn: "Bericht anfordern",
+inf_subj: "Monatlicher MEM-Preisbericht",
+price_lbl: "Preis des Energievertrags", price_hint: "Das ist der Preis, den Sie mit dem Erzeuger verhandeln würden. Bewegen Sie ihn, um zu sehen, wie stark sich Ihr Ergebnis ändert.",
 pitch_eyebrow: "Nächster Schritt",
 pitch_b1: "Den Vertragspreis, der heute für Ihre Größe und Ihre Region unterschrieben wird – eine Marktinformation, die aus keiner Rechnung hervorgeht",
 pitch_b2: "Prüfung von Vertragsleistung und Leistungsfaktor: An zwei Standorten in Tucumán war das die Hälfte der gesamten Ersparnis – ganz ohne Regimewechsel",
@@ -169,6 +183,8 @@ stack_h: "Was mit dem Preis einer MWh passiert, August 2026",
 lg_dist: "Zahlen Sie an Ihren Versorger", lg_gen: "Zahlen Sie an Erzeuger und Markt", lg_keep: "Bleibt bei Ihnen",
 ch_eyebrow: "Der zweite Vorteil", ch_h: "Niedriger. Und planbar.",
 ch_p1: "Der regulierte Preis bewegt sich mit jedem Tarifbeschluss. In unserem Beispiel stieg er in zwölf Monaten von 117 auf 244 USD pro MWh.",
+ch_p3: "<b>Und was kommt, steht noch nicht auf Ihrer Rechnung.</b> Der Spotpreis, den Ihr Versorger zahlt, stieg zwischen November 2025 und Juni 2026 von 55,5 auf 189,1 USD pro MWh, im Juli lag er noch bei 168,6. Der regulierte Preis, den Sie zahlen, stieg im selben Zeitraum um 38 %: von 51,1 auf 70,7. Die Differenz wird mit jedem Tarifbeschluss weitergereicht.",
+ch_src: "Monomischer MEM-Preis, Bericht zum Großhandelsmarkt, Juli 2026.",
 ch_p2: "Ein Dollar-Vertrag hielt dasselbe Werk zwischen 119 und 142. Sie wissen vor Monatsbeginn, was Sie zahlen.",
 ch_title: "Gesamtpreis pro MWh, Monat für Monat",
 lg_today: "Heute, über den Versorger", lg_contract: "Großhandel mit Vertrag zu 60 USD", lg_spot: "Großhandel ohne Vertrag",
@@ -271,9 +287,10 @@ calc: `¿Tenés tus 12 facturas a mano? La <a href="calculadora/">calculadora de
 p_pos_t: "Ya sabés que hay algo. Falta saber a cuánto podés firmar.", p_pos_p: "Esa parte no sale de ninguna factura: es el precio al que se están firmando los contratos hoy, para tu tamaño y tu zona. Lo ponemos sobre tus números y te decimos el ahorro exacto.",
 p_ref_t: n => `Cargamos el cuadro de ${n} para vos.`, p_ref_p: "Lo que decide tu resultado es el cuadro de peaje de tu distribuidora, y todavía no lo tenemos cargado. Con tus 12 facturas lo cargamos, lo verificamos y la estimación pasa a ser un número con signo.",
 p_fix_t: "Revisá los datos y probá de nuevo.", p_fix_p: "Si los números de tu factura no cierran, mandánosla y la leemos con vos.",
-p_neg_t: "Puede que tu palanca sea otra.", p_neg_p: "A este precio el cambio no se paga solo. La potencia contratada y el factor de potencia suelen rendir antes: los revisamos con tus facturas.",
+p_neg_t: "Tu plata está en otro lado, y te decimos dónde.", p_neg_p: "A este precio el cambio de régimen no se paga solo, pero casi nunca es la única palanca. En dos locales de Tucumán, ajustar la potencia contratada y el factor de potencia fue la mitad del ahorro total, sin cambiar de régimen y sin firmar ningún contrato. Eso lo vemos en tus facturas.",
 attach: s => `Va con tu estimación: ${s}.`,
 attach_via: "Estás pidiendo el análisis completo: te contestamos con cómo mandarnos las facturas.",
+inf_subj: "Informe mensual de precios del MEM",
 done_h_mail: n => `Un paso más, ${n}.`,
 done_p_mail: c => `Tu mensaje para Camila quedó escrito en tu programa de correo: falta enviarlo. Si no se abrió, copiá el mensaje y mandalo a <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
 done_h_sent: n => `Gracias, ${n}.`, done_p_sent: e => `Recibimos tu pedido. Camila o Iciar te escriben a ${e}.`,
@@ -329,7 +346,7 @@ calc: `Have your 12 bills at hand? The <a href="calculadora/">detailed calculato
 p_pos_t: "You know there is something there. What is missing is the price you can sign at.", p_pos_p: "That part is on no bill: it is the price contracts are being signed at today, for your size and your region. We put it against your figures and give you the exact saving.",
 p_ref_t: n => `We load the ${n} table for you.`, p_ref_p: "What decides your result is your distributor's toll table, and we have not loaded it yet. With your 12 bills we load it, verify it, and the estimate becomes one number with a sign.",
 p_fix_t: "Check the figures and try again.", p_fix_p: "If the numbers on your bill do not add up, send it to us and we will read it with you.",
-p_neg_t: "Your lever may be a different one.", p_neg_p: "At this price, switching does not pay for itself. Contracted power and power factor usually pay off first: we review them with your bills.",
+p_neg_t: "Your money is somewhere else, and we will tell you where.", p_neg_p: "At this price a change of regime does not pay for itself, but it is almost never the only lever. In two sites in Tucumán, adjusting contracted power and power factor was half of the total saving, with no change of regime and no contract to sign. We find that in your bills.",
 attach: s => `Sent with your estimate: ${s}.`,
 done_h_mail: n => `One more step, ${n}.`,
 done_p_mail: c => `Your message to Camila is written in your mail program: it still has to be sent. If it did not open, copy the message and send it to <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
@@ -386,7 +403,7 @@ calc: `Haben Sie Ihre 12 Rechnungen zur Hand? Der <a href="calculadora/">Detailr
 p_pos_t: "Dass da etwas ist, wissen Sie. Offen ist, zu welchem Preis Sie unterschreiben können.", p_pos_p: "Das steht auf keiner Rechnung: Es ist der Preis, zu dem heute Verträge unterschrieben werden – für Ihre Größe und Ihre Region. Wir legen ihn über Ihre Zahlen und nennen Ihnen die genaue Ersparnis.",
 p_ref_t: n => `Wir laden die Tabelle von ${n} für Sie.`, p_ref_p: "Über Ihr Ergebnis entscheidet die Netzentgelttabelle Ihres Versorgers, die uns noch fehlt. Mit Ihren 12 Rechnungen laden und prüfen wir sie, und aus der Schätzung wird eine Zahl mit Vorzeichen.",
 p_fix_t: "Bitte prüfen Sie die Angaben und versuchen Sie es erneut.", p_fix_p: "Wenn die Zahlen Ihrer Rechnung nicht zusammenpassen, schicken Sie sie uns und wir lesen sie gemeinsam.",
-p_neg_t: "Vielleicht ist Ihr Hebel ein anderer.", p_neg_p: "Bei diesem Preis trägt sich der Wechsel nicht. Vertragsleistung und Leistungsfaktor bringen meist früher etwas: Wir prüfen beides anhand Ihrer Rechnungen.",
+p_neg_t: "Ihr Geld liegt woanders – und wir sagen Ihnen, wo.", p_neg_p: "Bei diesem Preis trägt sich der Regimewechsel nicht, aber er ist fast nie der einzige Hebel. An zwei Standorten in Tucumán war die Anpassung von Vertragsleistung und Leistungsfaktor die Hälfte der gesamten Ersparnis – ohne Regimewechsel und ohne Vertrag. Das sehen wir in Ihren Rechnungen.",
 attach: s => `Ihre Schätzung geht mit: ${s}.`,
 done_h_mail: n => `Noch ein Schritt, ${n}.`,
 done_p_mail: c => `Ihre Nachricht an Camila steht in Ihrem E-Mail-Programm: Sie muss noch gesendet werden. Falls es sich nicht geöffnet hat, kopieren Sie die Nachricht und senden Sie sie an <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
@@ -774,6 +791,35 @@ $("price").addEventListener("input", ev => { S.p = +ev.target.value; pintarResul
 $("btn-lead").addEventListener("click", () => { panel("lead"); $("l-name").focus(); });
 $("btn-back").addEventListener("click", () => panel("pitch"));
 $("pane-lead").addEventListener("submit", pedir);
+
+/* El pedido chico: el que no está listo para mandar facturas sigue el precio igual.
+   Viaja por el mismo canal, con tipo "informe" para que se distinga en el correo. */
+$("pane-inf").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const f = {nombre: $("i-name").value.trim(), empresa: $("i-company").value.trim(),
+             email: $("i-email").value.trim(), web: $("i-web").value};
+  const ok = f.nombre && f.empresa && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email);
+  $("inf-err").hidden = !!ok;
+  if(!ok) return;
+  const btn = $("btn-inf");
+  const fin = () => { $("inf-ok").hidden = false; $("pane-inf").querySelectorAll(".f").forEach(e => e.hidden = true); btn.hidden = true; };
+  if(!CONFIG.endpoint){
+    window.location.href = "mailto:" + CONFIG.correo + "?subject=" + encodeURIComponent(T().inf_subj) +
+      "&body=" + encodeURIComponent(f.nombre + " — " + f.empresa + " — " + f.email);
+    fin(); return;
+  }
+  const ctl = new AbortController(), reloj = setTimeout(() => ctl.abort(), 20000);
+  btn.disabled = true; btn.textContent = T().sending;
+  fetch(CONFIG.endpoint, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"},
+    body: JSON.stringify(Object.assign({}, f, {pedido: "informe", via: "informe", facturas: false,
+      idioma: lang, pagina: window.location.origin + window.location.pathname})), signal: ctl.signal})
+    .then(r => r.json())
+    .then(j => { if(!j || j.ok !== true) throw new Error("sin respuesta"); })
+    /* Si el canal falla, el pedido no se pierde: se abre el correo del visitante. */
+    .catch(() => { window.location.href = "mailto:" + CONFIG.correo + "?subject=" + encodeURIComponent(T().inf_subj) +
+        "&body=" + encodeURIComponent(f.nombre + " — " + f.empresa + " — " + f.email); })
+    .then(() => { clearTimeout(reloj); btn.disabled = false; btn.textContent = I18N[lang].inf_btn; fin(); });
+});
 $("btn-copy").addEventListener("click", copiar);
 $("btn-reset").addEventListener("click", () => {
   S.visto = false; $("result").hidden = true; $("result").classList.remove("solo"); panel("pitch");

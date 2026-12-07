@@ -143,6 +143,12 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 
 <style>
 #result{background:var(--zebra);padding-block:72px}
+.urg{border-left:3px solid var(--cyan);padding-left:18px;margin-block:4px}
+#informe{background:var(--zebra)}
+.inf{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.inf-t{flex:999 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.inf-f{flex:1 1 320px;max-width:400px;display:flex;flex-direction:column;gap:14px}
+.inf-f .ok{color:var(--deep);font-weight:600}
 .res{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
 /* Cuando se pide el análisis sin pasar por la estimación, el formulario queda solo. */
 .res.solo .res-main{display:none}
@@ -182,7 +188,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <div class="wrap res">
 <div class="res-main">
 <div class="res-part" id="res-top"></div>
-<div class="pan price" id="price-pan"><label class="lbl" for="price" data-i18n="price_lbl">Precio del contrato de energía</label><input type="range" id="price" min="55" max="70" step="1" value="60"><output id="price-out" for="price">60 USD/MWh</output><p class="hint" style="flex-basis:100%" data-i18n="price_hint">Hoy los contratos se negocian entre 55 y 70 USD/MWh.</p></div>
+<div class="pan price" id="price-pan"><label class="lbl" for="price" data-i18n="price_lbl">Precio del contrato de energía</label><input type="range" id="price" min="50" max="70" step="1" value="58"><output id="price-out" for="price">58 USD/MWh</output><p class="hint" style="flex-basis:100%" data-i18n="price_hint">Es el precio que negociarías con el generador. Movelo para ver cuánto cambia tu resultado.</p></div>
 <div class="res-part" id="res-bottom"></div>
 </div>
 <aside class="side">
@@ -236,7 +242,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 @media (max-width:640px){.stats{gap:24px 20px;padding-block:44px 0}.stats>div{flex:1 1 140px;font-size:14px;line-height:1.45}.stats .n{font-size:38px}}
 </style>
 <section class="wrap stats" aria-label="Cifras">
-<div class="rv"><p class="n"><span aria-hidden="true"><span class="cnt cv" style="--to:55"></span>–<span class="cnt cv" style="--to:70"></span></span><span class="sr">55–70</span></p><p data-i18n="stat2">USD por MWh. Ahí se negocian hoy los contratos de energía.</p></div>
+<div class="rv"><p class="n"><span aria-hidden="true"><span class="cnt cv" style="--to:50"></span>–<span class="cnt cv" style="--to:70"></span></span><span class="sr">50–70</span></p><p data-i18n="stat2">USD por MWh. Ahí se negocian hoy los contratos de energía.</p></div>
 <div class="rv"><p class="n"><span aria-hidden="true"><span class="cnt cv" style="--to:30"></span> kW</span><span class="sr">30 kW</span></p><p data-i18n="stat4">de demanda alcanzan para comprar en el mercado mayorista.</p></div>
 </section>
 
@@ -328,6 +334,8 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 <h2 class="h2" data-i18n="ch_h">Más bajo. Y previsible.</h2>
 <p class="lead" data-i18n="ch_p1">El precio regulado se mueve con cada resolución tarifaria. En nuestro ejemplo fue de 117 a 244 USD por MWh en doce meses.</p>
 <p data-i18n="ch_p2">Un contrato en dólares mantuvo a la misma planta entre 119 y 142. Sabés lo que vas a pagar antes de que empiece el mes.</p>
+<p class="urg" data-i18n="ch_p3"><b>Y lo que viene todavía no llegó a tu factura.</b> El precio spot que paga tu distribuidora pasó de 55,5 a 189,1 USD por MWh entre noviembre de 2025 y junio de 2026, y en julio seguía en 168,6. El precio regulado que te cobran a vos subió 38% en el mismo período: de 51,1 a 70,7. La diferencia se traslada con cada resolución tarifaria.</p>
+<p class="ph" data-i18n="ch_src">Precio monómico del MEM, Síntesis del Mercado Eléctrico Mayorista, julio de 2026.</p>
 </div>
 <div class="chartcard rv">
 <h3 data-i18n="ch_title">Precio todo incluido por MWh, mes a mes</h3>
@@ -417,6 +425,24 @@ footer{background:var(--navy);color:var(--soft);padding-block:40px 56px;font-siz
 <details><summary data-i18n="faq3_q">¿Conviene para un suministro chico?</summary><p data-i18n="faq3_a">Por debajo de unos 1.000 MWh al año, el mercado mayorista casi nunca es la palanca: los costos fijos de ser agente se reparten entre muy pocos MWh. La potencia contratada y el factor de potencia suelen rendir antes, y revisamos las dos.</p></details>
 <details><summary data-i18n="faq4_q">¿Qué tan segura es la estimación?</summary><p data-i18n="faq4_a">La cuenta en sí sale de cuadros tarifarios oficiales y de tus propios números. La incertidumbre está hacia adelante, y es doble: a qué precio conseguís el contrato de energía, que lo negociás vos, y cómo se muevan los cuadros tarifarios de tu distribuidora en los próximos años, que es justamente lo que dejarías de pagar. El ahorro es la diferencia entre esas dos cosas.</p></details>
 <details><summary data-i18n="faq5_q">¿Puedo volver atrás?</summary><p data-i18n="faq5_a">Sí. La condición es permanecer al menos doce meses comprando en el mercado mayorista antes de volver a comprarle a tu distribuidora.</p></details>
+</div>
+</section>
+<section id="informe">
+<div class="wrap inf rv">
+<div class="inf-t">
+<p class="eyebrow" data-i18n="inf_eyebrow">Todavía no es el momento</p>
+<h2 class="h2" data-i18n="inf_h">El precio del MEM, una vez por mes.</h2>
+<p data-i18n="inf_p">Si no estás para mandar facturas hoy, seguí el precio igual. Una vez por mes te mandamos qué pasó con el spot, con el precio regulado y con lo que se está firmando. Sin llamadas y te das de baja cuando quieras.</p>
+</div>
+<form class="inf-f" id="pane-inf" novalidate>
+<div class="f"><label for="i-name" data-i18n="lbl_name_s">Tu nombre</label><input id="i-name" type="text" autocomplete="name"></div>
+<div class="f"><label for="i-company" data-i18n="lbl_company_s">Empresa</label><input id="i-company" type="text" autocomplete="organization"></div>
+<div class="f"><label for="i-email" data-i18n="lbl_email_s">Email de trabajo</label><input id="i-email" type="text" inputmode="email" autocomplete="email"></div>
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="i-web">Web</label><input id="i-web" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="err" id="inf-err" role="alert" hidden data-i18n="inf_err">Nombre, empresa y un email válido, por favor.</p>
+<p class="ok" id="inf-ok" role="status" hidden data-i18n="inf_ok">Listo. Te llega el próximo.</p>
+<button class="btn" type="submit" id="btn-inf" data-i18n="inf_btn">Quiero el informe</button>
+</form>
 </div>
 </section>
 <section class="cta" id="contact">

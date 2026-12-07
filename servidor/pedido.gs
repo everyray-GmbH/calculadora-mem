@@ -58,9 +58,13 @@ function enviar(d) {
   const ars = num(d.ars), kwh = num(d.kwh), kw = num(d.kw), mwh = num(d.mwh), precio = num(d.precio);
   const lo = num(d.ahorroMin), hi = num(d.ahorroMax);
   const f = [];   // [etiqueta, valor]; null separa bloques
+  /* El pedido chico (informe mensual de precios) viaja por el mismo canal: no trae
+     factura ni estimación, y lleva su propio asunto para que se distinga de un lead. */
+  const esInforme = txt(d.pedido, 10) === "informe";
   f.push(["Nombre", nombre], ["Empresa", empresa], ["Email", email],
-         ["Qué pidió", VIAS[txt(d.via, 10)] || "estimación de una factura"],
-         ["Tiene sus 12 facturas a mano", d.facturas ? "sí" : "no"], null);
+         ["Qué pidió", esInforme ? "el informe mensual de precios" : (VIAS[txt(d.via, 10)] || "estimación de una factura")]);
+  if (!esInforme) f.push(["Tiene sus 12 facturas a mano", d.facturas ? "sí" : "no"]);
+  f.push(null);
   f.push(["Distribuidora", dist + (prov ? " — " + prov : "")]);
   if (ars != null) f.push(["Factura del mes", "$ " + miles(ars)]);
   if (kwh != null) f.push(["Consumo del mes", miles(kwh) + " kWh"]);
@@ -80,7 +84,9 @@ function enviar(d) {
   f.push(null, ["Idioma de la página", txt(d.idioma, 5) || "—"], ["Enviado desde", txt(d.pagina, 120) || "—"]);
 
   const prueba = d.prueba === true;
-  const asunto = (prueba ? "[PRUEBA] " : "") + "Pedido MEM: " + empresa + " · " + dist + (kw != null ? " · " + miles(kw) + " kW" : "");
+  const asunto = (prueba ? "[PRUEBA] " : "") + (esInforme
+    ? "Informe mensual: " + empresa
+    : "Pedido MEM: " + empresa + " · " + dist + (kw != null ? " · " + miles(kw) + " kW" : ""));
   const cabeza = "Nuevo pedido de evaluación desde mem.everyray.com.";
   const pie = "Para contestarle, usá Responder: la respuesta le llega a " + email + ".";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
