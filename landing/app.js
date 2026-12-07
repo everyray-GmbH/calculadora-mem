@@ -15,7 +15,10 @@ const CONFIG = {
   correo: "camila.mackinnon@everyray.com",
   copia: "iv@everyray.com",
   // Plazo y honorario de la evaluación, por idioma. Vacío: no se muestra nada.
-  condiciones: {es: "", en: "", de: ""},
+  condiciones: {
+    es: "El informe llega dentro de los 3 días hábiles de recibidas tus facturas.",
+    en: "The report arrives within 3 business days of receiving your bills.",
+    de: "Der Bericht kommt innerhalb von 3 Werktagen nach Eingang Ihrer Rechnungen."},
   // Link para agendar una primera llamada. Vacío: no se muestra el botón.
   agenda: "https://calendly.com/iciar-vargas/30min",
   /* Analítica. Vacío: no se carga ningún script y no sale ni un pedido a ningún lado.
@@ -53,6 +56,7 @@ price_lbl: "Energy contract price", price_hint: "This is the price you would neg
 pitch_eyebrow: "Next step",
 pitch_b1: "The contract price being signed today for your size and your region — market data you cannot work out from a bill",
 pitch_b2: "A review of contracted power and power factor: in two sites in Tucumán that was half of the total saving, with no change of regime",
+pitch_prueba: "We have already done this with companies in Buenos Aires, Córdoba, Tucumán and San Luis: twelve bills each, rebuilt one by one against their distributor's official table.",
 pitch_b3: "All of it in a PDF report with your exact figure, ready to take into the meeting. And a straight answer: if switching does not pay, we tell you that too",
 pitch_people: "Your request goes straight to Camila and Iciar.",
 pitch_btn: "I want the full analysis", pitch_change: "Change my figures",
@@ -164,6 +168,7 @@ price_lbl: "Preis des Energievertrags", price_hint: "Das ist der Preis, den Sie 
 pitch_eyebrow: "Nächster Schritt",
 pitch_b1: "Den Vertragspreis, der heute für Ihre Größe und Ihre Region unterschrieben wird – eine Marktinformation, die aus keiner Rechnung hervorgeht",
 pitch_b2: "Prüfung von Vertragsleistung und Leistungsfaktor: An zwei Standorten in Tucumán war das die Hälfte der gesamten Ersparnis – ganz ohne Regimewechsel",
+pitch_prueba: "Wir haben das bereits für Unternehmen in Buenos Aires, Córdoba, Tucumán und San Luis gemacht: jeweils zwölf Rechnungen, einzeln gegen die offizielle Tabelle ihres Versorgers nachgerechnet.",
 pitch_b3: "Alles in einem PDF-Bericht mit Ihrer genauen Zahl, fertig für die Sitzung. Und eine klare Antwort: Wenn sich der Wechsel nicht lohnt, sagen wir Ihnen auch das",
 pitch_people: "Ihre Anfrage geht direkt an Camila und Iciar.",
 pitch_btn: "Vollständige Analyse anfordern", pitch_change: "Angaben ändern",

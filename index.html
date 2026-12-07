@@ -150,6 +150,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 #result{background:var(--zebra);padding-block:72px}
 .urg{border-left:3px solid var(--cyan);padding-left:18px;margin-block:4px}
 .mid{margin-top:22px}
+.prueba{font-size:.88rem;line-height:1.5;opacity:.9;border-top:1px solid rgba(255,255,255,.18);padding-top:14px;margin-top:4px}
 #informe{background:var(--zebra)}
 .inf{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
 .inf-t{flex:999 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px}
@@ -208,6 +209,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="pitch_b3">Todo en un informe en PDF con tu número exacto, para que lo lleves a la reunión. Y una respuesta directa: si el cambio no conviene, también te lo decimos</span></li>
 </ul>
 <p class="people"><span class="av"><img src="img/camila.jpg" alt="Camila Mackinnon" width="52" height="52"><img src="img/iciar.jpg" alt="Iciar Vargas" width="52" height="52"></span><span data-i18n="pitch_people">Tu pedido les llega directo a Camila y a Iciar.</span></p>
+<p class="prueba" data-i18n="pitch_prueba">Ya lo hicimos con empresas de Buenos Aires, Córdoba, Tucumán y San Luis: doce facturas de cada una, reconstruidas una por una contra el cuadro oficial de su distribuidora.</p>
 <p class="ph" id="terms-1" hidden></p>
 <button class="btn" type="button" id="btn-lead" data-i18n="pitch_btn">Quiero el análisis completo</button>
 <button class="ghost" type="button" id="btn-link" data-i18n="pitch_link">Copiar el link de mi resultado</button>
@@ -1047,7 +1049,10 @@ const CONFIG = {
   correo: "camila.mackinnon@everyray.com",
   copia: "iv@everyray.com",
   // Plazo y honorario de la evaluación, por idioma. Vacío: no se muestra nada.
-  condiciones: {es: "", en: "", de: ""},
+  condiciones: {
+    es: "El informe llega dentro de los 3 días hábiles de recibidas tus facturas.",
+    en: "The report arrives within 3 business days of receiving your bills.",
+    de: "Der Bericht kommt innerhalb von 3 Werktagen nach Eingang Ihrer Rechnungen."},
   // Link para agendar una primera llamada. Vacío: no se muestra el botón.
   agenda: "https://calendly.com/iciar-vargas/30min",
   /* Analítica. Vacío: no se carga ningún script y no sale ni un pedido a ningún lado.
@@ -1085,6 +1090,7 @@ price_lbl: "Energy contract price", price_hint: "This is the price you would neg
 pitch_eyebrow: "Next step",
 pitch_b1: "The contract price being signed today for your size and your region — market data you cannot work out from a bill",
 pitch_b2: "A review of contracted power and power factor: in two sites in Tucumán that was half of the total saving, with no change of regime",
+pitch_prueba: "We have already done this with companies in Buenos Aires, Córdoba, Tucumán and San Luis: twelve bills each, rebuilt one by one against their distributor's official table.",
 pitch_b3: "All of it in a PDF report with your exact figure, ready to take into the meeting. And a straight answer: if switching does not pay, we tell you that too",
 pitch_people: "Your request goes straight to Camila and Iciar.",
 pitch_btn: "I want the full analysis", pitch_change: "Change my figures",
@@ -1196,6 +1202,7 @@ price_lbl: "Preis des Energievertrags", price_hint: "Das ist der Preis, den Sie 
 pitch_eyebrow: "Nächster Schritt",
 pitch_b1: "Den Vertragspreis, der heute für Ihre Größe und Ihre Region unterschrieben wird – eine Marktinformation, die aus keiner Rechnung hervorgeht",
 pitch_b2: "Prüfung von Vertragsleistung und Leistungsfaktor: An zwei Standorten in Tucumán war das die Hälfte der gesamten Ersparnis – ganz ohne Regimewechsel",
+pitch_prueba: "Wir haben das bereits für Unternehmen in Buenos Aires, Córdoba, Tucumán und San Luis gemacht: jeweils zwölf Rechnungen, einzeln gegen die offizielle Tabelle ihres Versorgers nachgerechnet.",
 pitch_b3: "Alles in einem PDF-Bericht mit Ihrer genauen Zahl, fertig für die Sitzung. Und eine klare Antwort: Wenn sich der Wechsel nicht lohnt, sagen wir Ihnen auch das",
 pitch_people: "Ihre Anfrage geht direkt an Camila und Iciar.",
 pitch_btn: "Vollständige Analyse anfordern", pitch_change: "Angaben ändern",
