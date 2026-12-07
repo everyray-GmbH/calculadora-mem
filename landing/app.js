@@ -17,7 +17,10 @@ const CONFIG = {
   // Plazo y honorario de la evaluación, por idioma. Vacío: no se muestra nada.
   condiciones: {es: "", en: "", de: ""},
   // Link para agendar una primera llamada. Vacío: no se muestra el botón.
-  agenda: "https://calendly.com/iciar-vargas/30min"
+  agenda: "https://calendly.com/iciar-vargas/30min",
+  /* Analítica. Vacío: no se carga ningún script y no sale ni un pedido a ningún lado.
+     Con el dominio puesto se carga Plausible y se miden los pasos del embudo. */
+  analitica: ""
 };
 
 /* ── textos fijos: inglés y alemán (el español se lee del HTML al cargar) ── */
@@ -43,6 +46,9 @@ lbl_name_s: "Your name", lbl_company_s: "Company", lbl_email_s: "Work email",
 inf_err: "Name, company and a valid email, please.", inf_ok: "Done. The next one is on its way.",
 inf_btn: "Send me the report",
 inf_subj: "Monthly MEM price report",
+stat2: "is how much the spot price behind your tariff rose between November 2025 and June 2026. A dollar contract does not move.",
+faq6_q: "When can I enter?", faq6_a: "Until now, entry to the wholesale market was requested in quarterly windows. Resolution 293/2026 replaced them with a monthly procedure, in force since 1 December 2026: the first approval month is January 2027, so the first admissions under the new regime can take effect on 1 February. To be in that window, the assessment has to be done before.",
+mid_btn: "See what it would be for you",
 price_lbl: "Energy contract price", price_hint: "This is the price you would negotiate with the generator. Move it to see how much your result changes.",
 pitch_eyebrow: "Next step",
 pitch_b1: "The contract price being signed today for your size and your region — market data you cannot work out from a bill",
@@ -50,6 +56,7 @@ pitch_b2: "A review of contracted power and power factor: in two sites in Tucum�
 pitch_b3: "All of it in a PDF report with your exact figure, ready to take into the meeting. And a straight answer: if switching does not pay, we tell you that too",
 pitch_people: "Your request goes straight to Camila and Iciar.",
 pitch_btn: "I want the full analysis", pitch_change: "Change my figures",
+pitch_link: "Copy the link to my result",
 lead_eyebrow: "Request your assessment", lead_h: "Where should we send it?",
 lbl_name: "Your name", lbl_company: "Company", lbl_email: "Work email",
 lead_bills: "I have my last 12 bills at hand", lead_err: "Name, company and a valid email, please.",
@@ -60,7 +67,6 @@ done_s2: "We load your distributor's official tables and rebuild each bill line 
 done_s3: "You get a PDF report with your exact number, the contract price and our recommendation.",
 done_cal: "Book a call", done_copy: "Copy the message", done_btn: "Run another estimate",
 stat1: "distributors in Argentina. Every one gets an answer.",
-stat2: "USD per MWh. That is where energy contracts trade today.",
 stat3: "unit prices matched when we rebuilt real EDESAL bills.",
 stat4: "of demand is enough to buy on the wholesale market.",
 how_eyebrow: "How it works", how_h: "Same cable.<b>Different seller.</b>",
@@ -151,6 +157,9 @@ lbl_name_s: "Ihr Name", lbl_company_s: "Unternehmen", lbl_email_s: "Geschäftlic
 inf_err: "Name, Unternehmen und eine gültige E-Mail, bitte.", inf_ok: "Erledigt. Der nächste kommt.",
 inf_btn: "Bericht anfordern",
 inf_subj: "Monatlicher MEM-Preisbericht",
+stat2: "ist der Anstieg des Spotpreises hinter Ihrem Tarif zwischen November 2025 und Juni 2026. Ein Dollar-Vertrag bewegt sich nicht.",
+faq6_q: "Wann kann ich einsteigen?", faq6_a: "Bisher wurde der Zugang zum Großhandelsmarkt in Quartalsfenstern beantragt. Die Resolution 293/2026 ersetzte sie durch ein monatliches Verfahren, in Kraft seit dem 1. Dezember 2026: Der erste Genehmigungsmonat ist Januar 2027, die ersten Aufnahmen nach der neuen Regelung können also zum 1. Februar wirksam werden. Wer in diesem Fenster sein will, braucht die Analyse vorher.",
+mid_btn: "Sehen, was bei Ihnen herauskommt",
 price_lbl: "Preis des Energievertrags", price_hint: "Das ist der Preis, den Sie mit dem Erzeuger verhandeln würden. Bewegen Sie ihn, um zu sehen, wie stark sich Ihr Ergebnis ändert.",
 pitch_eyebrow: "Nächster Schritt",
 pitch_b1: "Den Vertragspreis, der heute für Ihre Größe und Ihre Region unterschrieben wird – eine Marktinformation, die aus keiner Rechnung hervorgeht",
@@ -158,6 +167,7 @@ pitch_b2: "Prüfung von Vertragsleistung und Leistungsfaktor: An zwei Standorten
 pitch_b3: "Alles in einem PDF-Bericht mit Ihrer genauen Zahl, fertig für die Sitzung. Und eine klare Antwort: Wenn sich der Wechsel nicht lohnt, sagen wir Ihnen auch das",
 pitch_people: "Ihre Anfrage geht direkt an Camila und Iciar.",
 pitch_btn: "Vollständige Analyse anfordern", pitch_change: "Angaben ändern",
+pitch_link: "Link zu meinem Ergebnis kopieren",
 lead_eyebrow: "Analyse anfordern", lead_h: "Wohin dürfen wir sie schicken?",
 lbl_name: "Ihr Name", lbl_company: "Unternehmen", lbl_email: "Geschäftliche E-Mail",
 lead_bills: "Ich habe meine letzten 12 Rechnungen zur Hand", lead_err: "Bitte Name, Unternehmen und eine gültige E-Mail-Adresse angeben.",
@@ -168,7 +178,6 @@ done_s2: "Wir laden die offiziellen Tabellen Ihres Versorgers und rechnen jede R
 done_s3: "Sie erhalten einen PDF-Bericht mit Ihrer genauen Zahl, dem Vertragspreis und unserer Empfehlung.",
 done_cal: "Termin buchen", done_copy: "Nachricht kopieren", done_btn: "Neue Schätzung",
 stat1: "Versorger in Argentinien. Jeder bekommt eine Antwort.",
-stat2: "USD pro MWh. In diesem Bereich werden Energieverträge heute verhandelt.",
 stat3: "Einzelpreise stimmten beim Nachrechnen echter EDESAL-Rechnungen überein.",
 stat4: "Leistung genügen, um am Großhandelsmarkt einzukaufen.",
 how_eyebrow: "So funktioniert es", how_h: "Gleiches Kabel.<b>Anderer Verkäufer.</b>",
@@ -516,6 +525,9 @@ function pintarCondiciones(){
   const a = $("cal-link");
   a.hidden = !CONFIG.agenda;
   if(CONFIG.agenda) a.href = CONFIG.agenda;
+  for(const id of ["cal-link", "team-cal", "cta-cal"])
+    if($(id) && !$(id).dataset.medido){ $(id).dataset.medido = "1";
+      $(id).addEventListener("click", () => marca("Agenda", {desde: id})); }
   for(const id of ["team-cal", "cta-cal"]){
     const e = $(id); if(!e) continue;
     e.href = CONFIG.agenda || (id === "team-cal" ? "#estimate" : "mailto:" + CONFIG.correo);
@@ -678,6 +690,7 @@ function pedir(ev){
   if(!ok) return;
   const m = mensaje(f);
   S.msg = m.cuerpo; S.nombre = f.nombre; S.email = f.email;
+  marca("Pedido", {via: viaElegida, facturas: f.facturas ? "sí" : "no"});
   // Plan B, para que el pedido no se pierda si el envío automático falla.
   const porCorreo = () => {
     window.location.href = "mailto:" + CONFIG.correo + "?" + (CONFIG.copia ? "cc=" + encodeURIComponent(CONFIG.copia) + "&" : "") +
@@ -765,6 +778,54 @@ function pintarPila(){
     `<div class="stack-b"><p class="disp">${esc(t.sk_line(nf(queda), nf(pct)))}</p><p class="small">${esc(t.sk_small(nf(o.peaje), nf(o.noE, 1), nf(o.fnee, 1), nf(o.iva, 1), nf(o.c), nf(o.g)))}</p></div>`;
 }
 
+/* ── el resultado se puede mandar ───────────────────────────────────────────
+   Quien corre la estimación casi nunca es quien firma. Los datos viajan en la
+   dirección, así el número llega entero a quien decide. */
+function guardarEnURL(){
+  try{
+    const q = new URLSearchParams({d: S.d, ars: S.ars, kwh: S.kwh, kw: S.kw, p: S.p});
+    history.replaceState(null, "", location.pathname + "?" + q);
+  }catch(e){}
+}
+function leerDeURL(){
+  let q;
+  try{ q = new URLSearchParams(location.search); }catch(e){ return false; }
+  const d = q.get("d"), ars = +q.get("ars"), kwh = +q.get("kwh"), kw = +q.get("kw"), pr = +q.get("p");
+  if(!d || !M.DIST[d] || !(ars > 0) || !(kwh > 0) || !(kw > 0)) return false;
+  $("dist").value = d; pintarEstado();
+  $("ars").value = nf(ars); $("kwh").value = nf(kwh); $("kw").value = nf(kw);
+  if(pr >= 50 && pr <= 70){ S.p = pr; $("price").value = pr; }
+  Object.assign(S, {d, ars, kwh, kw, visto: true});
+  $("result").hidden = false; panel("pitch"); pintarResultado();
+  return true;
+}
+function copiarLink(){
+  const btn = $("btn-link"), fin = () => { btn.textContent = T().copied; marca("Link copiado"); };
+  guardarEnURL();
+  const url = location.href;
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(fin, () => {}); return; }
+  const ta = document.createElement("textarea");
+  ta.value = url; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ if(document.execCommand("copy")) fin(); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ── analítica ──────────────────────────────────────────────────────────── */
+/* Un solo lugar para medir. Sin dominio configurado, marca() no hace nada: la página
+   funciona igual y no se carga ningún script de terceros. */
+function marca(ev, props){
+  if(!CONFIG.analitica) return;
+  try{ (window.plausible = window.plausible || function(){ (window.plausible.q = window.plausible.q || []).push(arguments); })(ev, props ? {props} : undefined); }
+  catch(e){}
+}
+if(CONFIG.analitica){
+  const sc = document.createElement("script");
+  sc.defer = true; sc.src = "https://plausible.io/js/script.js";
+  sc.setAttribute("data-domain", CONFIG.analitica);
+  document.head.appendChild(sc);
+}
+
 /* ── eventos ────────────────────────────────────────────────────────────── */
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
 $("dist").addEventListener("change", pintarEstado);
@@ -777,6 +838,8 @@ $("estimate").addEventListener("submit", ev => {
   $("form-err").hidden = !!ok;
   if(!ok) return;
   Object.assign(S, {d, ars, kwh, kw, visto: true});
+  marca("Estimación", {distribuidora: M.DIST[d].nombre, via: viaElegida});
+  guardarEnURL();
   panel("pitch");
   $("result").hidden = false;
   pintarResultado();
@@ -802,6 +865,7 @@ $("pane-inf").addEventListener("submit", ev => {
   $("inf-err").hidden = !!ok;
   if(!ok) return;
   const btn = $("btn-inf");
+  marca("Informe mensual");
   const fin = () => { $("inf-ok").hidden = false; $("pane-inf").querySelectorAll(".f").forEach(e => e.hidden = true); btn.hidden = true; };
   if(!CONFIG.endpoint){
     window.location.href = "mailto:" + CONFIG.correo + "?subject=" + encodeURIComponent(T().inf_subj) +
@@ -821,6 +885,7 @@ $("pane-inf").addEventListener("submit", ev => {
     .then(() => { clearTimeout(reloj); btn.disabled = false; btn.textContent = I18N[lang].inf_btn; fin(); });
 });
 $("btn-copy").addEventListener("click", copiar);
+$("btn-link").addEventListener("click", copiarLink);
 $("btn-reset").addEventListener("click", () => {
   S.visto = false; $("result").hidden = true; $("result").classList.remove("solo"); panel("pitch");
   $("estimate").scrollIntoView({behavior: calmo() ? "auto" : "smooth", block: "center"});
@@ -869,5 +934,7 @@ if(q && I18N[q]) inicial = q;
 pintarCinta();
 setLang(inicial, false);
 pintarVia();
+/* Si la dirección trae una estimación, se abre directamente en el resultado. */
+if(leerDeURL()) setTimeout(() => $("result").scrollIntoView({block: "start"}), 60);
 window.MEM_LANDING = {S, EJ, CONFIG, calcular, setLang};   // para las pruebas
 })();

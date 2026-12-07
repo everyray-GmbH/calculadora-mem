@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pagá hasta 42% menos por tu energía eléctrica — everyray</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#01103d">
 <meta name="description" id="meta-desc" content="Comprá la energía de tu empresa directamente en el Mercado Eléctrico Mayorista en lugar de a la distribuidora. Con tres números de una factura estimás tu ahorro, para cualquier distribuidora del país.">
 <link rel="canonical" href="https://mem.everyray.com/">
 <link rel="alternate" hreflang="es-AR" href="https://mem.everyray.com/">
@@ -145,6 +149,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <style>
 #result{background:var(--zebra);padding-block:72px}
 .urg{border-left:3px solid var(--cyan);padding-left:18px;margin-block:4px}
+.mid{margin-top:22px}
 #informe{background:var(--zebra)}
 .inf{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
 .inf-t{flex:999 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px}
@@ -205,6 +210,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <p class="people"><span class="av"><img src="img/camila.jpg" alt="Camila Mackinnon" width="52" height="52"><img src="img/iciar.jpg" alt="Iciar Vargas" width="52" height="52"></span><span data-i18n="pitch_people">Tu pedido les llega directo a Camila y a Iciar.</span></p>
 <p class="ph" id="terms-1" hidden></p>
 <button class="btn" type="button" id="btn-lead" data-i18n="pitch_btn">Quiero el análisis completo</button>
+<button class="ghost" type="button" id="btn-link" data-i18n="pitch_link">Copiar el link de mi resultado</button>
 <a class="ghost" href="#estimate" data-i18n="pitch_change">Cambiar mis datos</a>
 </div>
 <form id="pane-lead" hidden novalidate>
@@ -243,7 +249,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 @media (max-width:640px){.stats{gap:24px 20px;padding-block:44px 0}.stats>div{flex:1 1 140px;font-size:14px;line-height:1.45}.stats .n{font-size:38px}}
 </style>
 <section class="wrap stats" aria-label="Cifras">
-<div class="rv"><p class="n"><span aria-hidden="true"><span class="cnt cv" style="--to:50"></span>–<span class="cnt cv b" style="--to:70"></span></span><span class="sr">50–70</span></p><p data-i18n="stat2">USD por MWh. Ahí se negocian hoy los contratos de energía.</p></div>
+<div class="rv"><p class="n">×3,4</p><p data-i18n="stat2">subió el precio spot que está detrás de tu tarifa, entre noviembre de 2025 y junio de 2026. Un contrato en dólares no se mueve.</p></div>
 <div class="rv"><p class="n"><span aria-hidden="true"><span class="cnt cv" style="--to:30"></span> kW</span><span class="sr">30 kW</span></p><p data-i18n="stat4">de demanda alcanzan para comprar en el mercado mayorista.</p></div>
 </section>
 
@@ -337,6 +343,7 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 <p data-i18n="ch_p2">Un contrato en dólares mantuvo a la misma planta entre 116 y 139. Sabés lo que vas a pagar antes de que empiece el mes.</p>
 <p class="urg" data-i18n="ch_p3"><b>Y lo que viene todavía no llegó a tu factura.</b> El precio spot que paga tu distribuidora pasó de 55,5 a 189,1 USD por MWh entre noviembre de 2025 y junio de 2026, y en julio seguía en 168,6. El precio regulado que te cobran a vos subió 38% en el mismo período: de 51,1 a 70,7. La diferencia se traslada con cada resolución tarifaria.</p>
 <p class="ph" data-i18n="ch_src">Precio monómico del MEM, Síntesis del Mercado Eléctrico Mayorista, julio de 2026.</p>
+<p class="mid"><a class="btn" href="#estimate" data-i18n="mid_btn">Ver cuánto te tocaría a vos</a></p>
 </div>
 <div class="chartcard rv">
 <h3 data-i18n="ch_title">Precio todo incluido por MWh, mes a mes</h3>
@@ -425,7 +432,17 @@ footer{background:var(--navy);color:var(--soft);padding-block:40px 56px;font-siz
 <details><summary data-i18n="faq2_q">¿Quién puede comprar en el mercado mayorista?</summary><p data-i18n="faq2_a">Empresas desde 30 kW de demanda. Hasta 2.000 kW entrás como Gran Usuario Menor (GUME). Por encima, como Gran Usuario Mayor (GUMA): el contrato tiene que cubrir al menos la mitad de tu demanda y el resto se compra al precio del día.</p></details>
 <details><summary data-i18n="faq3_q">¿Conviene para un suministro chico?</summary><p data-i18n="faq3_a">Por debajo de unos 1.000 MWh al año, el mercado mayorista casi nunca es la palanca: los costos fijos de ser agente se reparten entre muy pocos MWh. La potencia contratada y el factor de potencia suelen rendir antes, y revisamos las dos.</p></details>
 <details><summary data-i18n="faq4_q">¿Qué tan segura es la estimación?</summary><p data-i18n="faq4_a">La cuenta en sí sale de cuadros tarifarios oficiales y de tus propios números. La incertidumbre está hacia adelante, y es doble: a qué precio conseguís el contrato de energía, que lo negociás vos, y cómo se muevan los cuadros tarifarios de tu distribuidora en los próximos años, que es justamente lo que dejarías de pagar. El ahorro es la diferencia entre esas dos cosas.</p></details>
+<details><summary data-i18n="faq6_q">¿Cuándo puedo entrar?</summary><p data-i18n="faq6_a">Hasta ahora el ingreso al mercado mayorista se pedía por ventanas trimestrales. La Resolución 293/2026 las reemplazó por un trámite mensual, vigente desde el 1 de diciembre de 2026: el primer mes de aprobación es enero de 2027, así que las primeras incorporaciones bajo el régimen nuevo pueden concretarse el 1 de febrero. Si querés estar en esa ventana, la evaluación tiene que estar hecha antes.</p></details>
 <details><summary data-i18n="faq5_q">¿Puedo volver atrás?</summary><p data-i18n="faq5_a">Sí. La condición es permanecer al menos doce meses comprando en el mercado mayorista antes de volver a comprarle a tu distribuidora.</p></details>
+</div>
+</section>
+<section class="cta" id="contact">
+<img src="img/jettenbach.jpg" alt="" loading="lazy"><div class="sh" aria-hidden="true"></div>
+<div class="wrap rv">
+<p class="eyebrow" data-i18n="cta_eyebrow">Hablemos de energía</p>
+<h2 data-i18n="cta_h">Conocé tu número antes de negociar.</h2>
+<div class="bts"><a class="btn" href="#estimate" data-i18n="nav_cta">Calcular mi ahorro</a><a class="btn line" id="cta-cal" href="mailto:camila.mackinnon@everyray.com?subject=Mercado%20mayorista" data-i18n="cta_btn2">Agendar 20 minutos</a></div>
+<p class="addr"><a href="mailto:camila.mackinnon@everyray.com">camila.mackinnon@everyray.com</a></p>
 </div>
 </section>
 <section id="informe">
@@ -446,15 +463,7 @@ footer{background:var(--navy);color:var(--soft);padding-block:40px 56px;font-siz
 </form>
 </div>
 </section>
-<section class="cta" id="contact">
-<img src="img/jettenbach.jpg" alt="" loading="lazy"><div class="sh" aria-hidden="true"></div>
-<div class="wrap rv">
-<p class="eyebrow" data-i18n="cta_eyebrow">Hablemos de energía</p>
-<h2 data-i18n="cta_h">Conocé tu número antes de negociar.</h2>
-<div class="bts"><a class="btn" href="#estimate" data-i18n="nav_cta">Calcular mi ahorro</a><a class="btn line" id="cta-cal" href="mailto:camila.mackinnon@everyray.com?subject=Mercado%20mayorista" data-i18n="cta_btn2">Agendar 20 minutos</a></div>
-<p class="addr"><a href="mailto:camila.mackinnon@everyray.com">camila.mackinnon@everyray.com</a></p>
-</div>
-</section>
+
 <footer>
 <div class="wrap">
 <p><b>everyray GmbH · Kurfürstendamm 196, 10707 Berlin</b> · <a href="https://www.everyray.com/imprint" data-i18n="foot_imprint">Aviso legal</a> · <a href="https://www.everyray.com/privacy-policy" data-i18n="foot_privacy">Privacidad</a> · <a href="calculadora/" data-i18n="foot_calc">Calculadora detallada con 12 facturas</a></p>
@@ -1040,7 +1049,10 @@ const CONFIG = {
   // Plazo y honorario de la evaluación, por idioma. Vacío: no se muestra nada.
   condiciones: {es: "", en: "", de: ""},
   // Link para agendar una primera llamada. Vacío: no se muestra el botón.
-  agenda: "https://calendly.com/iciar-vargas/30min"
+  agenda: "https://calendly.com/iciar-vargas/30min",
+  /* Analítica. Vacío: no se carga ningún script y no sale ni un pedido a ningún lado.
+     Con el dominio puesto se carga Plausible y se miden los pasos del embudo. */
+  analitica: ""
 };
 
 /* ── textos fijos: inglés y alemán (el español se lee del HTML al cargar) ── */
@@ -1066,6 +1078,9 @@ lbl_name_s: "Your name", lbl_company_s: "Company", lbl_email_s: "Work email",
 inf_err: "Name, company and a valid email, please.", inf_ok: "Done. The next one is on its way.",
 inf_btn: "Send me the report",
 inf_subj: "Monthly MEM price report",
+stat2: "is how much the spot price behind your tariff rose between November 2025 and June 2026. A dollar contract does not move.",
+faq6_q: "When can I enter?", faq6_a: "Until now, entry to the wholesale market was requested in quarterly windows. Resolution 293/2026 replaced them with a monthly procedure, in force since 1 December 2026: the first approval month is January 2027, so the first admissions under the new regime can take effect on 1 February. To be in that window, the assessment has to be done before.",
+mid_btn: "See what it would be for you",
 price_lbl: "Energy contract price", price_hint: "This is the price you would negotiate with the generator. Move it to see how much your result changes.",
 pitch_eyebrow: "Next step",
 pitch_b1: "The contract price being signed today for your size and your region — market data you cannot work out from a bill",
@@ -1073,6 +1088,7 @@ pitch_b2: "A review of contracted power and power factor: in two sites in Tucum�
 pitch_b3: "All of it in a PDF report with your exact figure, ready to take into the meeting. And a straight answer: if switching does not pay, we tell you that too",
 pitch_people: "Your request goes straight to Camila and Iciar.",
 pitch_btn: "I want the full analysis", pitch_change: "Change my figures",
+pitch_link: "Copy the link to my result",
 lead_eyebrow: "Request your assessment", lead_h: "Where should we send it?",
 lbl_name: "Your name", lbl_company: "Company", lbl_email: "Work email",
 lead_bills: "I have my last 12 bills at hand", lead_err: "Name, company and a valid email, please.",
@@ -1083,7 +1099,6 @@ done_s2: "We load your distributor's official tables and rebuild each bill line 
 done_s3: "You get a PDF report with your exact number, the contract price and our recommendation.",
 done_cal: "Book a call", done_copy: "Copy the message", done_btn: "Run another estimate",
 stat1: "distributors in Argentina. Every one gets an answer.",
-stat2: "USD per MWh. That is where energy contracts trade today.",
 stat3: "unit prices matched when we rebuilt real EDESAL bills.",
 stat4: "of demand is enough to buy on the wholesale market.",
 how_eyebrow: "How it works", how_h: "Same cable.<b>Different seller.</b>",
@@ -1174,6 +1189,9 @@ lbl_name_s: "Ihr Name", lbl_company_s: "Unternehmen", lbl_email_s: "Geschäftlic
 inf_err: "Name, Unternehmen und eine gültige E-Mail, bitte.", inf_ok: "Erledigt. Der nächste kommt.",
 inf_btn: "Bericht anfordern",
 inf_subj: "Monatlicher MEM-Preisbericht",
+stat2: "ist der Anstieg des Spotpreises hinter Ihrem Tarif zwischen November 2025 und Juni 2026. Ein Dollar-Vertrag bewegt sich nicht.",
+faq6_q: "Wann kann ich einsteigen?", faq6_a: "Bisher wurde der Zugang zum Großhandelsmarkt in Quartalsfenstern beantragt. Die Resolution 293/2026 ersetzte sie durch ein monatliches Verfahren, in Kraft seit dem 1. Dezember 2026: Der erste Genehmigungsmonat ist Januar 2027, die ersten Aufnahmen nach der neuen Regelung können also zum 1. Februar wirksam werden. Wer in diesem Fenster sein will, braucht die Analyse vorher.",
+mid_btn: "Sehen, was bei Ihnen herauskommt",
 price_lbl: "Preis des Energievertrags", price_hint: "Das ist der Preis, den Sie mit dem Erzeuger verhandeln würden. Bewegen Sie ihn, um zu sehen, wie stark sich Ihr Ergebnis ändert.",
 pitch_eyebrow: "Nächster Schritt",
 pitch_b1: "Den Vertragspreis, der heute für Ihre Größe und Ihre Region unterschrieben wird – eine Marktinformation, die aus keiner Rechnung hervorgeht",
@@ -1181,6 +1199,7 @@ pitch_b2: "Prüfung von Vertragsleistung und Leistungsfaktor: An zwei Standorten
 pitch_b3: "Alles in einem PDF-Bericht mit Ihrer genauen Zahl, fertig für die Sitzung. Und eine klare Antwort: Wenn sich der Wechsel nicht lohnt, sagen wir Ihnen auch das",
 pitch_people: "Ihre Anfrage geht direkt an Camila und Iciar.",
 pitch_btn: "Vollständige Analyse anfordern", pitch_change: "Angaben ändern",
+pitch_link: "Link zu meinem Ergebnis kopieren",
 lead_eyebrow: "Analyse anfordern", lead_h: "Wohin dürfen wir sie schicken?",
 lbl_name: "Ihr Name", lbl_company: "Unternehmen", lbl_email: "Geschäftliche E-Mail",
 lead_bills: "Ich habe meine letzten 12 Rechnungen zur Hand", lead_err: "Bitte Name, Unternehmen und eine gültige E-Mail-Adresse angeben.",
@@ -1191,7 +1210,6 @@ done_s2: "Wir laden die offiziellen Tabellen Ihres Versorgers und rechnen jede R
 done_s3: "Sie erhalten einen PDF-Bericht mit Ihrer genauen Zahl, dem Vertragspreis und unserer Empfehlung.",
 done_cal: "Termin buchen", done_copy: "Nachricht kopieren", done_btn: "Neue Schätzung",
 stat1: "Versorger in Argentinien. Jeder bekommt eine Antwort.",
-stat2: "USD pro MWh. In diesem Bereich werden Energieverträge heute verhandelt.",
 stat3: "Einzelpreise stimmten beim Nachrechnen echter EDESAL-Rechnungen überein.",
 stat4: "Leistung genügen, um am Großhandelsmarkt einzukaufen.",
 how_eyebrow: "So funktioniert es", how_h: "Gleiches Kabel.<b>Anderer Verkäufer.</b>",
@@ -1539,6 +1557,9 @@ function pintarCondiciones(){
   const a = $("cal-link");
   a.hidden = !CONFIG.agenda;
   if(CONFIG.agenda) a.href = CONFIG.agenda;
+  for(const id of ["cal-link", "team-cal", "cta-cal"])
+    if($(id) && !$(id).dataset.medido){ $(id).dataset.medido = "1";
+      $(id).addEventListener("click", () => marca("Agenda", {desde: id})); }
   for(const id of ["team-cal", "cta-cal"]){
     const e = $(id); if(!e) continue;
     e.href = CONFIG.agenda || (id === "team-cal" ? "#estimate" : "mailto:" + CONFIG.correo);
@@ -1701,6 +1722,7 @@ function pedir(ev){
   if(!ok) return;
   const m = mensaje(f);
   S.msg = m.cuerpo; S.nombre = f.nombre; S.email = f.email;
+  marca("Pedido", {via: viaElegida, facturas: f.facturas ? "sí" : "no"});
   // Plan B, para que el pedido no se pierda si el envío automático falla.
   const porCorreo = () => {
     window.location.href = "mailto:" + CONFIG.correo + "?" + (CONFIG.copia ? "cc=" + encodeURIComponent(CONFIG.copia) + "&" : "") +
@@ -1788,6 +1810,54 @@ function pintarPila(){
     `<div class="stack-b"><p class="disp">${esc(t.sk_line(nf(queda), nf(pct)))}</p><p class="small">${esc(t.sk_small(nf(o.peaje), nf(o.noE, 1), nf(o.fnee, 1), nf(o.iva, 1), nf(o.c), nf(o.g)))}</p></div>`;
 }
 
+/* ── el resultado se puede mandar ───────────────────────────────────────────
+   Quien corre la estimación casi nunca es quien firma. Los datos viajan en la
+   dirección, así el número llega entero a quien decide. */
+function guardarEnURL(){
+  try{
+    const q = new URLSearchParams({d: S.d, ars: S.ars, kwh: S.kwh, kw: S.kw, p: S.p});
+    history.replaceState(null, "", location.pathname + "?" + q);
+  }catch(e){}
+}
+function leerDeURL(){
+  let q;
+  try{ q = new URLSearchParams(location.search); }catch(e){ return false; }
+  const d = q.get("d"), ars = +q.get("ars"), kwh = +q.get("kwh"), kw = +q.get("kw"), pr = +q.get("p");
+  if(!d || !M.DIST[d] || !(ars > 0) || !(kwh > 0) || !(kw > 0)) return false;
+  $("dist").value = d; pintarEstado();
+  $("ars").value = nf(ars); $("kwh").value = nf(kwh); $("kw").value = nf(kw);
+  if(pr >= 50 && pr <= 70){ S.p = pr; $("price").value = pr; }
+  Object.assign(S, {d, ars, kwh, kw, visto: true});
+  $("result").hidden = false; panel("pitch"); pintarResultado();
+  return true;
+}
+function copiarLink(){
+  const btn = $("btn-link"), fin = () => { btn.textContent = T().copied; marca("Link copiado"); };
+  guardarEnURL();
+  const url = location.href;
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(fin, () => {}); return; }
+  const ta = document.createElement("textarea");
+  ta.value = url; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ if(document.execCommand("copy")) fin(); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ── analítica ──────────────────────────────────────────────────────────── */
+/* Un solo lugar para medir. Sin dominio configurado, marca() no hace nada: la página
+   funciona igual y no se carga ningún script de terceros. */
+function marca(ev, props){
+  if(!CONFIG.analitica) return;
+  try{ (window.plausible = window.plausible || function(){ (window.plausible.q = window.plausible.q || []).push(arguments); })(ev, props ? {props} : undefined); }
+  catch(e){}
+}
+if(CONFIG.analitica){
+  const sc = document.createElement("script");
+  sc.defer = true; sc.src = "https://plausible.io/js/script.js";
+  sc.setAttribute("data-domain", CONFIG.analitica);
+  document.head.appendChild(sc);
+}
+
 /* ── eventos ────────────────────────────────────────────────────────────── */
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
 $("dist").addEventListener("change", pintarEstado);
@@ -1800,6 +1870,8 @@ $("estimate").addEventListener("submit", ev => {
   $("form-err").hidden = !!ok;
   if(!ok) return;
   Object.assign(S, {d, ars, kwh, kw, visto: true});
+  marca("Estimación", {distribuidora: M.DIST[d].nombre, via: viaElegida});
+  guardarEnURL();
   panel("pitch");
   $("result").hidden = false;
   pintarResultado();
@@ -1825,6 +1897,7 @@ $("pane-inf").addEventListener("submit", ev => {
   $("inf-err").hidden = !!ok;
   if(!ok) return;
   const btn = $("btn-inf");
+  marca("Informe mensual");
   const fin = () => { $("inf-ok").hidden = false; $("pane-inf").querySelectorAll(".f").forEach(e => e.hidden = true); btn.hidden = true; };
   if(!CONFIG.endpoint){
     window.location.href = "mailto:" + CONFIG.correo + "?subject=" + encodeURIComponent(T().inf_subj) +
@@ -1844,6 +1917,7 @@ $("pane-inf").addEventListener("submit", ev => {
     .then(() => { clearTimeout(reloj); btn.disabled = false; btn.textContent = I18N[lang].inf_btn; fin(); });
 });
 $("btn-copy").addEventListener("click", copiar);
+$("btn-link").addEventListener("click", copiarLink);
 $("btn-reset").addEventListener("click", () => {
   S.visto = false; $("result").hidden = true; $("result").classList.remove("solo"); panel("pitch");
   $("estimate").scrollIntoView({behavior: calmo() ? "auto" : "smooth", block: "center"});
@@ -1892,6 +1966,8 @@ if(q && I18N[q]) inicial = q;
 pintarCinta();
 setLang(inicial, false);
 pintarVia();
+/* Si la dirección trae una estimación, se abre directamente en el resultado. */
+if(leerDeURL()) setTimeout(() => $("result").scrollIntoView({block: "start"}), 60);
 window.MEM_LANDING = {S, EJ, CONFIG, calcular, setLang};   // para las pruebas
 })();
 
