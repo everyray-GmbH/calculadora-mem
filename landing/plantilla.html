@@ -135,8 +135,8 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 </div>
 <div id="via-otra" hidden>
 <p class="hint" id="via-txt"></p>
-<p class="hint" id="via-txt2" data-i18n="via_pie">Es la misma cuenta y el mismo cuadro tarifario; lo que cambia es cuánto le das y cuánto te devuelve.</p>
-<a class="btn" id="via-ir" href="calculadora/"><span data-i18n="via_ir">Abrir la calculadora</span></a>
+<p class="hint" id="via-txt2" data-i18n="via_pie">Las facturas no salen de tu mano hasta que vos quieras: primero te contestamos, después las mandás.</p>
+<button class="btn" type="button" id="via-ir" data-i18n="via_ir">Mandanos las facturas</button>
 </div>
 </form>
 </div>
@@ -145,6 +145,9 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <style>
 #result{background:var(--zebra);padding-block:72px}
 .res{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+/* Cuando se pide el análisis sin pasar por la estimación, el formulario queda solo. */
+.res.solo .res-main{display:none}
+.res.solo .side{flex:1 1 100%;max-width:560px;margin-inline:auto}
 .res-main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .res-main .eyebrow{color:var(--deep)}.res-part{display:flex;flex-direction:column;gap:24px}.res-part:empty{display:none}
 .mega{font-family:var(--display);font-weight:600;font-size:clamp(32px,4vw,52px);line-height:1.08;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.mega small{font-size:.42em;font-weight:400}
@@ -189,13 +192,13 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <h2 id="pitch-t"></h2>
 <p class="t" id="pitch-p"></p>
 <ul class="checks">
-<li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="pitch_b1">Tu ahorro exacto y tu precio de contrato de equilibrio</span></li>
-<li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="pitch_b2">Revisión de potencia contratada y factor de potencia, las palancas que no necesitan cambiar de régimen</span></li>
-<li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="pitch_b3">Una respuesta directa: si el cambio no conviene, también te lo decimos</span></li>
+<li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="pitch_b1">El precio de contrato que se está firmando hoy para tu tamaño y tu zona, que no sale de ninguna factura</span></li>
+<li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="pitch_b2">Revisión de potencia contratada y factor de potencia: en dos locales de Tucumán fue la mitad del ahorro total, sin cambiar de régimen</span></li>
+<li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="pitch_b3">Tu número exacto, y una respuesta directa: si el cambio no conviene, también te lo decimos</span></li>
 </ul>
 <p class="people"><span class="av"><img src="img/camila.jpg" alt="Camila Mackinnon" width="52" height="52"><img src="img/iciar.jpg" alt="Iciar Vargas" width="52" height="52"></span><span data-i18n="pitch_people">Tu pedido les llega directo a Camila y a Iciar.</span></p>
 <p class="ph" id="terms-1" hidden></p>
-<button class="btn" type="button" id="btn-lead" data-i18n="pitch_btn">Quiero mi número exacto</button>
+<button class="btn" type="button" id="btn-lead" data-i18n="pitch_btn">Quiero el análisis completo</button>
 <a class="ghost" href="#estimate" data-i18n="pitch_change">Cambiar mis datos</a>
 </div>
 <form id="pane-lead" hidden novalidate>
@@ -206,7 +209,6 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <div class="f"><label for="l-name" data-i18n="lbl_name">Tu nombre</label><input id="l-name" type="text" autocomplete="name"></div>
 <div class="f"><label for="l-company" data-i18n="lbl_company">Empresa</label><input id="l-company" type="text" autocomplete="organization"></div>
 <div class="f"><label for="l-email" data-i18n="lbl_email">Email de trabajo</label><input id="l-email" type="text" inputmode="email" autocomplete="email"></div>
-<div class="f"><label for="l-phone" data-i18n="lbl_phone">Teléfono o WhatsApp <span>(opcional)</span></label><input id="l-phone" type="text" inputmode="tel" autocomplete="tel"></div>
 <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="l-web">Web</label><input id="l-web" type="text" tabindex="-1" autocomplete="off"></div>
 <label class="chk"><input type="checkbox" id="l-bills"><span data-i18n="lead_bills">Tengo mis últimas 12 facturas a mano</span></label>
 <p class="ph" style="font-size:13px" id="lead-attach"></p>
@@ -354,7 +356,7 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 <div class="head rv"><p class="eyebrow" data-i18n="get_eyebrow">Qué te llevás</p><h2 class="h2" data-i18n="get_h">De un rango aproximado a un contrato firmado.</h2></div>
 <div class="cards3">
 <div class="c3 rv lift"><p class="num">1</p><h3 data-i18n="get1_h">Estimación. Ahora, en esta página.</h3><p class="b" data-i18n="get1_p">Tres números de una factura, treinta segundos. Ves cuánto pagás hoy por MWh, cuánto cuesta el mercado mayorista y dónde podría caer el cambio.</p></div>
-<div class="c3 rv lift"><p class="num">2</p><h3 data-i18n="get2_h">Evaluación. Con tus 12 facturas.</h3><p class="b" data-i18n="get2_p">Cargamos los cuadros de tu distribuidora y reconstruimos cada factura concepto por concepto. Te llevás el ahorro exacto, tu precio de contrato de equilibrio y una revisión de potencia contratada y factor de potencia.</p><p class="ph" id="terms-2" hidden></p></div>
+<div class="c3 rv lift"><p class="num">2</p><h3 data-i18n="get2_h">Evaluación. La hacemos nosotros.</h3><p class="b" data-i18n="get2_p">Nos mandás tus facturas y de ahí en más es trabajo nuestro: cargamos los cuadros oficiales de tu distribuidora y reconstruimos cada factura concepto por concepto. Te llevás el ahorro exacto, el precio al que se firman los contratos hoy y una revisión de potencia contratada y factor de potencia.</p><p class="ph" id="terms-2" hidden></p></div>
 <div class="c3 rv lift"><p class="num">3</p><h3 data-i18n="get3_h">Cambio. Lo hacemos con vos.</h3><p class="b" data-i18n="get3_p">Análisis de la curva de carga para dimensionar la potencia de respaldo que le comprás a CAMMESA. Negociación del contrato con generadores. Alta ante la Secretaría de Energía y CAMMESA.</p></div>
 </div>
 <div class="photo rv lift"><img class="zoom" src="img/hilton-pilar.jpg" alt="Vista aérea del hotel Hilton Pilar con paneles solares en los techos" data-i18n-alt="alt_hilton" loading="lazy"><div class="sh" aria-hidden="true"></div>
@@ -390,7 +392,7 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 </style>
 <section id="team">
 <div class="wrap">
-<div class="team-l rv"><p class="eyebrow" data-i18n="team_eyebrow">Con quién hablás</p><h2 class="h2" data-i18n="team_h">Les escribís a quienes hacen las cuentas.</h2><p class="lead" data-i18n="team_lead">Miramos tus facturas y te decimos, con números, si el cambio conviene en tu caso. Si no conviene, también te lo decimos.</p><a class="btn" href="#estimate" data-i18n="nav_cta">Calcular mi ahorro</a></div>
+<div class="team-l rv"><p class="eyebrow" data-i18n="team_eyebrow">Con quién hablás</p><h2 class="h2" data-i18n="team_h">Les escribís a quienes hacen las cuentas.</h2><p class="lead" data-i18n="team_lead">Miramos tus facturas y te decimos, con números, si el cambio conviene en tu caso. Si no conviene, también te lo decimos.</p><a class="btn" id="team-cal" href="#estimate" data-i18n="team_btn">Agendar 20 minutos</a></div>
 <div class="team-r">
 <div class="person rv lift"><div class="im"><img class="zoom" src="img/camila.jpg" alt="Camila Mackinnon" loading="lazy"></div><div class="tx"><h3>Camila Mackinnon</h3><p class="role" data-i18n="team_c_role">Ingeniera · Argentina</p></div></div>
 <div class="person rv lift"><div class="im"><img class="zoom" src="img/iciar.jpg" alt="Iciar Vargas" loading="lazy"></div><div class="tx"><h3>Iciar Vargas</h3><p class="role" data-i18n="team_i_role">Directora para Argentina</p><p class="bio" data-i18n="team_i_bio">Más de 20 años dirigiendo proyectos EPC industriales y de energía en Latinoamérica y Europa.</p></div></div>
@@ -423,7 +425,7 @@ footer{background:var(--navy);color:var(--soft);padding-block:40px 56px;font-siz
 <div class="wrap rv">
 <p class="eyebrow" data-i18n="cta_eyebrow">Hablemos de energía</p>
 <h2 data-i18n="cta_h">Conocé tu número antes de negociar.</h2>
-<div class="bts"><a class="btn" href="#estimate" data-i18n="nav_cta">Calcular mi ahorro</a><a class="btn line" href="mailto:camila.mackinnon@everyray.com?subject=Mercado%20mayorista" data-i18n="cta_btn2">Escribirle a Camila</a></div>
+<div class="bts"><a class="btn" href="#estimate" data-i18n="nav_cta">Calcular mi ahorro</a><a class="btn line" id="cta-cal" href="mailto:camila.mackinnon@everyray.com?subject=Mercado%20mayorista" data-i18n="cta_btn2">Agendar 20 minutos</a></div>
 <p class="addr"><a href="mailto:camila.mackinnon@everyray.com">camila.mackinnon@everyray.com</a></p>
 </div>
 </section>
