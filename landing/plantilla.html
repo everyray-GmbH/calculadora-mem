@@ -111,13 +111,13 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <div class="hero-l">
 <p class="eyebrow in" data-i18n="hero_eyebrow">Energía mayorista para empresas en Argentina</p>
 <h1 class="in d1" data-i18n="hero_h1"><span>Pagá hasta</span><span class="big"><span class="cnt" style="--to:42" aria-hidden="true"></span><span class="sr">42</span>%</span><span>menos por tu energía eléctrica.</span></h1>
-<p class="lead in d2" data-i18n="hero_sub">Agosto de 2026, una planta de 600 kW en el Gran Buenos Aires: USD 24.100 menos en un solo mes, comprando la energía donde la compra tu distribuidora: en el mercado mayorista. En seis meses, USD 66.000. Mismo cable, misma calidad.</p>
+<p class="lead in d2" data-i18n="hero_sub">Agosto de 2026, una planta de 600 kW en el Gran Buenos Aires: USD 23.500 menos en un solo mes, comprando la energía donde la compra tu distribuidora: en el mercado mayorista. En seis meses, USD 62.000. Mismo cable, misma calidad.</p>
 <ul class="ticks in d3">
 <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="hero_b1">Todas las distribuidoras</span></li>
 <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="hero_b2">Tu número en 30 segundos</span></li>
 <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03ffaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="hero_b3">Sin registrarte</span></li>
 </ul>
-<p class="note in d4" data-i18n="hero_note">Ejemplo modelado: cuadros tarifarios y de peaje oficiales de Edenor, contrato de energía a 58 USD/MWh, 2.924 MWh al año. Promedio de doce meses: 16%. Tu resultado depende de tu distribuidora. Foto: parque solar Lönnewitz, Alemania, un proyecto de everyray.</p>
+<p class="note in d4" data-i18n="hero_note">Ejemplo modelado: cuadros tarifarios y de peaje oficiales de Edenor, contrato de energía a 60 USD/MWh, 2.924 MWh al año. Promedio de doce meses: 14%. Tu resultado depende de tu distribuidora. Foto: parque solar Lönnewitz, Alemania, un proyecto de everyray.</p>
 </div>
 <form id="estimate" class="card in d2" novalidate>
 <div class="f" style="gap:8px"><p class="eyebrow" data-i18n="form_eyebrow">Estimación en 30 segundos</p><h2 data-i18n="form_h">¿Qué dice tu factura?</h2></div>
@@ -195,7 +195,7 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <div class="wrap res">
 <div class="res-main">
 <div class="res-part" id="res-top"></div>
-<div class="pan price" id="price-pan"><label class="lbl" for="price" data-i18n="price_lbl">Precio del contrato de energía</label><input type="range" id="price" min="50" max="70" step="1" value="58"><output id="price-out" for="price">58 USD/MWh</output><p class="hint" style="flex-basis:100%" data-i18n="price_hint">Es el precio que negociarías con el generador. Movelo para ver cuánto cambia tu resultado.</p></div>
+<div class="pan price" id="price-pan"><label class="lbl" for="price" data-i18n="price_lbl">Precio del contrato de energía</label><input type="range" id="price" min="50" max="70" step="1" value="60"><output id="price-out" for="price">60 USD/MWh</output><p class="hint" style="flex-basis:100%" data-i18n="price_hint">Es el precio que negociarías con el generador. Movelo para ver cuánto cambia tu resultado.</p></div>
 <div class="res-part" id="res-bottom"></div>
 </div>
 <aside class="side">
@@ -342,7 +342,7 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 <p class="eyebrow" data-i18n="ch_eyebrow">El segundo beneficio</p>
 <h2 class="h2" data-i18n="ch_h">Más bajo. Y previsible.</h2>
 <p class="lead" data-i18n="ch_p1">El precio regulado se mueve con cada resolución tarifaria. En nuestro ejemplo fue de 117 a 244 USD por MWh en doce meses.</p>
-<p data-i18n="ch_p2">Un contrato en dólares mantuvo a la misma planta entre 116 y 139. Sabés lo que vas a pagar antes de que empiece el mes.</p>
+<p data-i18n="ch_p2">Un contrato en dólares mantuvo a la misma planta entre 119 y 142. Sabés lo que vas a pagar antes de que empiece el mes.</p>
 <p class="urg" data-i18n="ch_p3"><b>Y lo que viene todavía no llegó a tu factura.</b> El precio spot que paga tu distribuidora pasó de 55,5 a 189,1 USD por MWh entre noviembre de 2025 y junio de 2026, y en julio seguía en 168,6. El precio regulado que te cobran a vos subió 38% en el mismo período: de 51,1 a 70,7. La diferencia se traslada con cada resolución tarifaria.</p>
 <p class="ph" data-i18n="ch_src">Precio monómico del MEM, Síntesis del Mercado Eléctrico Mayorista, julio de 2026.</p>
 <p class="mid"><a class="btn" href="#estimate" data-i18n="mid_btn">Ver cuánto te tocaría a vos</a></p>
@@ -362,6 +362,12 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 <style>
 #get{background:var(--navy);color:#fff;padding-block:96px;margin-top:88px}#get .wrap{display:flex;flex-direction:column;gap:40px}
 #get .head{border-color:var(--deep)}#get .eyebrow,#get .num{color:var(--cyan)}#get .h2{color:#fff}
+/* Las tres tarjetas nunca tuvieron grilla ni padding: se veían como un solo bloque. */
+.cards3{display:flex;flex-wrap:wrap;gap:24px}
+.c3{flex:1 1 300px;min-width:0;padding:32px;border-radius:24px;display:flex;flex-direction:column;gap:10px}
+.c3 .num{font-size:40px;line-height:1;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+.c3 h3{margin:0}.c3 p{margin:0}
+.c3 .ph{margin-top:auto;padding-top:14px}
 #get .c3{background:var(--deep)}#get .c3 h3{font-size:26px;line-height:1.12}#get .c3 p.b{color:var(--group)}
 .photo{position:relative;overflow:hidden;border-radius:24px;min-height:380px;display:flex;align-items:flex-end}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}.photo .sh{position:absolute;inset:0;background:linear-gradient(to top,rgba(1,16,61,.92),rgba(1,16,61,.15) 70%)}
@@ -411,7 +417,8 @@ details.nums summary{font-size:14px;font-weight:600;color:var(--blue);padding:10
 <div class="wrap">
 <div class="team-l rv"><p class="eyebrow" data-i18n="team_eyebrow">Con quién hablás</p><h2 class="h2" data-i18n="team_h">Les escribís a quienes hacen las cuentas.</h2><p class="lead" data-i18n="team_lead">Miramos tus facturas y te decimos, con números, si el cambio conviene en tu caso. Si no conviene, también te lo decimos.</p><a class="btn" id="team-cal" href="#estimate" data-i18n="team_btn">Agendar 20 minutos</a></div>
 <div class="team-r">
-<div class="person rv lift"><div class="im"><img class="zoom" src="img/camila.jpg" alt="Camila Mackinnon" loading="lazy"></div><div class="tx"><h3>Camila Mackinnon</h3><p class="role" data-i18n="team_c_role">Ingeniera · Argentina</p></div></div>
+<div class="person rv lift"><div class="im"><img class="zoom" src="img/camila.jpg" alt="Camila Mackinnon" loading="lazy"></div><div class="tx"><h3>Camila Mackinnon</h3><p class="role" data-i18n="team_c_role">Ingeniera · Argentina</p>
+<p class="bio" data-i18n="team_c_bio">Master of Science in Renewable Energy, University of Southern California.</p></div></div>
 <div class="person rv lift"><div class="im"><img class="zoom" src="img/iciar.jpg" alt="Iciar Vargas" loading="lazy"></div><div class="tx"><h3>Iciar Vargas</h3><p class="role" data-i18n="team_i_role">Directora para Argentina</p><p class="bio" data-i18n="team_i_bio">Más de 20 años dirigiendo proyectos EPC industriales y de energía en Latinoamérica y Europa.</p></div></div>
 </div>
 </div>
@@ -468,7 +475,7 @@ footer{background:var(--navy);color:var(--soft);padding-block:40px 56px;font-siz
 
 <footer>
 <div class="wrap">
-<p><b>everyray GmbH · Kurfürstendamm 196, 10707 Berlin</b> · <a href="https://www.everyray.com/imprint" data-i18n="foot_imprint">Aviso legal</a> · <a href="https://www.everyray.com/privacy-policy" data-i18n="foot_privacy">Privacidad</a> · <a href="calculadora/" data-i18n="foot_calc">Calculadora detallada con 12 facturas</a></p>
+<p><b>everyray GmbH · Kurfürstendamm 196, 10707 Berlin</b> · <a href="https://www.everyray.com/imprint" data-i18n="foot_imprint">Aviso legal</a> · <a href="https://www.everyray.com/privacy-policy" data-i18n="foot_privacy">Privacidad</a></p>
 <p data-i18n="foot_src">Precios mayoristas: Informe Mensual de CAMMESA, mercado spot. FNEE: Res. SE 190/2026. Nómina de distribuidoras: Secretaría de Energía. La estimación lee una factura como un mes promedio y no reemplaza un análisis.</p>
 <p data-i18n="foot_note">Los casos de ejemplo son modelados: no corresponden a ningún cliente. Foto de cierre: parque solar Jettenbach, Alemania.</p>
 </div>

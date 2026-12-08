@@ -673,7 +673,7 @@ es a quién le pagás la energía, y que ese precio deja de fijarlo el Estado pa
   <div id="veredicto"></div>
   <div class="ctl">
     <label for="sl-precio">Probá otro precio de contrato
-      <input type="range" id="sl-precio" min="40" max="100" step="1" value="58">
+      <input type="range" id="sl-precio" min="40" max="100" step="1" value="60">
     </label>
     <div>
       <div class="readout"><span id="rd-precio">60</span><span class="sm muted"> USD/MWh</span></div>
@@ -1002,9 +1002,7 @@ const MEM = {
 
 const IVA = 0.27;
 const MATER = [55,70];
-/* 58: es donde se cotizan hoy los contratos anuales planos. Arrancar en 60 ponía
-   el peor de los precios reales como valor por defecto. */
-const PRECIO_REF = 58;
+const PRECIO_REF = 60;
 
 /* Caso de ejemplo de San Luis — 9 facturas reales de EDESAL, todas reconstruidas
    concepto por concepto desde el cuadro oficial, sin una sola discrepancia. */
