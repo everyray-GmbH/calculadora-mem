@@ -791,6 +791,48 @@ for(const per in EDENOR_BRUTO){
   }};
 }
 
+/* ── EPEC (Córdoba) ──────────────────────────────────────────────────────────
+   Tarifa 3 — Grandes Consumos, Media Tensión (inc. 3.1.2), de 12 facturas reales
+   del período sep-25 / ago-26. La parte tarifaria reproduce el "NETO EPEC CONSUMO
+   ENERGIA" de las doce con desvío 0,000000%.
+
+   EPEC cobra TRES cargos de potencia: Demanda Adquirida, Demanda Fuera Pico y
+   Demanda en Pico. La adquirida y la de pico se facturan sobre la misma cantidad
+   —la demanda facturada en punta, verificado en los doce meses— así que se suman
+   en un solo slot. Al pasar a peaje la adquirida desaparece: es la compra de
+   potencia al MEM, y la Tarifa 9 no la tiene. Es el 9,2 por ciento del gasto como GUDI. */
+const EPEC_BRUTO = {
+  "sep-25": {potFP:10473.2746, potPico:19163.1628, adq:6172.6482, pico:12990.5146, eP:76.656580, eR:75.262980, eV:74.160960},
+  "oct-25": {potFP:10776.5756, potPico:19525.7827, adq:6159.0690, pico:13366.7137, eP:76.790580, eR:75.399120, eV:74.300320},
+  "nov-25": {potFP:11141.9296, potPico:22648.0509, adq:8828.1708, pico:13819.8801, eP:64.853860, eR:63.185820, eV:62.510460},
+  "dic-25": {potFP:11464.3003, potPico:23047.9031, adq:8828.1708, pico:14219.7323, eP:65.129360, eR:63.461330, eV:62.785970},
+  "ene-26": {potFP:11702.1380, potPico:23342.9049, adq:8828.1708, pico:14514.7341, eP:65.222620, eR:63.554590, eV:62.879230},
+  "feb-26": {potFP:11891.8450, potPico:23387.4114, adq:8637.3745, pico:14750.0369, eP:76.503280, eR:74.890990, eV:74.070910},
+  "mar-26": {potFP:12093.7620, potPico:23637.8589, adq:8637.3745, pico:15000.4844, eP:76.503280, eR:74.890990, eV:74.070910},
+  "abr-26": {potFP:12311.5070, potPico:23907.9387, adq:8637.3745, pico:15270.5642, eP:76.503280, eR:74.890990, eV:74.070910},
+  "may-26": {potFP:12579.8544, potPico:25148.4929, adq:9545.0843, pico:15603.4086, eP:105.617730, eR:102.535730, eV:101.100320},
+  "jun-26": {potFP:12953.1631, potPico:25611.5259, adq:9545.0843, pico:16066.4416, eP:105.617730, eR:102.535730, eV:101.100320},
+  "jul-26": {potFP:13408.9700, potPico:27412.2133, adq:10780.4120, pico:16631.8013, eP:121.639840, eR:117.555520, eV:116.678620},
+  "ago-26": {potFP:13793.6226, potPico:27647.3584, adq:10538.4538, pico:17108.9046, eP:136.976940, eR:133.678400, eV:133.292480},
+};
+
+/* Cocientes peaje / servicio pleno de la Tarifa 9, inciso 9.1.2.I (medición en media
+   tensión), verificados contra dos cuadros separados por 13 meses: el de la RG ERSeP
+   14/2025 y el de vigencia 01/10/2026. El de energía, 0,067164, es el mismo valor que
+   usan Edenor y Edesur. El de demanda en punta se movió de 1,034790 a 1,041020 entre
+   los dos cuadros; se usa el primero, que es el vigente en la ventana modelada. */
+const EPEC_F = {potFP: 1.000000, pico: 1.034790, adq: 0, energia: 0.067164};
+
+const EPEC_VIG = {};
+for(const per in EPEC_BRUTO){
+  const v = EPEC_BRUTO[per];
+  EPEC_VIG[per] = {"T3MT": {
+    p:[0, v.potFP, v.adq + v.pico, v.eP, v.eR, v.eV],
+    j:[0, v.potFP*EPEC_F.potFP, v.adq*EPEC_F.adq + v.pico*EPEC_F.pico,
+       v.eP*EPEC_F.energia, v.eR*EPEC_F.energia, v.eV*EPEC_F.energia]
+  }};
+}
+
 /* ══════════════ jurisdicciones ══════════════ */
 const CAT_EDESAL_N = {BT:"T2 BT", BTSRG:"T2 BTSRG", BTSRI:"T2 BTSRI",
   MT132:"T2 MT13,2", MT132R:"T2 MT13,2 Riego", MT33G:"T2 MT33G",
@@ -927,6 +969,30 @@ const JUR = {
     impAlt: null,
     exceso: 1.5
   },
+  epec: {
+    vig: EPEC_VIG,
+    catDefault: "T3MT",
+    cats: null,
+    // Los dos cargos van sobre la demanda FACTURADA, no sobre la autorizada: EPEC factura
+    // por encima de la autorizada sin cobrar exceso aparte, así que no hay penalización.
+    pot: [{base:"potFacFP", etiq:"Dem. fact. f/p kW"},
+          {base:"potFacPico", etiq:"Dem. fact. pico kW"}],
+    prorrateo: false,
+    impVariable: false,
+    mezcla: null,
+    // Siete tributos, todos sobre el neto: FDEP 6,5 + IIBB 2 + IVA 27 + RG 2408 3
+    // + municipal 8 + Dto. 2298 0,4 + Ley 10281 0,1 = 47 por ciento. Verificado contra las
+    // doce facturas; en 03/2026 dio 51 porque la percepción de IIBB fue del 6 y no del 2.
+    // El del peaje se toma igual, sin confirmar: es lo que falta preguntarle a EPEC.
+    imp: {pleno:0.47, peaje:0.47},
+    impAlt: null,
+    exceso: null,
+    // Bonifica o penaliza energía y potencia por 0,95 / cos fi medio registrado, según la
+    // nota del cuadro para la tarifa 3.1.2. Verificado contra el valor impreso en 11 de 12
+    // facturas. Si no se carga, no se aplica: el resultado queda del lado conservador.
+    cosfi: true
+  },
+
   edesal: {
     vig: EDESAL_VIG,
     catDefault: "MT132R_ge",
@@ -1082,7 +1148,9 @@ const DIST = {
   eccat:  D("EC SAPEM","Energía Catamarca S.A.P.E.M.","Catamarca","Provincial","pendiente",PEND,null),
   secheep:D("SECHEEP","Servicios Energéticos del Chaco Empresa del Estado Provincial","Chaco","Provincial","pendiente",PEND,null),
   dgsp:   D("DGSP","Dirección General de Servicios Públicos","Chubut","Provincial","pendiente",PEND,null),
-  epec:   D("EPEC","Empresa Provincial de Energía de Córdoba","Córdoba","Provincial — ERSeP","pendiente",PEND,null),
+  epec:   D("EPEC","Empresa Provincial de Energía de Córdoba","Córdoba","Provincial — ERSeP",
+    "preliminar",["ok","ok","ok","parcial","ok"],"epec","Tarifa 3 — Grandes Consumos MT","12 facturas reales — parte tarifaria 0,000000%",
+    "El cuadro sale de doce facturas reales de un gran usuario de media tensión: cada una imprime los unitarios que aplicó, y el modelo reproduce el neto de consumo de las doce sin diferencia. Los cocientes de peaje están verificados contra <b>dos cuadros separados por trece meses</b> —la RG ERSeP 14/2025 y el de vigencia 01/10/2026— y dan 1,000000 en demanda fuera de punta, 1,034790 en demanda en punta y 0,067164 en las tres bandas de energía, el mismo valor de energía que Edenor y Edesur. La demanda adquirida desaparece bajo peaje: es compra de potencia al MEM y la Tarifa 9 no la tiene. Lo que queda abierto son los impuestos del peaje, tomados iguales a los del servicio pleno (47%) sin confirmación de EPEC, y la regla por la que la demanda facturada supera a la autorizada, que no está en el cuadro resumido."),
   dpec:   D("DPEC","Dirección Provincial de Energía de Corrientes","Corrientes","Provincial","pendiente",PEND,null),
   enersa: D("ENERSA","Energía de Entre Ríos S.A.","Entre Ríos","Provincial — EPRE","pendiente",PEND,null),
   refsa:  D("REFSA","Recursos y Energía Formosa S.A.","Formosa","Provincial","pendiente",PEND,null),
@@ -1159,9 +1227,12 @@ function analizarMes(m, jurKey, catKey, imp){
   // Importe de cada concepto del cuadro, antes de impuestos. El orden es el del cuadro:
   // [0] fijo · [1] capacidad, sobre la contratada · [2] potencia, sobre la registrada · [3..5] energía.
   // La penalización por exceso se cobra al precio del propio cargo de potencia.
+  // Donde la jurisdicción lo prevé, el factor de potencia bonifica o penaliza energía y
+  // potencia: 0,95 dividido el cos fi medio del mes. Sin dato cargado no se aplica.
+  const fcos = (J.cosfi && m.cosfi > 0) ? 0.95/m.cosfi : 1;
   const montos = q => [
-    q[0]*pr, q[1]*kw(J.pot[0])*pr, q[2]*kw(J.pot[1])*pr,
-    q[3]*m.kwhPico, q[4]*m.kwhResto, q[5]*m.kwhValle];
+    q[0]*pr, q[1]*kw(J.pot[0])*pr*fcos, q[2]*kw(J.pot[1])*pr*fcos,
+    q[3]*m.kwhPico*fcos, q[4]*m.kwhResto*fcos, q[5]*m.kwhValle*fcos];
 
   // Algunas distribuidoras no gravan toda la factura con la misma alícuota: Edesur cobra el
   // Cargo Estabilizado, el adicional de potencia y la comercialización en un bloque al 21%,
@@ -1241,6 +1312,7 @@ function campos(j){
   for(const s of J.pot)
     for(const [k, et] of [[s.base, s.etiq], [s.exc, s.etiqExc]])
       if(k && !c.some(x => x[0] === k)) c.push([k, 0, et || ETIQ[k] || k]);
+  if(J.cosfi) c.push(["cosfi",4,"Cos fi"]);
   if(J.prorrateo) c.push(["dias",0,"Días"]);
   if(J.impVariable) c.push(["ali",3,"Impuestos %"]);
   c.push(["totalARS",2,"Total facturado $"],["fx",2,"TC $/USD"]);
