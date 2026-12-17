@@ -8,6 +8,9 @@ Se corren con un servidor local sobre la raíz del repositorio:
 
 - `epec.js` — el motor de EPEC contra las doce facturas reales de un gran usuario de
   media tensión (`epec_facturas.json`). Exige desvío por debajo de 0,0001%.
+- `epe.js` — el motor de EPE Santa Fe contra las doce facturas reales de un gran usuario
+  de Tarifa 2M32 (`epe_facturas.json`). Cuatro cargos de potencia, dos prorrateados por
+  día y dos no, más la bonificación del 3,75% por factor de potencia.
 - `landing.js` — humo de la página de entrada: cada distribuidora con cuadro propio
   da un número, las pendientes caen en la estimación de referencia, y no hay desborde
   horizontal ni errores de consola, a 1360 y a 390 px.

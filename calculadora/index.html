@@ -833,6 +833,55 @@ for(const per in EPEC_BRUTO){
   }};
 }
 
+/* ── EPE (Santa Fe) ──────────────────────────────────────────────────────────
+   Tarifa 2M32 — Grandes Demandas, media tensión, capacidad convenida ≥ 1.000 kW,
+   de 12 facturas reales del período oct-25 / sep-26.
+
+   La EPE cobra CUATRO conceptos de potencia: cargo comercial, capacidad de
+   suministro en punta, capacidad fuera de punta y potencia adquirida en punta.
+   Las dos capacidades se cobran por día —unitario = tarifa anual × 12/365 × días,
+   verificado con cinco decimales en los doce meses— y el cargo comercial y la
+   potencia adquirida no. Las capacidades se facturan sobre max(convenida,
+   registrada), sin penalización por exceso, y la potencia adquirida sobre la
+   registrada en punta. Las tres reglas están verificadas en los doce meses.
+
+   El peaje es la Tarifa 6, fila "MT 33 kV o CC ≥ 1000 kW" (= 6M32, espejo de
+   2M32), Anexo 9 de la Res. EPE 863/2024, consumos desde el 01-01-2025. */
+const EPE_BRUTO = {
+  "oct-25": {cc:301890.33, capP:15238.506, capFP:5841.221, padq:6395.4770, eP:80.45866, eR:79.00261, eV:77.85280, idx:1.225852},
+  "nov-25": {cc:314020.37, capP:15850.793, capFP:6075.923, padq:9154.0790, eP:67.95546, eR:66.20999, eV:65.50328, idx:1.275108},
+  "dic-25": {cc:327539.23, capP:16533.184, capFP:6337.497, padq:9154.0790, eP:68.24375, eR:66.49828, eV:65.79157, idx:1.330002},
+  "ene-26": {cc:342328.67, capP:17279.710, capFP:6623.655, padq:9154.0790, eP:68.34134, eR:66.59588, eV:65.88916, idx:1.390056},
+  "feb-26": {cc:359401.33, capP:18141.486, capFP:6953.991, padq:8931.1850, eP:79.88431, eR:78.19718, eV:77.33903, idx:1.459381},
+  "mar-26": {cc:378394.81, capP:19100.219, capFP:7321.492, padq:8931.1850, eP:79.88431, eR:78.19718, eV:77.33903, idx:1.536506},
+  "abr-26": {cc:398348.85, capP:20107.438, capFP:7707.579, padq:8931.1850, eP:79.88431, eR:78.19718, eV:77.33903, idx:1.617531},
+  "may-26": {cc:422456.52, capP:21324.320, capFP:8174.034, padq:9840.6110, eP:110.56013, eR:107.33505, eV:105.83300, idx:1.715422},
+  "jun-26": {cc:443054.01, capP:22364.019, capFP:8572.571, padq:9840.6110, eP:110.56013, eR:107.33505, eV:105.83300, idx:1.799060},
+  "jul-26": {cc:460104.89, capP:23224.696, capFP:8902.485, padq:11086.8780, eP:127.32604, eR:123.05211, eV:122.13451, idx:1.868297},
+  "ago-26": {cc:476438.17, capP:24049.150, capFP:9218.515, padq:10829.9390, eP:143.36729, eR:139.91562, eV:139.51178, idx:1.934619},
+  "sep-26": {cc:495315.93, capP:25002.042, capFP:9583.777, padq:10216.4420, eP:163.29210, eR:158.19143, eV:156.98216, idx:2.011274},
+};
+
+/* El cuadro de peaje de ene-2025, en la misma base que el índice de VAD. */
+const EPE_T6 = {cc: 246269.71, capP: 12430.946, capFP: 4765.027,
+                padq: 245.948, eP: 5.36943, eR: 5.19238, eV: 5.09082};
+
+const EPE_VIG = {};
+for(const per in EPE_BRUTO){
+  const v = EPE_BRUTO[per];
+  EPE_VIG[per] = {"2M32": {
+    p:[v.cc, v.capP, v.capFP, v.padq, v.eP, v.eR, v.eV],
+    /* Cargo comercial y las dos capacidades: cociente 1,000000, verificado. El cargo
+       comercial deflactado por el índice de VAD da 246.269,71 en los doce meses, que es
+       exactamente el valor del cuadro T6, y la capacidad en punta del T6 es la propia base
+       del índice. Potencia adquirida y energía: el cuadro T6 escalado por el índice, SIN
+       verificar — el cuadro de peaje vigente en la ventana no es público, y la energía no
+       sigue al VAD, así que este es el punto flojo del modelo. */
+    j:[EPE_T6.cc*v.idx, v.capP, v.capFP, EPE_T6.padq*v.idx,
+       EPE_T6.eP*v.idx, EPE_T6.eR*v.idx, EPE_T6.eV*v.idx]
+  }};
+}
+
 /* ══════════════ jurisdicciones ══════════════ */
 const CAT_EDESAL_N = {BT:"T2 BT", BTSRG:"T2 BTSRG", BTSRI:"T2 BTSRI",
   MT132:"T2 MT13,2", MT132R:"T2 MT13,2 Riego", MT33G:"T2 MT33G",
@@ -969,6 +1018,28 @@ const JUR = {
     impAlt: null,
     exceso: 1.5
   },
+  epe: {
+    vig: EPE_VIG,
+    catDefault: "2M32",
+    cats: null,
+    pot: [{base:"convP", exc:"regP", mult:1, etiq:"Cap. conv. punta kW", etiqExc:"Pot. reg. punta kW"},
+          {base:"convFP", exc:"regFP", mult:1, etiq:"Cap. conv. f/p kW", etiqExc:"Pot. reg. f/p kW"},
+          {base:"regP", prorratea:false, etiq:"Pot. adq. kW"}],
+    prorrateo: true,
+    fijoProrratea: false,
+    impVariable: false,
+    mezcla: null,
+    // Ley 7797 6% + Ley 13.414 (FER) 1,5% sobre el subtotal, e IVA 27%. Verificado contra
+    // las doce facturas. No lleva percepción RG 3337: el usuario es agente de percepción.
+    imp: {pleno:0.345, peaje:0.345},
+    impAlt: null,
+    exceso: null,
+    // La EPE bonifica el 3,75% del importe de energía activa cuando la tg fi está por debajo
+    // del límite de 0,328. Verificado en los doce meses. Sin dato cargado no se aplica.
+    extra: [["tgfi", 3, "tg fi"]],
+    fp: m => (m.tgfi > 0 && m.tgfi <= 0.328) ? {pot: 1, ene: 1 - 0.0375} : null
+  },
+
   epec: {
     vig: EPEC_VIG,
     catDefault: "T3MT",
@@ -990,7 +1061,8 @@ const JUR = {
     // Bonifica o penaliza energía y potencia por 0,95 / cos fi medio registrado, según la
     // nota del cuadro para la tarifa 3.1.2. Verificado contra el valor impreso en 11 de 12
     // facturas. Si no se carga, no se aplica: el resultado queda del lado conservador.
-    cosfi: true
+    extra: [["cosfi", 4, "Cos fi"]],
+    fp: m => m.cosfi > 0 ? {pot: 0.95/m.cosfi, ene: 0.95/m.cosfi} : null
   },
 
   edesal: {
@@ -1170,7 +1242,7 @@ const DIST = {
     "Once vigencias propias, de nov-25 a sep-26, con cuadro pleno y cuadro de peaje, extraídas por coordenadas de los PDF mensuales de la distribuidora. Hubo que hacerlo así porque la columna MT 13,2 R se imprime desfasada y una lectura lineal la confunde con la columna B: el primer intento daba 4.463 donde el valor real es 8.352. El control es que septiembre coincide a seis decimales con un relevamiento hecho por separado. El cargo fijo y la máxima capacidad contratada pasan al peaje con factor 1,000000 exacto en los once meses, y la energía con 0,058850 hasta enero y 0,070813 desde marzo. <b>Lo que falta y pesa:</b> las alícuotas. Están cargadas como IVA 27% más RG 3337/91 3%, sin los tributos provinciales de San Juan, que no conocemos. Eso subestima el peaje y por lo tanto <b>sobreestima el ahorro</b>: el número de esta jurisdicción es un techo, no un piso. Tampoco sabemos si hay penalización por exceso de potencia, así que no se aplica ninguna."),
   spse:   D("SPSE","Servicios Públicos Sociedad del Estado","Santa Cruz","Provincial","pendiente",PEND,null),
   epe:    D("EPE","Empresa Provincial de la Energía de Santa Fe","Santa Fe","Provincial — EPRE",
-    "preliminar",["ok","parcial","ok","ok","ok"],null,"2M32 — Grandes Demandas","12 facturas — desvío 0,0000%",
+    "preliminar",["ok","parcial","ok","ok","ok"],"epe","2M32 — Grandes Demandas","12 facturas — desvío 0,0000%",
     "Dos casos validados al peso. La duda está en la vigencia del cuadro de peaje 6M32: la evidencia sugiere que la EPE ajusta los cargos de energía por escalones estacionales y no mes a mes."),
   edese:  D("EDESE","Empresa Distribuidora de Electricidad de Santiago del Estero S.A.","Santiago del Estero","Provincial","pendiente",PEND,null),
   dpetf:  D("DPE","Dirección Provincial de Energía","Tierra del Fuego","Provincial","pendiente",PEND,null),
@@ -1224,15 +1296,26 @@ function analizarMes(m, jurKey, catKey, imp){
   const exceso = s0.exc ? Math.max(0, (m[s0.exc] || 0) - (m[s0.base] || 0)) : 0;
   // Los cargos mensuales se prorratean por días donde la jurisdicción lo hace; la energía nunca.
   const pr = J.prorrateo ? (12/365)*(m.dias > 0 ? m.dias : 30) : 1;
-  // Importe de cada concepto del cuadro, antes de impuestos. El orden es el del cuadro:
-  // [0] fijo · [1] capacidad, sobre la contratada · [2] potencia, sobre la registrada · [3..5] energía.
-  // La penalización por exceso se cobra al precio del propio cargo de potencia.
-  // Donde la jurisdicción lo prevé, el factor de potencia bonifica o penaliza energía y
-  // potencia: 0,95 dividido el cos fi medio del mes. Sin dato cargado no se aplica.
-  const fcos = (J.cosfi && m.cosfi > 0) ? 0.95/m.cosfi : 1;
-  const montos = q => [
-    q[0]*pr, q[1]*kw(J.pot[0])*pr*fcos, q[2]*kw(J.pot[1])*pr*fcos,
-    q[3]*m.kwhPico*fcos, q[4]*m.kwhResto*fcos, q[5]*m.kwhValle*fcos];
+  // Dentro de una misma jurisdicción no todos los cargos prorratean igual: en la EPE las dos
+  // capacidades de suministro se cobran por día y el cargo comercial y la potencia adquirida
+  // no. Cada descriptor puede decirlo; sin decir nada, vale lo que diga J.prorrateo.
+  const prDe = d => (d && d.prorratea === false) ? 1 : pr;
+  // Importe de cada concepto del cuadro, antes de impuestos. El orden del cuadro es
+  //   [0] cargo fijo · [1 .. n] un cargo por cada descriptor de J.pot · [n+1 .. n+3] energía
+  // y n = J.pot.length, que vale 2 en Buenos Aires y 3 donde además se cobra la potencia
+  // adquirida aparte. La penalización por exceso se cobra al precio del propio cargo.
+  const NP = J.pot.length;
+  // El factor de potencia entra distinto en cada jurisdicción: EPEC multiplica potencia y
+  // energía por 0,95 dividido el cos fi; la EPE bonifica un porcentaje de la energía cuando
+  // la tg fi está por debajo del límite. J.fp devuelve los dos factores; sin datos, 1 y 1.
+  const fp = J.fp ? J.fp(m) : null;
+  const fPot = fp && fp.pot > 0 ? fp.pot : 1, fEne = fp && fp.ene > 0 ? fp.ene : 1;
+  const montos = q => {
+    const v = [q[0]*(J.fijoProrratea === false ? 1 : pr)];
+    for(let i = 0; i < NP; i++) v.push(q[1 + i]*kw(J.pot[i])*prDe(J.pot[i])*fPot);
+    v.push(q[1 + NP]*m.kwhPico*fEne, q[2 + NP]*m.kwhResto*fEne, q[3 + NP]*m.kwhValle*fEne);
+    return v;
+  };
 
   // Algunas distribuidoras no gravan toda la factura con la misma alícuota: Edesur cobra el
   // Cargo Estabilizado, el adicional de potencia y la comercialización en un bloque al 21%,
@@ -1312,7 +1395,7 @@ function campos(j){
   for(const s of J.pot)
     for(const [k, et] of [[s.base, s.etiq], [s.exc, s.etiqExc]])
       if(k && !c.some(x => x[0] === k)) c.push([k, 0, et || ETIQ[k] || k]);
-  if(J.cosfi) c.push(["cosfi",4,"Cos fi"]);
+  for(const e of J.extra || []) if(!c.some(x => x[0] === e[0])) c.push(e);
   if(J.prorrateo) c.push(["dias",0,"Días"]);
   if(J.impVariable) c.push(["ali",3,"Impuestos %"]);
   c.push(["totalARS",2,"Total facturado $"],["fx",2,"TC $/USD"]);
