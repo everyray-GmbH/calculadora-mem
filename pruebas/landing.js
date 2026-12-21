@@ -2,6 +2,7 @@
    cuadro propio den un numero y las pendientes caigan en la estimacion de referencia,
    y que no haya desborde horizontal ni errores de consola. */
 const {chromium} = require('playwright');
+const fs = require('fs');
 (async () => {
   const b = await chromium.launch(); let mal = 0;
   for(const w of [1360, 390]){
@@ -26,6 +27,18 @@ const {chromium} = require('playwright');
     await p.close();
   }
   await b.close();
+
+  /* Dos funciones con el mismo nombre no dan error: la segunda pisa a la primera y algo
+     deja de andar sin que nadie se entere. Pasó con leer(), que lee un campo del formulario
+     y quedó tapada por una que leia archivos. */
+  const fuente = fs.readFileSync(__dirname + '/../landing/app.js', 'utf8');
+  const vistos = new Map();
+  for(const m of fuente.matchAll(/^function\s+([A-Za-z_$][\w$]*)\s*\(/gm))
+    vistos.set(m[1], (vistos.get(m[1]) || 0) + 1);
+  const repes = [...vistos].filter(([, n]) => n > 1).map(([n]) => n);
+  if(repes.length) mal++;
+  console.log('funciones repetidas en app.js:', repes.length ? repes.join(', ') : 'ninguna');
+
   console.log(mal ? 'FALLA' : 'ok');
-  process.exit(mal ? 0 : 0);
+  process.exit(mal ? 1 : 0);
 })();

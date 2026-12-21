@@ -186,6 +186,18 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 .ph{font-size:14px;color:var(--soft)}
 .side .f label span{font-weight:400;color:var(--soft)}
 .chk{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15px}.chk input{width:20px;height:20px;flex:none;accent-color:var(--mint)}
+/* Subida de facturas. El recuadro es a la vez botón y zona para arrastrar. */
+.drop{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;padding:22px 18px;border:1.5px dashed rgba(255,255,255,.45);border-radius:16px;transition:border-color .15s,background .15s}
+.drop.on{border-color:var(--mint);background:rgba(3,255,175,.08)}
+.drop .pick{font:inherit;font-weight:600;font-size:15px;color:var(--navy);background:#fff;border:0;border-radius:9999px;padding:11px 22px;min-height:44px;cursor:pointer}
+.drop .ph{margin:0}
+.files{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.files li{display:flex;gap:10px;align-items:center;font-size:14px;background:rgba(255,255,255,.09);border-radius:8px;padding:8px 10px}
+.files .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files .sz{flex:none;color:var(--soft);font-variant-numeric:tabular-nums}
+.files .x{flex:none;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-size:17px;line-height:1;cursor:pointer}
+.files li.mal{background:rgba(255,138,138,.22)}.files li.mal .sz{color:#ffd4d4}
+.files li.ok .sz{color:var(--mint)}
 .side .err{color:var(--navy);background:var(--group)}
 .ghost{background:none;border:0;color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:44px;text-align:center}
 .side ol{padding-left:20px;display:flex;flex-direction:column;gap:10px;color:var(--group)}
@@ -220,15 +232,23 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <p class="eyebrow" data-i18n="lead_eyebrow">Pedí tu evaluación</p>
 <h2 style="font-size:28px;margin-top:8px" data-i18n="lead_h">¿A dónde te la mandamos?</h2>
 </div>
-<div class="f"><label for="l-name" data-i18n="lbl_name">Tu nombre</label><input id="l-name" type="text" autocomplete="name"></div>
-<div class="f"><label for="l-company" data-i18n="lbl_company">Empresa</label><input id="l-company" type="text" autocomplete="organization"></div>
 <div class="f"><label for="l-email" data-i18n="lbl_email">Email de trabajo</label><input id="l-email" type="text" inputmode="email" autocomplete="email"></div>
+<div class="f"><label for="l-name" data-i18n="lbl_name">Tu nombre <span data-i18n="opt">opcional</span></label><input id="l-name" type="text" autocomplete="name"></div>
+<div class="f"><label for="l-company" data-i18n="lbl_company">Empresa <span data-i18n="opt">opcional</span></label><input id="l-company" type="text" autocomplete="organization"></div>
 <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="l-web">Web</label><input id="l-web" type="text" tabindex="-1" autocomplete="off"></div>
-<label class="chk"><input type="checkbox" id="l-bills"><span data-i18n="lead_bills">Tengo mis últimas 12 facturas a mano</span></label>
+<div class="f">
+<label for="l-pick" data-i18n="lbl_files">Tus facturas</label>
+<div class="drop" id="l-drop">
+<input type="file" id="l-files" multiple accept=".pdf,application/pdf,image/jpeg,image/png" hidden>
+<button class="pick" type="button" id="l-pick" data-i18n="files_pick">Elegir archivos</button>
+<p class="ph" data-i18n="files_hint">O arrastralos acá. PDF o foto, hasta 15 archivos de 10 MB.</p>
+</div>
+</div>
+<ul class="files" id="l-list"></ul>
 <p class="ph" style="font-size:13px" id="lead-attach"></p>
-<p class="err" id="lead-err" role="alert" hidden data-i18n="lead_err">Nombre, empresa y un email válido, por favor.</p>
+<p class="err" id="lead-err" role="alert" hidden data-i18n="lead_err">Hace falta un email válido.</p>
 <button class="btn" type="submit" id="btn-send" data-i18n="lead_btn">Pedir mi evaluación</button>
-<p class="ph" style="font-size:13px" data-i18n="lead_priv">Usamos tus datos solo para responder a tu pedido. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Privacidad</a></p>
+<p class="ph" style="font-size:13px" data-i18n="lead_priv">Tus datos y las facturas que subas llegan a everyray y los usamos solo para tu evaluación. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Privacidad</a></p>
 <button class="ghost" type="button" id="btn-back" data-i18n="lead_back">Volver a la estimación</button>
 </form>
 <div id="pane-done" hidden>

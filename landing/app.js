@@ -32,7 +32,7 @@ en: {
 nav_how: "How it works", nav_cov: "Your distributor", nav_get: "What you get", nav_team: "Team", nav_cta: "Estimate my savings",
 via_una: "One bill", via_alg: "Some of them", via_doce: "All twelve",
 via_ir: "Send us the bills",
-attach_via: "You are asking for the full analysis: we will reply with how to send the bills.",
+attach_via: "You are asking for the full analysis: attach your bills here and we start straight away.",
 hero_eyebrow: "Wholesale electricity for companies in Argentina",
 hero_h1: `<span>Pay up to</span><span class="big"><span class="cnt" style="--to:42" aria-hidden="true"></span><span class="sr">42</span>%</span><span>less for electricity.</span>`,
 hero_sub: "August 2026, a 600 kW plant in Greater Buenos Aires: USD 23,500 less in a single month, buying power where your distributor buys it: on the wholesale market. Over six months: USD 62,000. Same cable, same quality.",
@@ -62,10 +62,15 @@ pitch_people: "Your request goes straight to Camila and Iciar.",
 pitch_btn: "I want the full analysis", pitch_change: "Change my figures",
 pitch_link: "Copy the link to my result",
 lead_eyebrow: "Request your assessment", lead_h: "Where should we send it?",
-lbl_name: "Your name", lbl_company: "Company", lbl_email: "Work email",
-lead_bills: "I have my last 12 bills at hand", lead_err: "Name, company and a valid email, please.",
+lbl_email: "Work email", lbl_name: "Your name", lbl_company: "Company", opt: "optional",
+lbl_files: "Your bills", files_pick: "Choose files", files_hint: "Or drag them here. PDF or photo, up to 15 files of 10 MB.",
+lead_err: "A valid email, please.",
+files_big: "over 10 MB", files_quitar: "Remove", files_fuera: "Files over 10 MB are not sent: remove them or send them separately.",
+done_files: n => n === 1 ? "Your bill came through with the request." : `Your ${n} bills came through with the request.`,
+done_files_mal: (n, c) => n === 1 ? `One bill could not be uploaded: send it to ${c}.` : `${n} bills could not be uploaded: send them to ${c}.`, files_many: n => `Only the first ${n} files were kept.`,
+files_up: (i, n) => `Sending bill ${i} of ${n}…`, files_fail: "could not be sent",
 lead_btn: "Request my assessment", lead_back: "Back to the estimate",
-lead_priv: `We use your details only to answer your request. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Privacy</a>`,
+lead_priv: `Your details and any bills you upload reach everyray, and we use them only for your assessment. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Privacy</a>`,
 done_s1: "You send us your last 12 bills as PDF.",
 done_s2: "We load your distributor's official tables and rebuild each bill line by line.",
 done_s3: "You get a PDF report with your exact number, the contract price and our recommendation.",
@@ -145,7 +150,7 @@ de: {
 nav_how: "So funktioniert es", nav_cov: "Ihr Versorger", nav_get: "Was Sie bekommen", nav_team: "Team", nav_cta: "Ersparnis berechnen",
 via_una: "Eine Rechnung", via_alg: "Einige", via_doce: "Alle zwölf",
 via_ir: "Rechnungen schicken",
-attach_via: "Sie fordern die vollständige Analyse an: Wir antworten mit dem Weg für die Rechnungen.",
+attach_via: "Sie fordern die vollständige Analyse an: Rechnungen hier anhängen, dann legen wir sofort los.",
 hero_eyebrow: "Strom vom Großhandelsmarkt für Unternehmen in Argentinien",
 hero_h1: `<span>Zahlen Sie bis zu</span><span class="big"><span class="cnt" style="--to:42" aria-hidden="true"></span><span class="sr">42</span>%</span><span>weniger für Ihren Strom.</span>`,
 hero_sub: "August 2026, ein Werk mit 600 kW im Großraum Buenos Aires: 23.500 USD weniger in einem einzigen Monat, weil der Strom dort gekauft wird, wo ihn auch der Versorger kauft: am Großhandelsmarkt. In sechs Monaten: 62.000 USD. Gleiches Kabel, gleiche Qualität.",
@@ -175,10 +180,15 @@ pitch_people: "Ihre Anfrage geht direkt an Camila und Iciar.",
 pitch_btn: "Vollständige Analyse anfordern", pitch_change: "Angaben ändern",
 pitch_link: "Link zu meinem Ergebnis kopieren",
 lead_eyebrow: "Analyse anfordern", lead_h: "Wohin dürfen wir sie schicken?",
-lbl_name: "Ihr Name", lbl_company: "Unternehmen", lbl_email: "Geschäftliche E-Mail",
-lead_bills: "Ich habe meine letzten 12 Rechnungen zur Hand", lead_err: "Bitte Name, Unternehmen und eine gültige E-Mail-Adresse angeben.",
+lbl_email: "Geschäftliche E-Mail", lbl_name: "Ihr Name", lbl_company: "Unternehmen", opt: "optional",
+lbl_files: "Ihre Rechnungen", files_pick: "Dateien wählen", files_hint: "Oder hierher ziehen. PDF oder Foto, bis zu 15 Dateien mit je 10 MB.",
+lead_err: "Bitte eine gültige E-Mail-Adresse angeben.",
+files_big: "über 10 MB", files_quitar: "Entfernen", files_fuera: "Dateien über 10 MB werden nicht gesendet: bitte entfernen oder separat schicken.",
+done_files: n => n === 1 ? "Ihre Rechnung ist mit der Anfrage angekommen." : `Ihre ${n} Rechnungen sind mit der Anfrage angekommen.`,
+done_files_mal: (n, c) => n === 1 ? `Eine Rechnung konnte nicht hochgeladen werden: bitte an ${c} senden.` : `${n} Rechnungen konnten nicht hochgeladen werden: bitte an ${c} senden.`, files_many: n => `Nur die ersten ${n} Dateien wurden übernommen.`,
+files_up: (i, n) => `Rechnung ${i} von ${n} wird gesendet…`, files_fail: "konnte nicht gesendet werden",
 lead_btn: "Analyse anfordern", lead_back: "Zurück zur Schätzung",
-lead_priv: `Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Datenschutz</a>`,
+lead_priv: `Ihre Angaben und die hochgeladenen Rechnungen gehen an everyray und werden nur für Ihre Analyse verwendet. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Datenschutz</a>`,
 done_s1: "Sie schicken uns Ihre letzten 12 Rechnungen als PDF.",
 done_s2: "Wir laden die offiziellen Tabellen Ihres Versorgers und rechnen jede Rechnung Position für Position nach.",
 done_s3: "Sie erhalten einen PDF-Bericht mit Ihrer genauen Zahl, dem Vertragspreis und unserer Empfehlung.",
@@ -304,11 +314,15 @@ p_ref_t: n => `Cargamos el cuadro de ${n} para vos.`, p_ref_p: "Lo que decide tu
 p_fix_t: "Revisá los datos y probá de nuevo.", p_fix_p: "Si los números de tu factura no cierran, mandánosla y la leemos con vos.",
 p_neg_t: "Tu plata está en otro lado, y te decimos dónde.", p_neg_p: "A este precio el cambio de régimen no se paga solo, pero casi nunca es la única palanca. En dos locales de Tucumán, ajustar la potencia contratada y el factor de potencia fue la mitad del ahorro total, sin cambiar de régimen y sin firmar ningún contrato. Eso lo vemos en tus facturas.",
 attach: s => `Va con tu estimación: ${s}.`,
-attach_via: "Estás pidiendo el análisis completo: te contestamos con cómo mandarnos las facturas.",
+attach_via: "Estás pidiendo el análisis completo: subí acá tus facturas y arrancamos de una.",
+files_big: "más de 10 MB", files_quitar: "Quitar", files_fuera: "Los que pasan los 10 MB no se mandan: sacalos o mandánoslos aparte.",
+done_files: n => n === 1 ? "Tu factura llegó con el pedido." : `Tus ${n} facturas llegaron con el pedido.`,
+done_files_mal: (n, c) => n === 1 ? `Una factura no se pudo subir: mandánosla a ${c}.` : `${n} facturas no se pudieron subir: mandánoslas a ${c}.`, files_many: n => `Nos quedamos con los primeros ${n} archivos.`,
+files_up: (i, n) => `Mandando la factura ${i} de ${n}…`, files_fail: "no se pudo mandar",
 inf_subj: "Informe mensual de precios del MEM",
-done_h_mail: n => `Un paso más, ${n}.`,
+done_h_mail: n => n ? `Un paso más, ${n}.` : "Un paso más.",
 done_p_mail: c => `Tu mensaje para Camila quedó escrito en tu programa de correo: falta enviarlo. Si no se abrió, copiá el mensaje y mandalo a <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
-done_h_sent: n => `Gracias, ${n}.`, done_p_sent: e => `Recibimos tu pedido. Camila o Iciar te escriben a ${e}.`,
+done_h_sent: n => n ? `Gracias, ${n}.` : "Gracias.", done_p_sent: e => `Recibimos tu pedido. Camila o Iciar te escriben a ${e}.`,
 copied: "Copiado", sending: "Enviando…",
 th: ["Mes", "Hoy", "Contrato a 60", "Sin contrato"],
 sk_today: "Hoy, a tu distribuidora", sk_mem: "En el mercado mayorista, con contrato a 60 USD",
@@ -362,9 +376,9 @@ p_ref_t: n => `We load the ${n} table for you.`, p_ref_p: "What decides your res
 p_fix_t: "Check the figures and try again.", p_fix_p: "If the numbers on your bill do not add up, send it to us and we will read it with you.",
 p_neg_t: "Your money is somewhere else, and we will tell you where.", p_neg_p: "At this price a change of regime does not pay for itself, but it is almost never the only lever. In two sites in Tucumán, adjusting contracted power and power factor was half of the total saving, with no change of regime and no contract to sign. We find that in your bills.",
 attach: s => `Sent with your estimate: ${s}.`,
-done_h_mail: n => `One more step, ${n}.`,
+done_h_mail: n => n ? `One more step, ${n}.` : "One more step.",
 done_p_mail: c => `Your message to Camila is written in your mail program: it still has to be sent. If it did not open, copy the message and send it to <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
-done_h_sent: n => `Thank you, ${n}.`, done_p_sent: e => `We have received your request. Camila or Iciar will write to ${e}.`,
+done_h_sent: n => n ? `Thank you, ${n}.` : "Thank you.", done_p_sent: e => `We have received your request. Camila or Iciar will write to ${e}.`,
 copied: "Copied", sending: "Sending…",
 th: ["Month", "Today", "60 USD contract", "No contract"],
 sk_today: "Today, to your distributor", sk_mem: "On the wholesale market, with a 60 USD contract",
@@ -418,9 +432,9 @@ p_ref_t: n => `Wir laden die Tabelle von ${n} für Sie.`, p_ref_p: "Über Ihr Er
 p_fix_t: "Bitte prüfen Sie die Angaben und versuchen Sie es erneut.", p_fix_p: "Wenn die Zahlen Ihrer Rechnung nicht zusammenpassen, schicken Sie sie uns und wir lesen sie gemeinsam.",
 p_neg_t: "Ihr Geld liegt woanders – und wir sagen Ihnen, wo.", p_neg_p: "Bei diesem Preis trägt sich der Regimewechsel nicht, aber er ist fast nie der einzige Hebel. An zwei Standorten in Tucumán war die Anpassung von Vertragsleistung und Leistungsfaktor die Hälfte der gesamten Ersparnis – ohne Regimewechsel und ohne Vertrag. Das sehen wir in Ihren Rechnungen.",
 attach: s => `Ihre Schätzung geht mit: ${s}.`,
-done_h_mail: n => `Noch ein Schritt, ${n}.`,
+done_h_mail: n => n ? `Noch ein Schritt, ${n}.` : "Noch ein Schritt.",
 done_p_mail: c => `Ihre Nachricht an Camila steht in Ihrem E-Mail-Programm: Sie muss noch gesendet werden. Falls es sich nicht geöffnet hat, kopieren Sie die Nachricht und senden Sie sie an <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
-done_h_sent: n => `Vielen Dank, ${n}.`, done_p_sent: e => `Ihre Anfrage ist bei uns eingegangen. Camila oder Iciar schreiben Ihnen an ${e}.`,
+done_h_sent: n => n ? `Vielen Dank, ${n}.` : "Vielen Dank.", done_p_sent: e => `Ihre Anfrage ist bei uns eingegangen. Camila oder Iciar schreiben Ihnen an ${e}.`,
 copied: "Kopiert", sending: "Wird gesendet…",
 th: ["Monat", "Heute", "Vertrag zu 60", "Ohne Vertrag"],
 sk_today: "Heute, an Ihren Versorger", sk_mem: "Am Großhandelsmarkt, mit Vertrag zu 60 USD",
@@ -658,6 +672,78 @@ function pintarResultado(){
   $("lead-attach").textContent = t.attach(resumen(R));
 }
 
+/* ── facturas que sube el visitante ─────────────────────────────────────── */
+const MAX_ARCH = 15, MAX_MB = 10;
+let archivos = [];   // los File elegidos, ya filtrados por tamaño
+
+/* La empresa es opcional, pero el asunto del correo la necesita para ser útil:
+   sin ella vale el dominio del email, que casi siempre es la empresa. */
+function dominio(email){
+  const d = String(email).split("@")[1] || "";
+  return d.replace(/^(www\.)?/, "").split(".")[0] || "—";
+}
+function pesoMB(f){ return f.size / 1048576; }
+function sumar(lista){
+  const t = T(), nuevos = Array.from(lista);
+  let truncado = false;
+  for(const f of nuevos){
+    if(archivos.length >= MAX_ARCH){ truncado = true; break; }
+    /* Los grandes entran igual pero marcados: así el visitante ve cuál sacar,
+       en vez de que el archivo desaparezca sin explicación. */
+    if(archivos.some(x => x.name === f.name && x.size === f.size)) continue;
+    archivos.push(f);
+  }
+  pintarArchivos(truncado ? t.files_many(MAX_ARCH) : "");
+}
+function pintarArchivos(aviso){
+  const t = T(), ul = $("l-list");
+  ul.innerHTML = "";
+  archivos.forEach((f, i) => {
+    const grande = pesoMB(f) > MAX_MB, li = document.createElement("li");
+    if(grande) li.className = "mal";
+    const nm = document.createElement("span");
+    nm.className = "nm"; nm.textContent = f.name;
+    const sz = document.createElement("span");
+    sz.className = "sz"; sz.textContent = grande ? t.files_big : pesoMB(f).toFixed(1) + " MB";
+    const x = document.createElement("button");
+    x.type = "button"; x.className = "x"; x.textContent = "\u00d7";
+    x.setAttribute("aria-label", t.files_quitar + " " + f.name);
+    x.addEventListener("click", () => { archivos.splice(i, 1); pintarArchivos(""); });
+    li.append(nm, sz, x); ul.appendChild(li);
+  });
+  /* Pintarlos de rojo no alcanza: hay que decir que esos no viajan. */
+  const nota = [archivos.length > aMandar().length ? t.files_fuera : "", aviso].filter(Boolean).join(" ");
+  if(nota){ const li = document.createElement("li"); li.className = "mal"; li.textContent = nota; ul.appendChild(li); }
+}
+/* Los que pasan el límite no se mandan; el pedido sale igual y lo decimos en el correo. */
+function aMandar(){ return archivos.filter(f => pesoMB(f) <= MAX_MB); }
+
+function leerArchivo(f){
+  return new Promise((ok, mal) => {
+    const r = new FileReader();
+    r.onload = () => { const i = String(r.result).indexOf(","); ok(String(r.result).slice(i + 1)); };
+    r.onerror = () => mal(new Error("lectura"));
+    r.readAsDataURL(f);
+  });
+}
+/* Suben de a uno y DESPUÉS de que el pedido quedó registrado: si una subida falla,
+   se pierde un archivo, nunca el contacto. El lote lo da el servidor, no la página. */
+async function subir(lote){
+  const t = T(), btn = $("btn-send"), lista = aMandar();
+  let fallados = 0;
+  for(let i = 0; i < lista.length; i++){
+    btn.textContent = t.files_up(i + 1, lista.length);
+    try{
+      const datos = await leerArchivo(lista[i]);
+      const r = await fetch(CONFIG.endpoint, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify({pedido: "archivo", lote: lote, nombre: lista[i].name, tipo: lista[i].type || "application/pdf", datos: datos})});
+      const j = await r.json();
+      if(!j || j.ok !== true) throw new Error("rechazado");
+    }catch(e){ fallados++; }
+  }
+  return fallados;
+}
+
 /* ── pedido de evaluación ───────────────────────────────────────────────── */
 function panel(cual){
   ["pitch", "lead", "done"].forEach(p => { $("pane-" + p).hidden = p !== cual; });
@@ -665,8 +751,11 @@ function panel(cual){
 function mensaje(f){
   const L = MAIL[lang === "es" ? "es" : "en"], D = M.DIST[S.d], R = S.R;
   const l = [L.hola, "", L.intro, "",
-    L.nombre + ": " + f.nombre, L.empresa + ": " + f.empresa, L.email + ": " + f.email];
-  l.push(L.fact + ": " + (f.facturas ? L.si : L.no), L.via + ": " + L.vias[viaElegida], "");
+    L.email + ": " + f.email];
+  if(f.nombre) l.push(L.nombre + ": " + f.nombre);
+  if(f.empresa) l.push(L.empresa + ": " + f.empresa);
+  /* Por correo los archivos no viajan: el visitante los adjunta a mano. */
+  l.push(L.fact + ": " + (f.archivos ? String(f.archivos) : L.no), L.via + ": " + L.vias[viaElegida], "");
   /* Por el camino de varias facturas no hay distribuidora ni números: el pedido sale igual. */
   if(D) l.push(L.dist + ": " + D.nombre + " — " + D.prov,
     L.ars + ": $ " + nf(S.ars), L.kwh + ": " + nf(S.kwh) + " kWh", L.kw + ": " + nf(S.kw) + " kW");
@@ -674,12 +763,18 @@ function mensaje(f){
     l.push(L.precio + ": " + S.p + " USD/MWh",
            L.est + ": " + L.rango(sig(nice(R.lo)), sig(nice(R.hi))) + " (" + L.tipo[R.modo] + ")");
   } else l.push(L.est + ": " + L.sin);
-  return {asunto: L.subj(f.empresa), cuerpo: l.join("\n")};
+  return {asunto: L.subj(f.empresa || dominio(f.email)), cuerpo: l.join("\n")};
 }
 function listo(enviado){
   const t = T();
   $("done-h").textContent = (enviado ? t.done_h_sent : t.done_h_mail)(S.nombre);
-  if(enviado) $("done-p").textContent = t.done_p_sent(S.email);
+  if(enviado){
+    /* Si alguna factura no llegó, se dice acá y no en un correo que quizá no lean. */
+    const n = aMandar().length, mal = S.fallados || 0;
+    $("done-p").textContent = t.done_p_sent(S.email)
+      + (n && !mal ? " " + t.done_files(n) : "")
+      + (mal ? " " + t.done_files_mal(mal, CONFIG.correo) : "");
+  }
   else $("done-p").innerHTML = t.done_p_mail(CONFIG.correo);
   $("btn-copy").hidden = enviado;
   $("btn-copy").textContent = I18N[lang].done_copy;
@@ -687,14 +782,17 @@ function listo(enviado){
 }
 function pedir(ev){
   ev.preventDefault();
+  /* Del estimado ya sabemos consumo, potencia, distribuidora y ahorro probable, que es
+     lo que califica al contacto. Lo único que falta es dónde contestarle. */
+  const suben = aMandar().length;
   const f = {nombre: $("l-name").value.trim(), empresa: $("l-company").value.trim(), email: $("l-email").value.trim(),
-             facturas: $("l-bills").checked};
-  const ok = f.nombre && f.empresa && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email);
+             archivos: suben, descartados: archivos.length - suben};
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email);
   $("lead-err").hidden = !!ok;
-  if(!ok) return;
+  if(!ok){ $("l-email").focus(); return; }
   const m = mensaje(f);
   S.msg = m.cuerpo; S.nombre = f.nombre; S.email = f.email;
-  marca("Pedido", {via: viaElegida, facturas: f.facturas ? "sí" : "no"});
+  marca("Pedido", {via: viaElegida, archivos: suben});
   // Plan B, para que el pedido no se pierda si el envío automático falla.
   const porCorreo = () => {
     window.location.href = "mailto:" + CONFIG.correo + "?" + (CONFIG.copia ? "cc=" + encodeURIComponent(CONFIG.copia) + "&" : "") +
@@ -704,6 +802,7 @@ function pedir(ev){
   if(!CONFIG.endpoint){ porCorreo(); return; }
   const R = S.R || {}, D = M.DIST[S.d] || {nombre: "", prov: ""}, con = R.lo != null, red = v => v == null ? null : Math.round(v);
   const datos = Object.assign({}, f, {web: $("l-web").value, idioma: lang, pagina: window.location.origin + window.location.pathname,
+    dominio: dominio(f.email),
     via: viaElegida, distribuidora: D.nombre, provincia: D.prov, clave: S.d, tipo: R.modo || "nada",
     ars: S.ars, kwh: S.kwh, kw: S.kw, mwh: Math.round(S.kwh * 12 / 1000), precio: con ? S.p : null,
     ahorroMin: con ? nice(R.lo) : null, ahorroMax: con ? nice(R.hi) : null,
@@ -717,7 +816,14 @@ function pedir(ev){
   btn.disabled = true; btn.textContent = T().sending;
   fetch(CONFIG.endpoint, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(datos), signal: ctl.signal})
     .then(r => r.json())
-    .then(j => { if(!j || j.ok !== true) throw new Error((j && j.error) || "sin respuesta"); listo(true); })
+    .then(j => {
+      if(!j || j.ok !== true) throw new Error((j && j.error) || "sin respuesta");
+      clearTimeout(reloj);
+      /* El pedido ya está registrado y el correo salió. Recién ahora suben las facturas:
+         el servidor devuelve el lote donde van, y una subida fallida no cuesta el contacto. */
+      if(!j.lote || !aMandar().length) return listo(true);
+      return subir(j.lote).then(fallados => { S.fallados = fallados; listo(true); });
+    })
     .catch(porCorreo)
     .then(() => { clearTimeout(reloj); btn.disabled = false; btn.innerHTML = I18N[lang].lead_btn; });
 }
@@ -855,7 +961,20 @@ $("btn-example").addEventListener("click", () => {
   $("form-err").hidden = true;
 });
 $("price").addEventListener("input", ev => { S.p = +ev.target.value; pintarResultado(); });
-$("btn-lead").addEventListener("click", () => { panel("lead"); $("l-name").focus(); });
+$("btn-lead").addEventListener("click", () => { panel("lead"); $("l-email").focus(); });
+
+/* Elegir y arrastrar archivos. */
+$("l-pick").addEventListener("click", () => $("l-files").click());
+$("l-files").addEventListener("change", e => { sumar(e.target.files); e.target.value = ""; });
+(function(){
+  const z = $("l-drop");
+  const parar = e => { e.preventDefault(); e.stopPropagation(); };
+  ["dragenter", "dragover"].forEach(n => z.addEventListener(n, e => { parar(e); z.classList.add("on"); }));
+  ["dragleave", "drop"].forEach(n => z.addEventListener(n, e => { parar(e); z.classList.remove("on"); }));
+  z.addEventListener("drop", e => { if(e.dataTransfer && e.dataTransfer.files) sumar(e.dataTransfer.files); });
+  /* Sin esto el navegador abre el archivo al soltarlo fuera del recuadro. */
+  ["dragover", "drop"].forEach(n => window.addEventListener(n, e => { if(!z.contains(e.target)) e.preventDefault(); }));
+})();
 $("btn-back").addEventListener("click", () => panel("pitch"));
 $("pane-lead").addEventListener("submit", pedir);
 
@@ -923,11 +1042,10 @@ $("via-ir").addEventListener("click", () => {
   $("result").hidden = false;
   $("result").classList.add("solo");
   $("res-top").innerHTML = ""; $("res-bottom").innerHTML = ""; $("price-pan").hidden = true;
-  $("l-bills").checked = true;
   $("lead-attach").textContent = T().attach_via;
   panel("lead");
   $("result").scrollIntoView({behavior: calmo() ? "auto" : "smooth", block: "start"});
-  $("l-name").focus({preventScroll: true});
+  $("l-email").focus({preventScroll: true});
 });
 
 /* ── arranque: ?lang= manda, después lo que el visitante eligió antes; si no, español ── */
