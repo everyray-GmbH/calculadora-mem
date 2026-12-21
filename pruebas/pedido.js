@@ -65,7 +65,28 @@ const {chromium} = require('playwright');
     document.getElementById('done-h').textContent, document.getElementById('done-p').textContent]);
   console.log('pantalla final:', JSON.stringify(final));
   const ok4 = final[0] === false && !/,\s*\./.test(final[1]) && /factura/.test(final[2]);
-  const bien = frenado && marcado && quedan === 2 && ok1 && ok2 && ok3 && ok4 && !errs.length;
+  /* El informe mensual: ahora vive dentro del cierre y pide solo el email. */
+  const antes = vistos.length;
+  await p.evaluate(() => document.getElementById('pane-inf').requestSubmit());
+  await p.waitForTimeout(250);
+  const inf0 = await p.evaluate(() => !document.getElementById('inf-err').hidden) && vistos.length === antes;
+  console.log('informe sin email, no manda:', inf0 ? 'ok' : 'MAL');
+  await p.fill('#i-email', 'juan@molinovictoria.com.ar');
+  await p.evaluate(() => document.getElementById('pane-inf').requestSubmit());
+  await p.waitForTimeout(800);
+  const inf = vistos.find(v => v.pedido === 'informe');
+  const vista = await p.evaluate(() => [document.getElementById('pane-inf').hidden,
+    !document.getElementById('inf-ok').hidden]);
+  console.log('informe:', inf && inf.email, '· dominio', inf && inf.dominio, '· form oculto/ok', JSON.stringify(vista));
+  const ok5 = inf && inf.email === 'juan@molinovictoria.com.ar' && inf.dominio === 'molinovictoria'
+              && vista[0] === true && vista[1] === true;
+
+  /* La sección suelta ya no existe: el informe es parte del cierre. */
+  const dentro = await p.evaluate(() => !document.getElementById('informe')
+    && !!document.querySelector('#contact #pane-inf'));
+  console.log('el informe quedó dentro del cierre:', dentro ? 'ok' : 'MAL');
+
+  const bien = frenado && marcado && quedan === 2 && ok1 && ok2 && ok3 && ok4 && inf0 && ok5 && dentro && !errs.length;
   console.log('errores:', errs.length ? errs[0] : 'ninguno');
   console.log(bien ? 'ok' : 'FALLA');
   await b.close(); process.exit(bien ? 0 : 1);

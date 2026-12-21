@@ -43,10 +43,9 @@ lbl_dist: "Who bills your electricity?", lbl_ars: "Bill total for one month (ARS
 form_hint: "All three numbers are on the first page of your bill.",
 form_err: "Choose your distributor and enter the three numbers from your bill.",
 form_btn: "Estimate my savings", form_ex: "No bill at hand? Use example figures",
-inf_eyebrow: "Not the right moment yet", inf_h: "The MEM price, once a month.",
-inf_p: "If you are not ready to send bills today, follow the price anyway. Once a month we send you what happened to the spot price, to the regulated price and to what is being signed. No calls, and you can unsubscribe whenever you want.",
-lbl_name_s: "Your name", lbl_company_s: "Company", lbl_email_s: "Work email",
-inf_err: "Name, company and a valid email, please.", inf_ok: "Done. The next one is on its way.",
+inf_p: "Not the right moment yet? Follow the price anyway: once a month we send you what happened to the spot price, to the regulated price and to what is being signed. Unsubscribe whenever you want.",
+lbl_email_s: "Work email", ph_email: "you@company.com",
+inf_err: "A valid email, please.", inf_ok: "Done. The next one is on its way.",
 inf_btn: "Send me the report",
 inf_subj: "Monthly MEM price report",
 stat2: "is how much the spot price behind your tariff rose between November 2025 and June 2026. A dollar contract does not move.",
@@ -161,10 +160,9 @@ lbl_dist: "Wer stellt Ihre Stromrechnung?", lbl_ars: "Rechnungsbetrag eines Mona
 form_hint: "Alle drei Zahlen stehen auf der ersten Seite Ihrer Rechnung.",
 form_err: "Bitte wählen Sie Ihren Versorger und tragen Sie die drei Zahlen Ihrer Rechnung ein.",
 form_btn: "Ersparnis berechnen", form_ex: "Keine Rechnung zur Hand? Beispielwerte verwenden",
-inf_eyebrow: "Noch nicht der richtige Moment", inf_h: "Der MEM-Preis, einmal im Monat.",
-inf_p: "Wenn Sie heute noch keine Rechnungen schicken wollen, verfolgen Sie den Preis trotzdem. Einmal im Monat schicken wir Ihnen, was mit dem Spotpreis, dem regulierten Preis und den abgeschlossenen Verträgen passiert ist. Keine Anrufe, Abmeldung jederzeit.",
-lbl_name_s: "Ihr Name", lbl_company_s: "Unternehmen", lbl_email_s: "Geschäftliche E-Mail",
-inf_err: "Name, Unternehmen und eine gültige E-Mail, bitte.", inf_ok: "Erledigt. Der nächste kommt.",
+inf_p: "Noch nicht der richtige Moment? Verfolgen Sie den Preis trotzdem: einmal im Monat schicken wir Ihnen, was mit dem Spotpreis, dem regulierten Preis und den abgeschlossenen Verträgen passiert ist. Abmeldung jederzeit.",
+lbl_email_s: "Geschäftliche E-Mail", ph_email: "sie@unternehmen.de",
+inf_err: "Bitte eine gültige E-Mail-Adresse angeben.", inf_ok: "Erledigt. Der nächste kommt.",
 inf_btn: "Bericht anfordern",
 inf_subj: "Monatlicher MEM-Preisbericht",
 stat2: "ist der Anstieg des Spotpreises hinter Ihrem Tarif zwischen November 2025 und Juni 2026. Ein Dollar-Vertrag bewegt sich nicht.",
@@ -484,12 +482,14 @@ const mes = per => { const es = DYN.es.meses, i = es.indexOf(per.slice(0, 3)); r
 I18N.es = {};
 document.querySelectorAll("[data-i18n]").forEach(el => { I18N.es[el.dataset.i18n] = el.innerHTML; });
 document.querySelectorAll("[data-i18n-alt]").forEach(el => { I18N.es[el.dataset.i18nAlt] = el.alt; });
+document.querySelectorAll("[data-i18n-ph]").forEach(el => { I18N.es[el.dataset.i18nPh] = el.placeholder; });
 
 function setLang(l, guardar){
   lang = I18N[l] ? l : "es";
   document.documentElement.lang = lang === "es" ? "es-AR" : lang;
   document.querySelectorAll("[data-i18n]").forEach(el => { const v = I18N[lang][el.dataset.i18n]; if(v != null) el.innerHTML = v; });
   document.querySelectorAll("[data-i18n-alt]").forEach(el => { const v = I18N[lang][el.dataset.i18nAlt]; if(v != null) el.alt = v; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { const v = I18N[lang][el.dataset.i18nPh]; if(v != null) el.placeholder = v; });
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   document.title = T().title;
   $("meta-desc").setAttribute("content", T().desc);
@@ -982,29 +982,29 @@ $("pane-lead").addEventListener("submit", pedir);
    Viaja por el mismo canal, con tipo "informe" para que se distinga en el correo. */
 $("pane-inf").addEventListener("submit", ev => {
   ev.preventDefault();
-  const f = {nombre: $("i-name").value.trim(), empresa: $("i-company").value.trim(),
-             email: $("i-email").value.trim(), web: $("i-web").value};
-  const ok = f.nombre && f.empresa && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email);
+  const f = {email: $("i-email").value.trim(), web: $("i-web").value};
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email);
   $("inf-err").hidden = !!ok;
-  if(!ok) return;
+  if(!ok){ $("i-email").focus(); return; }
+  f.dominio = dominio(f.email);
   const btn = $("btn-inf");
   marca("Informe mensual");
-  const fin = () => { $("inf-ok").hidden = false; $("pane-inf").querySelectorAll(".f").forEach(e => e.hidden = true); btn.hidden = true; };
+  const fin = () => { $("inf-ok").hidden = false; $("inf-err").hidden = true; $("pane-inf").hidden = true; };
   if(!CONFIG.endpoint){
     window.location.href = "mailto:" + CONFIG.correo + "?subject=" + encodeURIComponent(T().inf_subj) +
-      "&body=" + encodeURIComponent(f.nombre + " — " + f.empresa + " — " + f.email);
+      "&body=" + encodeURIComponent(f.email);
     fin(); return;
   }
   const ctl = new AbortController(), reloj = setTimeout(() => ctl.abort(), 20000);
   btn.disabled = true; btn.textContent = T().sending;
   fetch(CONFIG.endpoint, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"},
-    body: JSON.stringify(Object.assign({}, f, {pedido: "informe", via: "informe", facturas: false,
+    body: JSON.stringify(Object.assign({}, f, {pedido: "informe", via: "informe",
       idioma: lang, pagina: window.location.origin + window.location.pathname})), signal: ctl.signal})
     .then(r => r.json())
     .then(j => { if(!j || j.ok !== true) throw new Error("sin respuesta"); })
     /* Si el canal falla, el pedido no se pierde: se abre el correo del visitante. */
     .catch(() => { window.location.href = "mailto:" + CONFIG.correo + "?subject=" + encodeURIComponent(T().inf_subj) +
-        "&body=" + encodeURIComponent(f.nombre + " — " + f.empresa + " — " + f.email); })
+        "&body=" + encodeURIComponent(f.email); })
     .then(() => { clearTimeout(reloj); btn.disabled = false; btn.textContent = I18N[lang].inf_btn; fin(); });
 });
 $("btn-copy").addEventListener("click", copiar);

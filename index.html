@@ -151,11 +151,16 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 .urg{border-left:3px solid var(--cyan);padding-left:18px;margin-block:4px}
 .mid{margin-top:22px}
 .prueba{font-size:.88rem;line-height:1.5;opacity:.9;border-top:1px solid rgba(255,255,255,.18);padding-top:14px;margin-top:4px}
-#informe{background:var(--zebra)}
-.inf{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
-.inf-t{flex:999 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px}
-.inf-f{flex:1 1 320px;max-width:400px;display:flex;flex-direction:column;gap:14px}
-.inf-f .ok{color:var(--deep);font-weight:600}
+/* El informe mensual es la puerta chica del mismo cierre, no una sección aparte:
+   detrás del CTA quedaba como pegado, y encima lo contradecía. */
+.cta-inf{display:flex;flex-direction:column;gap:14px;max-width:620px;margin-top:12px;padding-top:28px;border-top:1px solid rgba(255,255,255,.28)}
+.cta-inf .t{color:var(--group);font-size:16px}
+.inf-f{display:flex;flex-wrap:wrap;gap:12px}
+.inf-f input{flex:1 1 240px;min-width:0;font-size:16px;color:var(--navy);background:#fff;border:1px solid var(--g300);border-radius:9999px;padding:13px 22px;min-height:52px}
+.inf-f .btn{flex:none}
+.cta-inf .err{color:var(--navy);background:var(--group)}
+.cta-inf .ok{color:var(--mint);font-weight:600}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .res{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
 /* Cuando se pide el análisis sin pasar por la estimación, el formulario queda solo. */
 .res.solo .res-main{display:none}
@@ -472,24 +477,17 @@ footer{background:var(--navy);color:var(--soft);padding-block:40px 56px;font-siz
 <h2 data-i18n="cta_h">Conocé tu número antes de negociar.</h2>
 <div class="bts"><a class="btn" href="#estimate" data-i18n="nav_cta">Calcular mi ahorro</a><a class="btn line" id="cta-cal" href="mailto:camila.mackinnon@everyray.com?subject=Mercado%20mayorista" data-i18n="cta_btn2">Agendar 20 minutos</a></div>
 <p class="addr"><a href="mailto:camila.mackinnon@everyray.com">camila.mackinnon@everyray.com</a></p>
-</div>
-</section>
-<section id="informe">
-<div class="wrap inf rv">
-<div class="inf-t">
-<p class="eyebrow" data-i18n="inf_eyebrow">Todavía no es el momento</p>
-<h2 class="h2" data-i18n="inf_h">El precio del MEM, una vez por mes.</h2>
-<p data-i18n="inf_p">Si no estás para mandar facturas hoy, seguí el precio igual. Una vez por mes te mandamos qué pasó con el spot, con el precio regulado y con lo que se está firmando. Sin llamadas y te das de baja cuando quieras.</p>
-</div>
+<div class="cta-inf">
+<p class="t" data-i18n="inf_p">¿Todavía no es el momento? Seguí el precio igual: una vez por mes te mandamos qué pasó con el spot, con el precio regulado y con lo que se está firmando. Te das de baja cuando quieras.</p>
 <form class="inf-f" id="pane-inf" novalidate>
-<div class="f"><label for="i-name" data-i18n="lbl_name_s">Tu nombre</label><input id="i-name" type="text" autocomplete="name"></div>
-<div class="f"><label for="i-company" data-i18n="lbl_company_s">Empresa</label><input id="i-company" type="text" autocomplete="organization"></div>
-<div class="f"><label for="i-email" data-i18n="lbl_email_s">Email de trabajo</label><input id="i-email" type="text" inputmode="email" autocomplete="email"></div>
+<label class="vh" for="i-email" data-i18n="lbl_email_s">Email de trabajo</label>
+<input id="i-email" type="text" inputmode="email" autocomplete="email" data-i18n-ph="ph_email" placeholder="tu@empresa.com.ar">
 <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="i-web">Web</label><input id="i-web" type="text" tabindex="-1" autocomplete="off"></div>
-<p class="err" id="inf-err" role="alert" hidden data-i18n="inf_err">Nombre, empresa y un email válido, por favor.</p>
-<p class="ok" id="inf-ok" role="status" hidden data-i18n="inf_ok">Listo. Te llega el próximo.</p>
-<button class="btn" type="submit" id="btn-inf" data-i18n="inf_btn">Quiero el informe</button>
+<button class="btn line" type="submit" id="btn-inf" data-i18n="inf_btn">Quiero el informe</button>
 </form>
+<p class="err" id="inf-err" role="alert" hidden data-i18n="inf_err">Hace falta un email válido.</p>
+<p class="ok" id="inf-ok" role="status" hidden data-i18n="inf_ok">Listo. Te llega el próximo.</p>
+</div>
 </div>
 </section>
 
@@ -1322,10 +1320,9 @@ lbl_dist: "Who bills your electricity?", lbl_ars: "Bill total for one month (ARS
 form_hint: "All three numbers are on the first page of your bill.",
 form_err: "Choose your distributor and enter the three numbers from your bill.",
 form_btn: "Estimate my savings", form_ex: "No bill at hand? Use example figures",
-inf_eyebrow: "Not the right moment yet", inf_h: "The MEM price, once a month.",
-inf_p: "If you are not ready to send bills today, follow the price anyway. Once a month we send you what happened to the spot price, to the regulated price and to what is being signed. No calls, and you can unsubscribe whenever you want.",
-lbl_name_s: "Your name", lbl_company_s: "Company", lbl_email_s: "Work email",
-inf_err: "Name, company and a valid email, please.", inf_ok: "Done. The next one is on its way.",
+inf_p: "Not the right moment yet? Follow the price anyway: once a month we send you what happened to the spot price, to the regulated price and to what is being signed. Unsubscribe whenever you want.",
+lbl_email_s: "Work email", ph_email: "you@company.com",
+inf_err: "A valid email, please.", inf_ok: "Done. The next one is on its way.",
 inf_btn: "Send me the report",
 inf_subj: "Monthly MEM price report",
 stat2: "is how much the spot price behind your tariff rose between November 2025 and June 2026. A dollar contract does not move.",
@@ -1440,10 +1437,9 @@ lbl_dist: "Wer stellt Ihre Stromrechnung?", lbl_ars: "Rechnungsbetrag eines Mona
 form_hint: "Alle drei Zahlen stehen auf der ersten Seite Ihrer Rechnung.",
 form_err: "Bitte wählen Sie Ihren Versorger und tragen Sie die drei Zahlen Ihrer Rechnung ein.",
 form_btn: "Ersparnis berechnen", form_ex: "Keine Rechnung zur Hand? Beispielwerte verwenden",
-inf_eyebrow: "Noch nicht der richtige Moment", inf_h: "Der MEM-Preis, einmal im Monat.",
-inf_p: "Wenn Sie heute noch keine Rechnungen schicken wollen, verfolgen Sie den Preis trotzdem. Einmal im Monat schicken wir Ihnen, was mit dem Spotpreis, dem regulierten Preis und den abgeschlossenen Verträgen passiert ist. Keine Anrufe, Abmeldung jederzeit.",
-lbl_name_s: "Ihr Name", lbl_company_s: "Unternehmen", lbl_email_s: "Geschäftliche E-Mail",
-inf_err: "Name, Unternehmen und eine gültige E-Mail, bitte.", inf_ok: "Erledigt. Der nächste kommt.",
+inf_p: "Noch nicht der richtige Moment? Verfolgen Sie den Preis trotzdem: einmal im Monat schicken wir Ihnen, was mit dem Spotpreis, dem regulierten Preis und den abgeschlossenen Verträgen passiert ist. Abmeldung jederzeit.",
+lbl_email_s: "Geschäftliche E-Mail", ph_email: "sie@unternehmen.de",
+inf_err: "Bitte eine gültige E-Mail-Adresse angeben.", inf_ok: "Erledigt. Der nächste kommt.",
 inf_btn: "Bericht anfordern",
 inf_subj: "Monatlicher MEM-Preisbericht",
 stat2: "ist der Anstieg des Spotpreises hinter Ihrem Tarif zwischen November 2025 und Juni 2026. Ein Dollar-Vertrag bewegt sich nicht.",
@@ -1763,12 +1759,14 @@ const mes = per => { const es = DYN.es.meses, i = es.indexOf(per.slice(0, 3)); r
 I18N.es = {};
 document.querySelectorAll("[data-i18n]").forEach(el => { I18N.es[el.dataset.i18n] = el.innerHTML; });
 document.querySelectorAll("[data-i18n-alt]").forEach(el => { I18N.es[el.dataset.i18nAlt] = el.alt; });
+document.querySelectorAll("[data-i18n-ph]").forEach(el => { I18N.es[el.dataset.i18nPh] = el.placeholder; });
 
 function setLang(l, guardar){
   lang = I18N[l] ? l : "es";
   document.documentElement.lang = lang === "es" ? "es-AR" : lang;
   document.querySelectorAll("[data-i18n]").forEach(el => { const v = I18N[lang][el.dataset.i18n]; if(v != null) el.innerHTML = v; });
   document.querySelectorAll("[data-i18n-alt]").forEach(el => { const v = I18N[lang][el.dataset.i18nAlt]; if(v != null) el.alt = v; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { const v = I18N[lang][el.dataset.i18nPh]; if(v != null) el.placeholder = v; });
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   document.title = T().title;
   $("meta-desc").setAttribute("content", T().desc);
@@ -2261,29 +2259,29 @@ $("pane-lead").addEventListener("submit", pedir);
    Viaja por el mismo canal, con tipo "informe" para que se distinga en el correo. */
 $("pane-inf").addEventListener("submit", ev => {
   ev.preventDefault();
-  const f = {nombre: $("i-name").value.trim(), empresa: $("i-company").value.trim(),
-             email: $("i-email").value.trim(), web: $("i-web").value};
-  const ok = f.nombre && f.empresa && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email);
+  const f = {email: $("i-email").value.trim(), web: $("i-web").value};
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email);
   $("inf-err").hidden = !!ok;
-  if(!ok) return;
+  if(!ok){ $("i-email").focus(); return; }
+  f.dominio = dominio(f.email);
   const btn = $("btn-inf");
   marca("Informe mensual");
-  const fin = () => { $("inf-ok").hidden = false; $("pane-inf").querySelectorAll(".f").forEach(e => e.hidden = true); btn.hidden = true; };
+  const fin = () => { $("inf-ok").hidden = false; $("inf-err").hidden = true; $("pane-inf").hidden = true; };
   if(!CONFIG.endpoint){
     window.location.href = "mailto:" + CONFIG.correo + "?subject=" + encodeURIComponent(T().inf_subj) +
-      "&body=" + encodeURIComponent(f.nombre + " — " + f.empresa + " — " + f.email);
+      "&body=" + encodeURIComponent(f.email);
     fin(); return;
   }
   const ctl = new AbortController(), reloj = setTimeout(() => ctl.abort(), 20000);
   btn.disabled = true; btn.textContent = T().sending;
   fetch(CONFIG.endpoint, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"},
-    body: JSON.stringify(Object.assign({}, f, {pedido: "informe", via: "informe", facturas: false,
+    body: JSON.stringify(Object.assign({}, f, {pedido: "informe", via: "informe",
       idioma: lang, pagina: window.location.origin + window.location.pathname})), signal: ctl.signal})
     .then(r => r.json())
     .then(j => { if(!j || j.ok !== true) throw new Error("sin respuesta"); })
     /* Si el canal falla, el pedido no se pierde: se abre el correo del visitante. */
     .catch(() => { window.location.href = "mailto:" + CONFIG.correo + "?subject=" + encodeURIComponent(T().inf_subj) +
-        "&body=" + encodeURIComponent(f.nombre + " — " + f.empresa + " — " + f.email); })
+        "&body=" + encodeURIComponent(f.email); })
     .then(() => { clearTimeout(reloj); btn.disabled = false; btn.textContent = I18N[lang].inf_btn; fin(); });
 });
 $("btn-copy").addEventListener("click", copiar);

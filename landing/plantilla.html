@@ -151,11 +151,16 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 .urg{border-left:3px solid var(--cyan);padding-left:18px;margin-block:4px}
 .mid{margin-top:22px}
 .prueba{font-size:.88rem;line-height:1.5;opacity:.9;border-top:1px solid rgba(255,255,255,.18);padding-top:14px;margin-top:4px}
-#informe{background:var(--zebra)}
-.inf{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
-.inf-t{flex:999 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px}
-.inf-f{flex:1 1 320px;max-width:400px;display:flex;flex-direction:column;gap:14px}
-.inf-f .ok{color:var(--deep);font-weight:600}
+/* El informe mensual es la puerta chica del mismo cierre, no una sección aparte:
+   detrás del CTA quedaba como pegado, y encima lo contradecía. */
+.cta-inf{display:flex;flex-direction:column;gap:14px;max-width:620px;margin-top:12px;padding-top:28px;border-top:1px solid rgba(255,255,255,.28)}
+.cta-inf .t{color:var(--group);font-size:16px}
+.inf-f{display:flex;flex-wrap:wrap;gap:12px}
+.inf-f input{flex:1 1 240px;min-width:0;font-size:16px;color:var(--navy);background:#fff;border:1px solid var(--g300);border-radius:9999px;padding:13px 22px;min-height:52px}
+.inf-f .btn{flex:none}
+.cta-inf .err{color:var(--navy);background:var(--group)}
+.cta-inf .ok{color:var(--mint);font-weight:600}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .res{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
 /* Cuando se pide el análisis sin pasar por la estimación, el formulario queda solo. */
 .res.solo .res-main{display:none}
@@ -472,24 +477,17 @@ footer{background:var(--navy);color:var(--soft);padding-block:40px 56px;font-siz
 <h2 data-i18n="cta_h">Conocé tu número antes de negociar.</h2>
 <div class="bts"><a class="btn" href="#estimate" data-i18n="nav_cta">Calcular mi ahorro</a><a class="btn line" id="cta-cal" href="mailto:camila.mackinnon@everyray.com?subject=Mercado%20mayorista" data-i18n="cta_btn2">Agendar 20 minutos</a></div>
 <p class="addr"><a href="mailto:camila.mackinnon@everyray.com">camila.mackinnon@everyray.com</a></p>
-</div>
-</section>
-<section id="informe">
-<div class="wrap inf rv">
-<div class="inf-t">
-<p class="eyebrow" data-i18n="inf_eyebrow">Todavía no es el momento</p>
-<h2 class="h2" data-i18n="inf_h">El precio del MEM, una vez por mes.</h2>
-<p data-i18n="inf_p">Si no estás para mandar facturas hoy, seguí el precio igual. Una vez por mes te mandamos qué pasó con el spot, con el precio regulado y con lo que se está firmando. Sin llamadas y te das de baja cuando quieras.</p>
-</div>
+<div class="cta-inf">
+<p class="t" data-i18n="inf_p">¿Todavía no es el momento? Seguí el precio igual: una vez por mes te mandamos qué pasó con el spot, con el precio regulado y con lo que se está firmando. Te das de baja cuando quieras.</p>
 <form class="inf-f" id="pane-inf" novalidate>
-<div class="f"><label for="i-name" data-i18n="lbl_name_s">Tu nombre</label><input id="i-name" type="text" autocomplete="name"></div>
-<div class="f"><label for="i-company" data-i18n="lbl_company_s">Empresa</label><input id="i-company" type="text" autocomplete="organization"></div>
-<div class="f"><label for="i-email" data-i18n="lbl_email_s">Email de trabajo</label><input id="i-email" type="text" inputmode="email" autocomplete="email"></div>
+<label class="vh" for="i-email" data-i18n="lbl_email_s">Email de trabajo</label>
+<input id="i-email" type="text" inputmode="email" autocomplete="email" data-i18n-ph="ph_email" placeholder="tu@empresa.com.ar">
 <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="i-web">Web</label><input id="i-web" type="text" tabindex="-1" autocomplete="off"></div>
-<p class="err" id="inf-err" role="alert" hidden data-i18n="inf_err">Nombre, empresa y un email válido, por favor.</p>
-<p class="ok" id="inf-ok" role="status" hidden data-i18n="inf_ok">Listo. Te llega el próximo.</p>
-<button class="btn" type="submit" id="btn-inf" data-i18n="inf_btn">Quiero el informe</button>
+<button class="btn line" type="submit" id="btn-inf" data-i18n="inf_btn">Quiero el informe</button>
 </form>
+<p class="err" id="inf-err" role="alert" hidden data-i18n="inf_err">Hace falta un email válido.</p>
+<p class="ok" id="inf-ok" role="status" hidden data-i18n="inf_ok">Listo. Te llega el próximo.</p>
+</div>
 </div>
 </section>
 
