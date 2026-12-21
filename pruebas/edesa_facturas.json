@@ -1,0 +1,145 @@
+[
+ {
+  "periodo": "jun-25",
+  "dias": 30,
+  "kwhPico": 14786.0,
+  "kwhResto": 47691.0,
+  "kwhValle": 15215.0,
+  "contrPta": 275,
+  "contrCap": 275,
+  "potRegMax": 275,
+  "subtotal": 16552938.25
+ },
+ {
+  "periodo": "jul-25",
+  "dias": 31,
+  "kwhPico": 18551,
+  "kwhResto": 54933.0,
+  "kwhValle": 19463.0,
+  "contrPta": 275,
+  "contrCap": 275,
+  "potRegMax": 275,
+  "subtotal": 19398374.68
+ },
+ {
+  "periodo": "ago-25",
+  "dias": 31,
+  "kwhPico": 19402,
+  "kwhResto": 56466,
+  "kwhValle": 21066,
+  "contrPta": 275,
+  "contrCap": 275,
+  "potRegMax": 275,
+  "subtotal": 20900752.07
+ },
+ {
+  "periodo": "sep-25",
+  "dias": 30,
+  "kwhPico": 19851,
+  "kwhResto": 55473,
+  "kwhValle": 22518,
+  "contrPta": 275,
+  "contrCap": 275,
+  "potRegMax": 275,
+  "subtotal": 21174271.72
+ },
+ {
+  "periodo": "oct-25",
+  "dias": 31,
+  "kwhPico": 18158.0,
+  "kwhResto": 54648.0,
+  "kwhValle": 21284.0,
+  "contrPta": 275,
+  "contrCap": 275,
+  "potRegMax": 275,
+  "subtotal": 20816661.04
+ },
+ {
+  "periodo": "nov-25",
+  "dias": 30,
+  "kwhPico": 12375,
+  "kwhResto": 45501,
+  "kwhValle": 16246,
+  "contrPta": 275,
+  "contrCap": 275,
+  "potRegMax": 275,
+  "subtotal": 17042678.490000002
+ },
+ {
+  "periodo": "dic-25",
+  "dias": 31,
+  "kwhPico": 16718.0,
+  "kwhResto": 50156.0,
+  "kwhValle": 17179.0,
+  "contrPta": 275,
+  "contrCap": 275,
+  "potRegMax": 275,
+  "subtotal": 19316484.47
+ },
+ {
+  "periodo": "ene-26",
+  "dias": 31,
+  "kwhPico": 15449.0,
+  "kwhResto": 50202.0,
+  "kwhValle": 16957,
+  "contrPta": 275,
+  "contrCap": 275,
+  "potRegMax": 275,
+  "subtotal": 19239460.509999998
+ },
+ {
+  "periodo": "feb-26",
+  "dias": 28,
+  "kwhPico": 14449,
+  "kwhResto": 44779,
+  "kwhValle": 14243,
+  "contrPta": 275,
+  "contrCap": 275,
+  "potRegMax": 275,
+  "subtotal": 17615827.5
+ },
+ {
+  "periodo": "mar-26",
+  "dias": 31,
+  "kwhPico": 16216,
+  "kwhResto": 51778,
+  "kwhValle": 16959,
+  "contrPta": 275,
+  "contrCap": 275,
+  "potRegMax": 275,
+  "subtotal": 19365887.43
+ },
+ {
+  "periodo": "abr-26",
+  "dias": 30,
+  "kwhPico": 19435,
+  "kwhResto": 55237,
+  "kwhValle": 18361,
+  "contrPta": 275,
+  "contrCap": 275,
+  "potRegMax": 287,
+  "subtotal": 20917827.82
+ },
+ {
+  "periodo": "may-26",
+  "dias": 31,
+  "kwhPico": 19441.0,
+  "kwhResto": 59449.0,
+  "kwhValle": 20500.0,
+  "contrPta": 275,
+  "contrCap": 275,
+  "potRegMax": 275,
+  "subtotal": 25522314.049999997
+ },
+ {
+  "periodo": "jun-26",
+  "dias": 30,
+  "kwhPico": 21501.0,
+  "kwhResto": 64616.0,
+  "kwhValle": 23123.0,
+  "contrPta": 275,
+  "contrCap": 275,
+  "potRegMax": 275,
+  "subtotal": 27509844.1
+ }
+]
