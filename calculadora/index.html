@@ -791,6 +791,141 @@ for(const per in EDENOR_BRUTO){
   }};
 }
 
+/* ── EPEC (Córdoba) ──────────────────────────────────────────────────────────
+   Tarifa 3 — Grandes Consumos, Media Tensión (inc. 3.1.2), de 12 facturas reales
+   del período sep-25 / ago-26. La parte tarifaria reproduce el "NETO EPEC CONSUMO
+   ENERGIA" de las doce con desvío 0,000000%.
+
+   EPEC cobra TRES cargos de potencia: Demanda Adquirida, Demanda Fuera Pico y
+   Demanda en Pico. La adquirida y la de pico se facturan sobre la misma cantidad
+   —la demanda facturada en punta, verificado en los doce meses— así que se suman
+   en un solo slot. Al pasar a peaje la adquirida desaparece: es la compra de
+   potencia al MEM, y la Tarifa 9 no la tiene. Es el 9,2 por ciento del gasto como GUDI. */
+const EPEC_BRUTO = {
+  "sep-25": {potFP:10473.2746, potPico:19163.1628, adq:6172.6482, pico:12990.5146, eP:76.656580, eR:75.262980, eV:74.160960},
+  "oct-25": {potFP:10776.5756, potPico:19525.7827, adq:6159.0690, pico:13366.7137, eP:76.790580, eR:75.399120, eV:74.300320},
+  "nov-25": {potFP:11141.9296, potPico:22648.0509, adq:8828.1708, pico:13819.8801, eP:64.853860, eR:63.185820, eV:62.510460},
+  "dic-25": {potFP:11464.3003, potPico:23047.9031, adq:8828.1708, pico:14219.7323, eP:65.129360, eR:63.461330, eV:62.785970},
+  "ene-26": {potFP:11702.1380, potPico:23342.9049, adq:8828.1708, pico:14514.7341, eP:65.222620, eR:63.554590, eV:62.879230},
+  "feb-26": {potFP:11891.8450, potPico:23387.4114, adq:8637.3745, pico:14750.0369, eP:76.503280, eR:74.890990, eV:74.070910},
+  "mar-26": {potFP:12093.7620, potPico:23637.8589, adq:8637.3745, pico:15000.4844, eP:76.503280, eR:74.890990, eV:74.070910},
+  "abr-26": {potFP:12311.5070, potPico:23907.9387, adq:8637.3745, pico:15270.5642, eP:76.503280, eR:74.890990, eV:74.070910},
+  "may-26": {potFP:12579.8544, potPico:25148.4929, adq:9545.0843, pico:15603.4086, eP:105.617730, eR:102.535730, eV:101.100320},
+  "jun-26": {potFP:12953.1631, potPico:25611.5259, adq:9545.0843, pico:16066.4416, eP:105.617730, eR:102.535730, eV:101.100320},
+  "jul-26": {potFP:13408.9700, potPico:27412.2133, adq:10780.4120, pico:16631.8013, eP:121.639840, eR:117.555520, eV:116.678620},
+  "ago-26": {potFP:13793.6226, potPico:27647.3584, adq:10538.4538, pico:17108.9046, eP:136.976940, eR:133.678400, eV:133.292480},
+};
+
+/* Cocientes peaje / servicio pleno de la Tarifa 9, inciso 9.1.2.I (medición en media
+   tensión), verificados contra dos cuadros separados por 13 meses: el de la RG ERSeP
+   14/2025 y el de vigencia 01/10/2026. El de energía, 0,067164, es el mismo valor que
+   usan Edenor y Edesur. El de demanda en punta se movió de 1,034790 a 1,041020 entre
+   los dos cuadros; se usa el primero, que es el vigente en la ventana modelada. */
+const EPEC_F = {potFP: 1.000000, pico: 1.034790, adq: 0, energia: 0.067164};
+
+const EPEC_VIG = {};
+for(const per in EPEC_BRUTO){
+  const v = EPEC_BRUTO[per];
+  EPEC_VIG[per] = {"T3MT": {
+    p:[0, v.potFP, v.adq + v.pico, v.eP, v.eR, v.eV],
+    j:[0, v.potFP*EPEC_F.potFP, v.adq*EPEC_F.adq + v.pico*EPEC_F.pico,
+       v.eP*EPEC_F.energia, v.eR*EPEC_F.energia, v.eV*EPEC_F.energia]
+  }};
+}
+
+/* ── EPE (Santa Fe) ──────────────────────────────────────────────────────────
+   Tarifa 2M32 — Grandes Demandas, media tensión, capacidad convenida ≥ 1.000 kW,
+   de 12 facturas reales del período oct-25 / sep-26.
+
+   La EPE cobra CUATRO conceptos de potencia: cargo comercial, capacidad de
+   suministro en punta, capacidad fuera de punta y potencia adquirida en punta.
+   Las dos capacidades se cobran por día —unitario = tarifa anual × 12/365 × días,
+   verificado con cinco decimales en los doce meses— y el cargo comercial y la
+   potencia adquirida no. Las capacidades se facturan sobre max(convenida,
+   registrada), sin penalización por exceso, y la potencia adquirida sobre la
+   registrada en punta. Las tres reglas están verificadas en los doce meses.
+
+   El peaje es la Tarifa 6, fila "MT 33 kV o CC ≥ 1000 kW" (= 6M32, espejo de
+   2M32), Anexo 9 de la Res. EPE 863/2024, consumos desde el 01-01-2025. */
+const EPE_BRUTO = {
+  "oct-25": {cc:301890.33, capP:15238.506, capFP:5841.221, padq:6395.4770, eP:80.45866, eR:79.00261, eV:77.85280, idx:1.225852},
+  "nov-25": {cc:314020.37, capP:15850.793, capFP:6075.923, padq:9154.0790, eP:67.95546, eR:66.20999, eV:65.50328, idx:1.275108},
+  "dic-25": {cc:327539.23, capP:16533.184, capFP:6337.497, padq:9154.0790, eP:68.24375, eR:66.49828, eV:65.79157, idx:1.330002},
+  "ene-26": {cc:342328.67, capP:17279.710, capFP:6623.655, padq:9154.0790, eP:68.34134, eR:66.59588, eV:65.88916, idx:1.390056},
+  "feb-26": {cc:359401.33, capP:18141.486, capFP:6953.991, padq:8931.1850, eP:79.88431, eR:78.19718, eV:77.33903, idx:1.459381},
+  "mar-26": {cc:378394.81, capP:19100.219, capFP:7321.492, padq:8931.1850, eP:79.88431, eR:78.19718, eV:77.33903, idx:1.536506},
+  "abr-26": {cc:398348.85, capP:20107.438, capFP:7707.579, padq:8931.1850, eP:79.88431, eR:78.19718, eV:77.33903, idx:1.617531},
+  "may-26": {cc:422456.52, capP:21324.320, capFP:8174.034, padq:9840.6110, eP:110.56013, eR:107.33505, eV:105.83300, idx:1.715422},
+  "jun-26": {cc:443054.01, capP:22364.019, capFP:8572.571, padq:9840.6110, eP:110.56013, eR:107.33505, eV:105.83300, idx:1.799060},
+  "jul-26": {cc:460104.89, capP:23224.696, capFP:8902.485, padq:11086.8780, eP:127.32604, eR:123.05211, eV:122.13451, idx:1.868297},
+  "ago-26": {cc:476438.17, capP:24049.150, capFP:9218.515, padq:10829.9390, eP:143.36729, eR:139.91562, eV:139.51178, idx:1.934619},
+  "sep-26": {cc:495315.93, capP:25002.042, capFP:9583.777, padq:10216.4420, eP:163.29210, eR:158.19143, eV:156.98216, idx:2.011274},
+};
+
+/* El cuadro de peaje de ene-2025, en la misma base que el índice de VAD. */
+const EPE_T6 = {cc: 246269.71, capP: 12430.946, capFP: 4765.027,
+                padq: 245.948, eP: 5.36943, eR: 5.19238, eV: 5.09082};
+
+const EPE_VIG = {};
+for(const per in EPE_BRUTO){
+  const v = EPE_BRUTO[per];
+  EPE_VIG[per] = {"2M32": {
+    p:[v.cc, v.capP, v.capFP, v.padq, v.eP, v.eR, v.eV],
+    /* Cargo comercial y las dos capacidades: cociente 1,000000, verificado. El cargo
+       comercial deflactado por el índice de VAD da 246.269,71 en los doce meses, que es
+       exactamente el valor del cuadro T6, y la capacidad en punta del T6 es la propia base
+       del índice. Potencia adquirida y energía: el cuadro T6 escalado por el índice, SIN
+       verificar — el cuadro de peaje vigente en la ventana no es público, y la energía no
+       sigue al VAD, así que este es el punto flojo del modelo. */
+    j:[EPE_T6.cc*v.idx, v.capP, v.capFP, EPE_T6.padq*v.idx,
+       EPE_T6.eP*v.idx, EPE_T6.eR*v.idx, EPE_T6.eV*v.idx]
+  }};
+}
+
+/* ── EDESA (Salta) ───────────────────────────────────────────────────────────
+   Tarifa 5 — Baja Tensión, Mediana Demanda (100 a 300 kW), de 13 facturas reales
+   de un gran usuario de 275 kW, período jun-25 / jun-26.
+
+   El servicio pleno reproduce el subtotal de las trece al centavo, y además los
+   unitarios coinciden con los cuadros tarifarios publicados por EDESA en jun-25 y
+   jun-26, al último decimal. Las brechas entre bandas de energía son idénticas
+   dentro de cada vigencia tarifaria, lo que confirma la lectura mes a mes.
+
+   PEAJE INTERPOLADO. EDESA publica el peaje en el mismo cuadro, pero su sitio solo
+   deja el mes vigente: se leyeron tres cuadros, jun-25, mar-26 y jun-26, y entre
+   ellos se interpola. No se interpolan los valores sino los factores, que se mueven
+   mucho menos. El cargo fijo del peaje es idéntico al del servicio pleno en los tres
+   meses. La capacidad es 0,694445 en jun-25 y exactamente 0,500000 en los otros dos.
+   La energía NO sigue al servicio pleno —el cargo del peaje es valor agregado puro y
+   el del pleno lleva adentro el precio del MEM— así que se ancla al cargo fijo, que
+   también es valor agregado y se conoce mes a mes: el factor varía un 4% entre los
+   tres cuadros. La energía pesa entre el 58% y el 75% del peaje, así que ese 4% es
+   el grueso del error: del orden del 3% sobre el peaje y del 1% sobre la factura. */
+const EDESA_BRUTO = {
+  "jun-25": {fijo:24756.43, potP:2370.94, capS:13754.24, eP:157.9633, eR:156.3933, eV:155.1524, jPotP:362.3199, jCapS:9551.5632, jeP:48.2153, jeR:48.0179, jeV:47.8616},
+  "jul-25": {fijo:25340.22, potP:2401.86, capS:14039.82, eP:160.3837, eR:158.7929, eV:157.5361, jPotP:370.4215, jCapS:9446.5525, jeP:48.9472, jeR:48.7488, jeV:48.5971},
+  "ago-25": {fijo:26103.99, potP:2405.46, capS:14388.99, eP:168.3315, eR:166.7393, eV:165.4814, jPotP:374.3583, jCapS:9370.6139, jeP:50.0052, jeR:49.8046, jeV:49.6568},
+  "sep-25": {fijo:26797.52, potP:2397.14, capS:14769.54, eP:170.1070, eR:168.5210, eV:167.2668, jPotP:376.4333, jCapS:9299.3455, jeP:50.9053, jeR:50.7033, jeV:50.5602},
+  "oct-25": {fijo:27258.41, potP:2391.93, capS:14927.89, eP:170.9156, eR:169.3320, eV:168.0814, jPotP:378.9777, jCapS:9076.5303, jeP:51.3451, jeR:51.1436, jeV:51.0069},
+  "nov-25": {fijo:27697.35, potP:3427.40, capS:15160.33, eP:163.3724, eR:161.3854, eV:160.5827, jPotP:547.8558, jCapS:8890.3207, jeP:51.7291, jeR:51.5284, jeV:51.3985},
+  "dic-25": {fijo:34345.14, potP:3427.40, capS:15280.92, eP:168.7698, eR:166.7828, eV:165.9802, jPotP:552.6740, jCapS:8630.8928, jeP:63.5959, jeR:63.3519, jeV:63.2020},
+  "ene-26": {fijo:34901.85, potP:3427.40, capS:15691.70, eP:169.3826, eR:167.3956, eV:166.5930, jPotP:557.4921, jCapS:8523.8884, jeP:64.0688, jeR:63.8259, jeV:63.6849},
+  "feb-26": {fijo:35442.51, potP:3354.89, capS:16312.77, eP:173.2942, eR:171.3659, eV:170.3853, jPotP:550.4141, jCapS:8508.8224, jeP:64.4947, jeR:64.2532, jeV:64.1215},
+  "mar-26": {fijo:36363.23, potP:3354.89, capS:16841.24, eP:162.6494, eR:160.7211, eV:159.7404, jPotP:555.1303, jCapS:8420.6200, jeP:65.5888, jeR:65.3463, jeV:65.2230},
+  "abr-26": {fijo:37348.19, potP:3354.89, capS:17247.47, eP:163.9069, eR:161.9785, eV:160.9979, jPotP:555.1325, jCapS:8623.7350, jeP:68.1871, jeR:67.8818, jeV:67.7326},
+  "may-26": {fijo:38429.51, potP:3706.15, capS:17717.28, eP:199.1395, eR:195.6335, eV:194.0015, jPotP:613.2579, jCapS:8858.6400, jeP:71.0067, jeR:70.6348, jeV:70.4581},
+  "jun-26": {fijo:39435.88, potP:3706.15, capS:18130.08, eP:200.4173, eR:196.9114, eV:195.2794, jPotP:613.2603, jCapS:9065.0400, jeP:73.7338, jeR:73.2929, jeV:73.0877},
+};
+
+const EDESA_VIG = {};
+for(const per in EDESA_BRUTO){
+  const v = EDESA_BRUTO[per];
+  EDESA_VIG[per] = {"T5BTMD": {
+    p:[v.fijo, v.potP, v.capS, v.eP, v.eR, v.eV],
+    j:[v.fijo, v.jPotP, v.jCapS, v.jeP, v.jeR, v.jeV]
+  }};
+}
+
 /* ══════════════ jurisdicciones ══════════════ */
 const CAT_EDESAL_N = {BT:"T2 BT", BTSRG:"T2 BTSRG", BTSRI:"T2 BTSRI",
   MT132:"T2 MT13,2", MT132R:"T2 MT13,2 Riego", MT33G:"T2 MT33G",
@@ -927,6 +1062,73 @@ const JUR = {
     impAlt: null,
     exceso: 1.5
   },
+  edesa: {
+    vig: EDESA_VIG,
+    catDefault: "T5BTMD",
+    cats: null,
+    // El cargo de potencia en punta va sobre la contratada. El de capacidad va sobre
+    // max(contratada, registrada): en abr-26 se facturó 287 kW contra 275 contratados,
+    // con una "transgresión de potencia" aparte que cae en regulatorios.
+    pot: [{base:"contrPta", etiq:"Pot. contr. punta kW"},
+          {base:"contrCap", exc:"potRegMax", mult:1, etiq:"Cap. contr. kW", etiqExc:"Pot. reg. máx. kW"}],
+    prorrateo: true,
+    impVariable: false,
+    mezcla: null,
+    // Percepción de Actividades Económicas 3,60% + IVA 27%, los dos sobre los cargos
+    // tarifarios. Verificado al centavo en las trece facturas. La incidencia del
+    // alumbrado público va aparte y cae en regulatorios, como corresponde.
+    imp: {pleno:0.306, peaje:0.306},
+    impAlt: null,
+    exceso: null
+  },
+
+  epe: {
+    vig: EPE_VIG,
+    catDefault: "2M32",
+    cats: null,
+    pot: [{base:"convP", exc:"regP", mult:1, etiq:"Cap. conv. punta kW", etiqExc:"Pot. reg. punta kW"},
+          {base:"convFP", exc:"regFP", mult:1, etiq:"Cap. conv. f/p kW", etiqExc:"Pot. reg. f/p kW"},
+          {base:"regP", prorratea:false, etiq:"Pot. adq. kW"}],
+    prorrateo: true,
+    fijoProrratea: false,
+    impVariable: false,
+    mezcla: null,
+    // Ley 7797 6% + Ley 13.414 (FER) 1,5% sobre el subtotal, e IVA 27%. Verificado contra
+    // las doce facturas. No lleva percepción RG 3337: el usuario es agente de percepción.
+    imp: {pleno:0.345, peaje:0.345},
+    impAlt: null,
+    exceso: null,
+    // La EPE bonifica el 3,75% del importe de energía activa cuando la tg fi está por debajo
+    // del límite de 0,328. Verificado en los doce meses. Sin dato cargado no se aplica.
+    extra: [["tgfi", 3, "tg fi"]],
+    fp: m => (m.tgfi > 0 && m.tgfi <= 0.328) ? {pot: 1, ene: 1 - 0.0375} : null
+  },
+
+  epec: {
+    vig: EPEC_VIG,
+    catDefault: "T3MT",
+    cats: null,
+    // Los dos cargos van sobre la demanda FACTURADA, no sobre la autorizada: EPEC factura
+    // por encima de la autorizada sin cobrar exceso aparte, así que no hay penalización.
+    pot: [{base:"potFacFP", etiq:"Dem. fact. f/p kW"},
+          {base:"potFacPico", etiq:"Dem. fact. pico kW"}],
+    prorrateo: false,
+    impVariable: false,
+    mezcla: null,
+    // Siete tributos, todos sobre el neto: FDEP 6,5 + IIBB 2 + IVA 27 + RG 2408 3
+    // + municipal 8 + Dto. 2298 0,4 + Ley 10281 0,1 = 47 por ciento. Verificado contra las
+    // doce facturas; en 03/2026 dio 51 porque la percepción de IIBB fue del 6 y no del 2.
+    // El del peaje se toma igual, sin confirmar: es lo que falta preguntarle a EPEC.
+    imp: {pleno:0.47, peaje:0.47},
+    impAlt: null,
+    exceso: null,
+    // Bonifica o penaliza energía y potencia por 0,95 / cos fi medio registrado, según la
+    // nota del cuadro para la tarifa 3.1.2. Verificado contra el valor impreso en 11 de 12
+    // facturas. Si no se carga, no se aplica: el resultado queda del lado conservador.
+    extra: [["cosfi", 4, "Cos fi"]],
+    fp: m => m.cosfi > 0 ? {pot: 0.95/m.cosfi, ene: 0.95/m.cosfi} : null
+  },
+
   edesal: {
     vig: EDESAL_VIG,
     catDefault: "MT132R_ge",
@@ -1082,7 +1284,9 @@ const DIST = {
   eccat:  D("EC SAPEM","Energía Catamarca S.A.P.E.M.","Catamarca","Provincial","pendiente",PEND,null),
   secheep:D("SECHEEP","Servicios Energéticos del Chaco Empresa del Estado Provincial","Chaco","Provincial","pendiente",PEND,null),
   dgsp:   D("DGSP","Dirección General de Servicios Públicos","Chubut","Provincial","pendiente",PEND,null),
-  epec:   D("EPEC","Empresa Provincial de Energía de Córdoba","Córdoba","Provincial — ERSeP","pendiente",PEND,null),
+  epec:   D("EPEC","Empresa Provincial de Energía de Córdoba","Córdoba","Provincial — ERSeP",
+    "preliminar",["ok","ok","ok","parcial","ok"],"epec","Tarifa 3 — Grandes Consumos MT","12 facturas reales — parte tarifaria 0,000000%",
+    "El cuadro sale de doce facturas reales de un gran usuario de media tensión: cada una imprime los unitarios que aplicó, y el modelo reproduce el neto de consumo de las doce sin diferencia. Los cocientes de peaje están verificados contra <b>dos cuadros separados por trece meses</b> —la RG ERSeP 14/2025 y el de vigencia 01/10/2026— y dan 1,000000 en demanda fuera de punta, 1,034790 en demanda en punta y 0,067164 en las tres bandas de energía, el mismo valor de energía que Edenor y Edesur. La demanda adquirida desaparece bajo peaje: es compra de potencia al MEM y la Tarifa 9 no la tiene. Lo que queda abierto son los impuestos del peaje, tomados iguales a los del servicio pleno (47%) sin confirmación de EPEC, y la regla por la que la demanda facturada supera a la autorizada, que no está en el cuadro resumido."),
   dpec:   D("DPEC","Dirección Provincial de Energía de Corrientes","Corrientes","Provincial","pendiente",PEND,null),
   enersa: D("ENERSA","Energía de Entre Ríos S.A.","Entre Ríos","Provincial — EPRE","pendiente",PEND,null),
   refsa:  D("REFSA","Recursos y Energía Formosa S.A.","Formosa","Provincial","pendiente",PEND,null),
@@ -1096,13 +1300,15 @@ const DIST = {
   emsa:   D("EMSA","Electricidad de Misiones S.A.","Misiones","Provincial — EPRAC","pendiente",PEND,null),
   epen:   D("EPEN","Ente Provincial de Energía del Neuquén","Neuquén","Provincial","pendiente",PEND,null),
   edersa: D("EDERSA","Empresa de Energía Río Negro S.A.","Río Negro","Provincial — EPRE","pendiente",PEND,null),
-  edesa:  D("EDESA","Empresa Distribuidora de Electricidad de Salta S.A.","Salta","Provincial — ENRESP","pendiente",PEND,null),
+  edesa:  D("EDESA","Empresa Distribuidora de Electricidad de Salta S.A.","Salta","Provincial — ENRESP",
+    "preliminar",["ok","parcial","ok","ok","ok"],"edesa","Tarifa 5 — BT, Mediana Demanda","13 facturas reales — pleno al centavo",
+    "El cuadro de servicio pleno sale de trece facturas reales de un usuario de 275 kW y reproduce el subtotal de las trece al centavo. Además los unitarios coinciden con los <b>cuadros tarifarios publicados por EDESA</b> en junio de 2025 y junio de 2026, al último decimal, y las brechas entre bandas de energía son idénticas dentro de cada vigencia, lo que confirma la lectura mes a mes. El peaje es el punto flojo: EDESA lo publica en el mismo cuadro pero su sitio solo deja el mes vigente, así que se leyeron tres cuadros —junio de 2025, marzo y junio de 2026— y entre ellos se interpola. El cargo fijo del peaje es idéntico al del servicio pleno en los tres, y la capacidad es exactamente la mitad en los dos de 2026. La energía no sigue al servicio pleno y se ancla al cargo fijo, con un 4% de variación entre cuadros: el error resultante es del orden del 3% sobre el peaje y del 1% sobre la factura."),
   esj:    D("Energía San Juan","Energía San Juan S.A.","San Juan","Provincial — EPRE",
     "preliminar",["ok","ok","parcial","falta","falta"],"esj","T3 MT 13,2 R ≥300 kW","sin facturas",
     "Once vigencias propias, de nov-25 a sep-26, con cuadro pleno y cuadro de peaje, extraídas por coordenadas de los PDF mensuales de la distribuidora. Hubo que hacerlo así porque la columna MT 13,2 R se imprime desfasada y una lectura lineal la confunde con la columna B: el primer intento daba 4.463 donde el valor real es 8.352. El control es que septiembre coincide a seis decimales con un relevamiento hecho por separado. El cargo fijo y la máxima capacidad contratada pasan al peaje con factor 1,000000 exacto en los once meses, y la energía con 0,058850 hasta enero y 0,070813 desde marzo. <b>Lo que falta y pesa:</b> las alícuotas. Están cargadas como IVA 27% más RG 3337/91 3%, sin los tributos provinciales de San Juan, que no conocemos. Eso subestima el peaje y por lo tanto <b>sobreestima el ahorro</b>: el número de esta jurisdicción es un techo, no un piso. Tampoco sabemos si hay penalización por exceso de potencia, así que no se aplica ninguna."),
   spse:   D("SPSE","Servicios Públicos Sociedad del Estado","Santa Cruz","Provincial","pendiente",PEND,null),
   epe:    D("EPE","Empresa Provincial de la Energía de Santa Fe","Santa Fe","Provincial — EPRE",
-    "preliminar",["ok","parcial","ok","ok","ok"],null,"2M32 — Grandes Demandas","12 facturas — desvío 0,0000%",
+    "preliminar",["ok","parcial","ok","ok","ok"],"epe","2M32 — Grandes Demandas","12 facturas — desvío 0,0000%",
     "Dos casos validados al peso. La duda está en la vigencia del cuadro de peaje 6M32: la evidencia sugiere que la EPE ajusta los cargos de energía por escalones estacionales y no mes a mes."),
   edese:  D("EDESE","Empresa Distribuidora de Electricidad de Santiago del Estero S.A.","Santiago del Estero","Provincial","pendiente",PEND,null),
   dpetf:  D("DPE","Dirección Provincial de Energía","Tierra del Fuego","Provincial","pendiente",PEND,null),
@@ -1156,12 +1362,26 @@ function analizarMes(m, jurKey, catKey, imp){
   const exceso = s0.exc ? Math.max(0, (m[s0.exc] || 0) - (m[s0.base] || 0)) : 0;
   // Los cargos mensuales se prorratean por días donde la jurisdicción lo hace; la energía nunca.
   const pr = J.prorrateo ? (12/365)*(m.dias > 0 ? m.dias : 30) : 1;
-  // Importe de cada concepto del cuadro, antes de impuestos. El orden es el del cuadro:
-  // [0] fijo · [1] capacidad, sobre la contratada · [2] potencia, sobre la registrada · [3..5] energía.
-  // La penalización por exceso se cobra al precio del propio cargo de potencia.
-  const montos = q => [
-    q[0]*pr, q[1]*kw(J.pot[0])*pr, q[2]*kw(J.pot[1])*pr,
-    q[3]*m.kwhPico, q[4]*m.kwhResto, q[5]*m.kwhValle];
+  // Dentro de una misma jurisdicción no todos los cargos prorratean igual: en la EPE las dos
+  // capacidades de suministro se cobran por día y el cargo comercial y la potencia adquirida
+  // no. Cada descriptor puede decirlo; sin decir nada, vale lo que diga J.prorrateo.
+  const prDe = d => (d && d.prorratea === false) ? 1 : pr;
+  // Importe de cada concepto del cuadro, antes de impuestos. El orden del cuadro es
+  //   [0] cargo fijo · [1 .. n] un cargo por cada descriptor de J.pot · [n+1 .. n+3] energía
+  // y n = J.pot.length, que vale 2 en Buenos Aires y 3 donde además se cobra la potencia
+  // adquirida aparte. La penalización por exceso se cobra al precio del propio cargo.
+  const NP = J.pot.length;
+  // El factor de potencia entra distinto en cada jurisdicción: EPEC multiplica potencia y
+  // energía por 0,95 dividido el cos fi; la EPE bonifica un porcentaje de la energía cuando
+  // la tg fi está por debajo del límite. J.fp devuelve los dos factores; sin datos, 1 y 1.
+  const fp = J.fp ? J.fp(m) : null;
+  const fPot = fp && fp.pot > 0 ? fp.pot : 1, fEne = fp && fp.ene > 0 ? fp.ene : 1;
+  const montos = q => {
+    const v = [q[0]*(J.fijoProrratea === false ? 1 : pr)];
+    for(let i = 0; i < NP; i++) v.push(q[1 + i]*kw(J.pot[i])*prDe(J.pot[i])*fPot);
+    v.push(q[1 + NP]*m.kwhPico*fEne, q[2 + NP]*m.kwhResto*fEne, q[3 + NP]*m.kwhValle*fEne);
+    return v;
+  };
 
   // Algunas distribuidoras no gravan toda la factura con la misma alícuota: Edesur cobra el
   // Cargo Estabilizado, el adicional de potencia y la comercialización en un bloque al 21%,
@@ -1241,6 +1461,7 @@ function campos(j){
   for(const s of J.pot)
     for(const [k, et] of [[s.base, s.etiq], [s.exc, s.etiqExc]])
       if(k && !c.some(x => x[0] === k)) c.push([k, 0, et || ETIQ[k] || k]);
+  for(const e of J.extra || []) if(!c.some(x => x[0] === e[0])) c.push(e);
   if(J.prorrateo) c.push(["dias",0,"Días"]);
   if(J.impVariable) c.push(["ali",3,"Impuestos %"]);
   c.push(["totalARS",2,"Total facturado $"],["fx",2,"TC $/USD"]);

@@ -186,6 +186,18 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 .ph{font-size:14px;color:var(--soft)}
 .side .f label span{font-weight:400;color:var(--soft)}
 .chk{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15px}.chk input{width:20px;height:20px;flex:none;accent-color:var(--mint)}
+/* Subida de facturas. El recuadro es a la vez botón y zona para arrastrar. */
+.drop{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;padding:22px 18px;border:1.5px dashed rgba(255,255,255,.45);border-radius:16px;transition:border-color .15s,background .15s}
+.drop.on{border-color:var(--mint);background:rgba(3,255,175,.08)}
+.drop .pick{font:inherit;font-weight:600;font-size:15px;color:var(--navy);background:#fff;border:0;border-radius:9999px;padding:11px 22px;min-height:44px;cursor:pointer}
+.drop .ph{margin:0}
+.files{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.files li{display:flex;gap:10px;align-items:center;font-size:14px;background:rgba(255,255,255,.09);border-radius:8px;padding:8px 10px}
+.files .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files .sz{flex:none;color:var(--soft);font-variant-numeric:tabular-nums}
+.files .x{flex:none;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-size:17px;line-height:1;cursor:pointer}
+.files li.mal{background:rgba(255,138,138,.22)}.files li.mal .sz{color:#ffd4d4}
+.files li.ok .sz{color:var(--mint)}
 .side .err{color:var(--navy);background:var(--group)}
 .ghost{background:none;border:0;color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:44px;text-align:center}
 .side ol{padding-left:20px;display:flex;flex-direction:column;gap:10px;color:var(--group)}
@@ -220,15 +232,23 @@ a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}
 <p class="eyebrow" data-i18n="lead_eyebrow">Pedí tu evaluación</p>
 <h2 style="font-size:28px;margin-top:8px" data-i18n="lead_h">¿A dónde te la mandamos?</h2>
 </div>
-<div class="f"><label for="l-name" data-i18n="lbl_name">Tu nombre</label><input id="l-name" type="text" autocomplete="name"></div>
-<div class="f"><label for="l-company" data-i18n="lbl_company">Empresa</label><input id="l-company" type="text" autocomplete="organization"></div>
 <div class="f"><label for="l-email" data-i18n="lbl_email">Email de trabajo</label><input id="l-email" type="text" inputmode="email" autocomplete="email"></div>
+<div class="f"><label for="l-name" data-i18n="lbl_name">Tu nombre <span data-i18n="opt">opcional</span></label><input id="l-name" type="text" autocomplete="name"></div>
+<div class="f"><label for="l-company" data-i18n="lbl_company">Empresa <span data-i18n="opt">opcional</span></label><input id="l-company" type="text" autocomplete="organization"></div>
 <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="l-web">Web</label><input id="l-web" type="text" tabindex="-1" autocomplete="off"></div>
-<label class="chk"><input type="checkbox" id="l-bills"><span data-i18n="lead_bills">Tengo mis últimas 12 facturas a mano</span></label>
+<div class="f">
+<label for="l-pick" data-i18n="lbl_files">Tus facturas</label>
+<div class="drop" id="l-drop">
+<input type="file" id="l-files" multiple accept=".pdf,application/pdf,image/jpeg,image/png" hidden>
+<button class="pick" type="button" id="l-pick" data-i18n="files_pick">Elegir archivos</button>
+<p class="ph" data-i18n="files_hint">O arrastralos acá. PDF o foto, hasta 15 archivos de 10 MB.</p>
+</div>
+</div>
+<ul class="files" id="l-list"></ul>
 <p class="ph" style="font-size:13px" id="lead-attach"></p>
-<p class="err" id="lead-err" role="alert" hidden data-i18n="lead_err">Nombre, empresa y un email válido, por favor.</p>
+<p class="err" id="lead-err" role="alert" hidden data-i18n="lead_err">Hace falta un email válido.</p>
 <button class="btn" type="submit" id="btn-send" data-i18n="lead_btn">Pedir mi evaluación</button>
-<p class="ph" style="font-size:13px" data-i18n="lead_priv">Usamos tus datos solo para responder a tu pedido. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Privacidad</a></p>
+<p class="ph" style="font-size:13px" data-i18n="lead_priv">Tus datos y las facturas que subas llegan a everyray y los usamos solo para tu evaluación. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Privacidad</a></p>
 <button class="ghost" type="button" id="btn-back" data-i18n="lead_back">Volver a la estimación</button>
 </form>
 <div id="pane-done" hidden>
@@ -533,6 +553,141 @@ for(const per in EDENOR_BRUTO){
   }};
 }
 
+/* ── EPEC (Córdoba) ──────────────────────────────────────────────────────────
+   Tarifa 3 — Grandes Consumos, Media Tensión (inc. 3.1.2), de 12 facturas reales
+   del período sep-25 / ago-26. La parte tarifaria reproduce el "NETO EPEC CONSUMO
+   ENERGIA" de las doce con desvío 0,000000%.
+
+   EPEC cobra TRES cargos de potencia: Demanda Adquirida, Demanda Fuera Pico y
+   Demanda en Pico. La adquirida y la de pico se facturan sobre la misma cantidad
+   —la demanda facturada en punta, verificado en los doce meses— así que se suman
+   en un solo slot. Al pasar a peaje la adquirida desaparece: es la compra de
+   potencia al MEM, y la Tarifa 9 no la tiene. Es el 9,2 por ciento del gasto como GUDI. */
+const EPEC_BRUTO = {
+  "sep-25": {potFP:10473.2746, potPico:19163.1628, adq:6172.6482, pico:12990.5146, eP:76.656580, eR:75.262980, eV:74.160960},
+  "oct-25": {potFP:10776.5756, potPico:19525.7827, adq:6159.0690, pico:13366.7137, eP:76.790580, eR:75.399120, eV:74.300320},
+  "nov-25": {potFP:11141.9296, potPico:22648.0509, adq:8828.1708, pico:13819.8801, eP:64.853860, eR:63.185820, eV:62.510460},
+  "dic-25": {potFP:11464.3003, potPico:23047.9031, adq:8828.1708, pico:14219.7323, eP:65.129360, eR:63.461330, eV:62.785970},
+  "ene-26": {potFP:11702.1380, potPico:23342.9049, adq:8828.1708, pico:14514.7341, eP:65.222620, eR:63.554590, eV:62.879230},
+  "feb-26": {potFP:11891.8450, potPico:23387.4114, adq:8637.3745, pico:14750.0369, eP:76.503280, eR:74.890990, eV:74.070910},
+  "mar-26": {potFP:12093.7620, potPico:23637.8589, adq:8637.3745, pico:15000.4844, eP:76.503280, eR:74.890990, eV:74.070910},
+  "abr-26": {potFP:12311.5070, potPico:23907.9387, adq:8637.3745, pico:15270.5642, eP:76.503280, eR:74.890990, eV:74.070910},
+  "may-26": {potFP:12579.8544, potPico:25148.4929, adq:9545.0843, pico:15603.4086, eP:105.617730, eR:102.535730, eV:101.100320},
+  "jun-26": {potFP:12953.1631, potPico:25611.5259, adq:9545.0843, pico:16066.4416, eP:105.617730, eR:102.535730, eV:101.100320},
+  "jul-26": {potFP:13408.9700, potPico:27412.2133, adq:10780.4120, pico:16631.8013, eP:121.639840, eR:117.555520, eV:116.678620},
+  "ago-26": {potFP:13793.6226, potPico:27647.3584, adq:10538.4538, pico:17108.9046, eP:136.976940, eR:133.678400, eV:133.292480},
+};
+
+/* Cocientes peaje / servicio pleno de la Tarifa 9, inciso 9.1.2.I (medición en media
+   tensión), verificados contra dos cuadros separados por 13 meses: el de la RG ERSeP
+   14/2025 y el de vigencia 01/10/2026. El de energía, 0,067164, es el mismo valor que
+   usan Edenor y Edesur. El de demanda en punta se movió de 1,034790 a 1,041020 entre
+   los dos cuadros; se usa el primero, que es el vigente en la ventana modelada. */
+const EPEC_F = {potFP: 1.000000, pico: 1.034790, adq: 0, energia: 0.067164};
+
+const EPEC_VIG = {};
+for(const per in EPEC_BRUTO){
+  const v = EPEC_BRUTO[per];
+  EPEC_VIG[per] = {"T3MT": {
+    p:[0, v.potFP, v.adq + v.pico, v.eP, v.eR, v.eV],
+    j:[0, v.potFP*EPEC_F.potFP, v.adq*EPEC_F.adq + v.pico*EPEC_F.pico,
+       v.eP*EPEC_F.energia, v.eR*EPEC_F.energia, v.eV*EPEC_F.energia]
+  }};
+}
+
+/* ── EPE (Santa Fe) ──────────────────────────────────────────────────────────
+   Tarifa 2M32 — Grandes Demandas, media tensión, capacidad convenida ≥ 1.000 kW,
+   de 12 facturas reales del período oct-25 / sep-26.
+
+   La EPE cobra CUATRO conceptos de potencia: cargo comercial, capacidad de
+   suministro en punta, capacidad fuera de punta y potencia adquirida en punta.
+   Las dos capacidades se cobran por día —unitario = tarifa anual × 12/365 × días,
+   verificado con cinco decimales en los doce meses— y el cargo comercial y la
+   potencia adquirida no. Las capacidades se facturan sobre max(convenida,
+   registrada), sin penalización por exceso, y la potencia adquirida sobre la
+   registrada en punta. Las tres reglas están verificadas en los doce meses.
+
+   El peaje es la Tarifa 6, fila "MT 33 kV o CC ≥ 1000 kW" (= 6M32, espejo de
+   2M32), Anexo 9 de la Res. EPE 863/2024, consumos desde el 01-01-2025. */
+const EPE_BRUTO = {
+  "oct-25": {cc:301890.33, capP:15238.506, capFP:5841.221, padq:6395.4770, eP:80.45866, eR:79.00261, eV:77.85280, idx:1.225852},
+  "nov-25": {cc:314020.37, capP:15850.793, capFP:6075.923, padq:9154.0790, eP:67.95546, eR:66.20999, eV:65.50328, idx:1.275108},
+  "dic-25": {cc:327539.23, capP:16533.184, capFP:6337.497, padq:9154.0790, eP:68.24375, eR:66.49828, eV:65.79157, idx:1.330002},
+  "ene-26": {cc:342328.67, capP:17279.710, capFP:6623.655, padq:9154.0790, eP:68.34134, eR:66.59588, eV:65.88916, idx:1.390056},
+  "feb-26": {cc:359401.33, capP:18141.486, capFP:6953.991, padq:8931.1850, eP:79.88431, eR:78.19718, eV:77.33903, idx:1.459381},
+  "mar-26": {cc:378394.81, capP:19100.219, capFP:7321.492, padq:8931.1850, eP:79.88431, eR:78.19718, eV:77.33903, idx:1.536506},
+  "abr-26": {cc:398348.85, capP:20107.438, capFP:7707.579, padq:8931.1850, eP:79.88431, eR:78.19718, eV:77.33903, idx:1.617531},
+  "may-26": {cc:422456.52, capP:21324.320, capFP:8174.034, padq:9840.6110, eP:110.56013, eR:107.33505, eV:105.83300, idx:1.715422},
+  "jun-26": {cc:443054.01, capP:22364.019, capFP:8572.571, padq:9840.6110, eP:110.56013, eR:107.33505, eV:105.83300, idx:1.799060},
+  "jul-26": {cc:460104.89, capP:23224.696, capFP:8902.485, padq:11086.8780, eP:127.32604, eR:123.05211, eV:122.13451, idx:1.868297},
+  "ago-26": {cc:476438.17, capP:24049.150, capFP:9218.515, padq:10829.9390, eP:143.36729, eR:139.91562, eV:139.51178, idx:1.934619},
+  "sep-26": {cc:495315.93, capP:25002.042, capFP:9583.777, padq:10216.4420, eP:163.29210, eR:158.19143, eV:156.98216, idx:2.011274},
+};
+
+/* El cuadro de peaje de ene-2025, en la misma base que el índice de VAD. */
+const EPE_T6 = {cc: 246269.71, capP: 12430.946, capFP: 4765.027,
+                padq: 245.948, eP: 5.36943, eR: 5.19238, eV: 5.09082};
+
+const EPE_VIG = {};
+for(const per in EPE_BRUTO){
+  const v = EPE_BRUTO[per];
+  EPE_VIG[per] = {"2M32": {
+    p:[v.cc, v.capP, v.capFP, v.padq, v.eP, v.eR, v.eV],
+    /* Cargo comercial y las dos capacidades: cociente 1,000000, verificado. El cargo
+       comercial deflactado por el índice de VAD da 246.269,71 en los doce meses, que es
+       exactamente el valor del cuadro T6, y la capacidad en punta del T6 es la propia base
+       del índice. Potencia adquirida y energía: el cuadro T6 escalado por el índice, SIN
+       verificar — el cuadro de peaje vigente en la ventana no es público, y la energía no
+       sigue al VAD, así que este es el punto flojo del modelo. */
+    j:[EPE_T6.cc*v.idx, v.capP, v.capFP, EPE_T6.padq*v.idx,
+       EPE_T6.eP*v.idx, EPE_T6.eR*v.idx, EPE_T6.eV*v.idx]
+  }};
+}
+
+/* ── EDESA (Salta) ───────────────────────────────────────────────────────────
+   Tarifa 5 — Baja Tensión, Mediana Demanda (100 a 300 kW), de 13 facturas reales
+   de un gran usuario de 275 kW, período jun-25 / jun-26.
+
+   El servicio pleno reproduce el subtotal de las trece al centavo, y además los
+   unitarios coinciden con los cuadros tarifarios publicados por EDESA en jun-25 y
+   jun-26, al último decimal. Las brechas entre bandas de energía son idénticas
+   dentro de cada vigencia tarifaria, lo que confirma la lectura mes a mes.
+
+   PEAJE INTERPOLADO. EDESA publica el peaje en el mismo cuadro, pero su sitio solo
+   deja el mes vigente: se leyeron tres cuadros, jun-25, mar-26 y jun-26, y entre
+   ellos se interpola. No se interpolan los valores sino los factores, que se mueven
+   mucho menos. El cargo fijo del peaje es idéntico al del servicio pleno en los tres
+   meses. La capacidad es 0,694445 en jun-25 y exactamente 0,500000 en los otros dos.
+   La energía NO sigue al servicio pleno —el cargo del peaje es valor agregado puro y
+   el del pleno lleva adentro el precio del MEM— así que se ancla al cargo fijo, que
+   también es valor agregado y se conoce mes a mes: el factor varía un 4% entre los
+   tres cuadros. La energía pesa entre el 58% y el 75% del peaje, así que ese 4% es
+   el grueso del error: del orden del 3% sobre el peaje y del 1% sobre la factura. */
+const EDESA_BRUTO = {
+  "jun-25": {fijo:24756.43, potP:2370.94, capS:13754.24, eP:157.9633, eR:156.3933, eV:155.1524, jPotP:362.3199, jCapS:9551.5632, jeP:48.2153, jeR:48.0179, jeV:47.8616},
+  "jul-25": {fijo:25340.22, potP:2401.86, capS:14039.82, eP:160.3837, eR:158.7929, eV:157.5361, jPotP:370.4215, jCapS:9446.5525, jeP:48.9472, jeR:48.7488, jeV:48.5971},
+  "ago-25": {fijo:26103.99, potP:2405.46, capS:14388.99, eP:168.3315, eR:166.7393, eV:165.4814, jPotP:374.3583, jCapS:9370.6139, jeP:50.0052, jeR:49.8046, jeV:49.6568},
+  "sep-25": {fijo:26797.52, potP:2397.14, capS:14769.54, eP:170.1070, eR:168.5210, eV:167.2668, jPotP:376.4333, jCapS:9299.3455, jeP:50.9053, jeR:50.7033, jeV:50.5602},
+  "oct-25": {fijo:27258.41, potP:2391.93, capS:14927.89, eP:170.9156, eR:169.3320, eV:168.0814, jPotP:378.9777, jCapS:9076.5303, jeP:51.3451, jeR:51.1436, jeV:51.0069},
+  "nov-25": {fijo:27697.35, potP:3427.40, capS:15160.33, eP:163.3724, eR:161.3854, eV:160.5827, jPotP:547.8558, jCapS:8890.3207, jeP:51.7291, jeR:51.5284, jeV:51.3985},
+  "dic-25": {fijo:34345.14, potP:3427.40, capS:15280.92, eP:168.7698, eR:166.7828, eV:165.9802, jPotP:552.6740, jCapS:8630.8928, jeP:63.5959, jeR:63.3519, jeV:63.2020},
+  "ene-26": {fijo:34901.85, potP:3427.40, capS:15691.70, eP:169.3826, eR:167.3956, eV:166.5930, jPotP:557.4921, jCapS:8523.8884, jeP:64.0688, jeR:63.8259, jeV:63.6849},
+  "feb-26": {fijo:35442.51, potP:3354.89, capS:16312.77, eP:173.2942, eR:171.3659, eV:170.3853, jPotP:550.4141, jCapS:8508.8224, jeP:64.4947, jeR:64.2532, jeV:64.1215},
+  "mar-26": {fijo:36363.23, potP:3354.89, capS:16841.24, eP:162.6494, eR:160.7211, eV:159.7404, jPotP:555.1303, jCapS:8420.6200, jeP:65.5888, jeR:65.3463, jeV:65.2230},
+  "abr-26": {fijo:37348.19, potP:3354.89, capS:17247.47, eP:163.9069, eR:161.9785, eV:160.9979, jPotP:555.1325, jCapS:8623.7350, jeP:68.1871, jeR:67.8818, jeV:67.7326},
+  "may-26": {fijo:38429.51, potP:3706.15, capS:17717.28, eP:199.1395, eR:195.6335, eV:194.0015, jPotP:613.2579, jCapS:8858.6400, jeP:71.0067, jeR:70.6348, jeV:70.4581},
+  "jun-26": {fijo:39435.88, potP:3706.15, capS:18130.08, eP:200.4173, eR:196.9114, eV:195.2794, jPotP:613.2603, jCapS:9065.0400, jeP:73.7338, jeR:73.2929, jeV:73.0877},
+};
+
+const EDESA_VIG = {};
+for(const per in EDESA_BRUTO){
+  const v = EDESA_BRUTO[per];
+  EDESA_VIG[per] = {"T5BTMD": {
+    p:[v.fijo, v.potP, v.capS, v.eP, v.eR, v.eV],
+    j:[v.fijo, v.jPotP, v.jCapS, v.jeP, v.jeR, v.jeV]
+  }};
+}
+
 /* ══════════════ jurisdicciones ══════════════ */
 const CAT_EDESAL_N = {BT:"T2 BT", BTSRG:"T2 BTSRG", BTSRI:"T2 BTSRI",
   MT132:"T2 MT13,2", MT132R:"T2 MT13,2 Riego", MT33G:"T2 MT33G",
@@ -669,6 +824,73 @@ const JUR = {
     impAlt: null,
     exceso: 1.5
   },
+  edesa: {
+    vig: EDESA_VIG,
+    catDefault: "T5BTMD",
+    cats: null,
+    // El cargo de potencia en punta va sobre la contratada. El de capacidad va sobre
+    // max(contratada, registrada): en abr-26 se facturó 287 kW contra 275 contratados,
+    // con una "transgresión de potencia" aparte que cae en regulatorios.
+    pot: [{base:"contrPta", etiq:"Pot. contr. punta kW"},
+          {base:"contrCap", exc:"potRegMax", mult:1, etiq:"Cap. contr. kW", etiqExc:"Pot. reg. máx. kW"}],
+    prorrateo: true,
+    impVariable: false,
+    mezcla: null,
+    // Percepción de Actividades Económicas 3,60% + IVA 27%, los dos sobre los cargos
+    // tarifarios. Verificado al centavo en las trece facturas. La incidencia del
+    // alumbrado público va aparte y cae en regulatorios, como corresponde.
+    imp: {pleno:0.306, peaje:0.306},
+    impAlt: null,
+    exceso: null
+  },
+
+  epe: {
+    vig: EPE_VIG,
+    catDefault: "2M32",
+    cats: null,
+    pot: [{base:"convP", exc:"regP", mult:1, etiq:"Cap. conv. punta kW", etiqExc:"Pot. reg. punta kW"},
+          {base:"convFP", exc:"regFP", mult:1, etiq:"Cap. conv. f/p kW", etiqExc:"Pot. reg. f/p kW"},
+          {base:"regP", prorratea:false, etiq:"Pot. adq. kW"}],
+    prorrateo: true,
+    fijoProrratea: false,
+    impVariable: false,
+    mezcla: null,
+    // Ley 7797 6% + Ley 13.414 (FER) 1,5% sobre el subtotal, e IVA 27%. Verificado contra
+    // las doce facturas. No lleva percepción RG 3337: el usuario es agente de percepción.
+    imp: {pleno:0.345, peaje:0.345},
+    impAlt: null,
+    exceso: null,
+    // La EPE bonifica el 3,75% del importe de energía activa cuando la tg fi está por debajo
+    // del límite de 0,328. Verificado en los doce meses. Sin dato cargado no se aplica.
+    extra: [["tgfi", 3, "tg fi"]],
+    fp: m => (m.tgfi > 0 && m.tgfi <= 0.328) ? {pot: 1, ene: 1 - 0.0375} : null
+  },
+
+  epec: {
+    vig: EPEC_VIG,
+    catDefault: "T3MT",
+    cats: null,
+    // Los dos cargos van sobre la demanda FACTURADA, no sobre la autorizada: EPEC factura
+    // por encima de la autorizada sin cobrar exceso aparte, así que no hay penalización.
+    pot: [{base:"potFacFP", etiq:"Dem. fact. f/p kW"},
+          {base:"potFacPico", etiq:"Dem. fact. pico kW"}],
+    prorrateo: false,
+    impVariable: false,
+    mezcla: null,
+    // Siete tributos, todos sobre el neto: FDEP 6,5 + IIBB 2 + IVA 27 + RG 2408 3
+    // + municipal 8 + Dto. 2298 0,4 + Ley 10281 0,1 = 47 por ciento. Verificado contra las
+    // doce facturas; en 03/2026 dio 51 porque la percepción de IIBB fue del 6 y no del 2.
+    // El del peaje se toma igual, sin confirmar: es lo que falta preguntarle a EPEC.
+    imp: {pleno:0.47, peaje:0.47},
+    impAlt: null,
+    exceso: null,
+    // Bonifica o penaliza energía y potencia por 0,95 / cos fi medio registrado, según la
+    // nota del cuadro para la tarifa 3.1.2. Verificado contra el valor impreso en 11 de 12
+    // facturas. Si no se carga, no se aplica: el resultado queda del lado conservador.
+    extra: [["cosfi", 4, "Cos fi"]],
+    fp: m => m.cosfi > 0 ? {pot: 0.95/m.cosfi, ene: 0.95/m.cosfi} : null
+  },
+
   edesal: {
     vig: EDESAL_VIG,
     catDefault: "MT132R_ge",
@@ -824,7 +1046,9 @@ const DIST = {
   eccat:  D("EC SAPEM","Energía Catamarca S.A.P.E.M.","Catamarca","Provincial","pendiente",PEND,null),
   secheep:D("SECHEEP","Servicios Energéticos del Chaco Empresa del Estado Provincial","Chaco","Provincial","pendiente",PEND,null),
   dgsp:   D("DGSP","Dirección General de Servicios Públicos","Chubut","Provincial","pendiente",PEND,null),
-  epec:   D("EPEC","Empresa Provincial de Energía de Córdoba","Córdoba","Provincial — ERSeP","pendiente",PEND,null),
+  epec:   D("EPEC","Empresa Provincial de Energía de Córdoba","Córdoba","Provincial — ERSeP",
+    "preliminar",["ok","ok","ok","parcial","ok"],"epec","Tarifa 3 — Grandes Consumos MT","12 facturas reales — parte tarifaria 0,000000%",
+    "El cuadro sale de doce facturas reales de un gran usuario de media tensión: cada una imprime los unitarios que aplicó, y el modelo reproduce el neto de consumo de las doce sin diferencia. Los cocientes de peaje están verificados contra <b>dos cuadros separados por trece meses</b> —la RG ERSeP 14/2025 y el de vigencia 01/10/2026— y dan 1,000000 en demanda fuera de punta, 1,034790 en demanda en punta y 0,067164 en las tres bandas de energía, el mismo valor de energía que Edenor y Edesur. La demanda adquirida desaparece bajo peaje: es compra de potencia al MEM y la Tarifa 9 no la tiene. Lo que queda abierto son los impuestos del peaje, tomados iguales a los del servicio pleno (47%) sin confirmación de EPEC, y la regla por la que la demanda facturada supera a la autorizada, que no está en el cuadro resumido."),
   dpec:   D("DPEC","Dirección Provincial de Energía de Corrientes","Corrientes","Provincial","pendiente",PEND,null),
   enersa: D("ENERSA","Energía de Entre Ríos S.A.","Entre Ríos","Provincial — EPRE","pendiente",PEND,null),
   refsa:  D("REFSA","Recursos y Energía Formosa S.A.","Formosa","Provincial","pendiente",PEND,null),
@@ -838,13 +1062,15 @@ const DIST = {
   emsa:   D("EMSA","Electricidad de Misiones S.A.","Misiones","Provincial — EPRAC","pendiente",PEND,null),
   epen:   D("EPEN","Ente Provincial de Energía del Neuquén","Neuquén","Provincial","pendiente",PEND,null),
   edersa: D("EDERSA","Empresa de Energía Río Negro S.A.","Río Negro","Provincial — EPRE","pendiente",PEND,null),
-  edesa:  D("EDESA","Empresa Distribuidora de Electricidad de Salta S.A.","Salta","Provincial — ENRESP","pendiente",PEND,null),
+  edesa:  D("EDESA","Empresa Distribuidora de Electricidad de Salta S.A.","Salta","Provincial — ENRESP",
+    "preliminar",["ok","parcial","ok","ok","ok"],"edesa","Tarifa 5 — BT, Mediana Demanda","13 facturas reales — pleno al centavo",
+    "El cuadro de servicio pleno sale de trece facturas reales de un usuario de 275 kW y reproduce el subtotal de las trece al centavo. Además los unitarios coinciden con los <b>cuadros tarifarios publicados por EDESA</b> en junio de 2025 y junio de 2026, al último decimal, y las brechas entre bandas de energía son idénticas dentro de cada vigencia, lo que confirma la lectura mes a mes. El peaje es el punto flojo: EDESA lo publica en el mismo cuadro pero su sitio solo deja el mes vigente, así que se leyeron tres cuadros —junio de 2025, marzo y junio de 2026— y entre ellos se interpola. El cargo fijo del peaje es idéntico al del servicio pleno en los tres, y la capacidad es exactamente la mitad en los dos de 2026. La energía no sigue al servicio pleno y se ancla al cargo fijo, con un 4% de variación entre cuadros: el error resultante es del orden del 3% sobre el peaje y del 1% sobre la factura."),
   esj:    D("Energía San Juan","Energía San Juan S.A.","San Juan","Provincial — EPRE",
     "preliminar",["ok","ok","parcial","falta","falta"],"esj","T3 MT 13,2 R ≥300 kW","sin facturas",
     "Once vigencias propias, de nov-25 a sep-26, con cuadro pleno y cuadro de peaje, extraídas por coordenadas de los PDF mensuales de la distribuidora. Hubo que hacerlo así porque la columna MT 13,2 R se imprime desfasada y una lectura lineal la confunde con la columna B: el primer intento daba 4.463 donde el valor real es 8.352. El control es que septiembre coincide a seis decimales con un relevamiento hecho por separado. El cargo fijo y la máxima capacidad contratada pasan al peaje con factor 1,000000 exacto en los once meses, y la energía con 0,058850 hasta enero y 0,070813 desde marzo. <b>Lo que falta y pesa:</b> las alícuotas. Están cargadas como IVA 27% más RG 3337/91 3%, sin los tributos provinciales de San Juan, que no conocemos. Eso subestima el peaje y por lo tanto <b>sobreestima el ahorro</b>: el número de esta jurisdicción es un techo, no un piso. Tampoco sabemos si hay penalización por exceso de potencia, así que no se aplica ninguna."),
   spse:   D("SPSE","Servicios Públicos Sociedad del Estado","Santa Cruz","Provincial","pendiente",PEND,null),
   epe:    D("EPE","Empresa Provincial de la Energía de Santa Fe","Santa Fe","Provincial — EPRE",
-    "preliminar",["ok","parcial","ok","ok","ok"],null,"2M32 — Grandes Demandas","12 facturas — desvío 0,0000%",
+    "preliminar",["ok","parcial","ok","ok","ok"],"epe","2M32 — Grandes Demandas","12 facturas — desvío 0,0000%",
     "Dos casos validados al peso. La duda está en la vigencia del cuadro de peaje 6M32: la evidencia sugiere que la EPE ajusta los cargos de energía por escalones estacionales y no mes a mes."),
   edese:  D("EDESE","Empresa Distribuidora de Electricidad de Santiago del Estero S.A.","Santiago del Estero","Provincial","pendiente",PEND,null),
   dpetf:  D("DPE","Dirección Provincial de Energía","Tierra del Fuego","Provincial","pendiente",PEND,null),
@@ -898,12 +1124,26 @@ function analizarMes(m, jurKey, catKey, imp){
   const exceso = s0.exc ? Math.max(0, (m[s0.exc] || 0) - (m[s0.base] || 0)) : 0;
   // Los cargos mensuales se prorratean por días donde la jurisdicción lo hace; la energía nunca.
   const pr = J.prorrateo ? (12/365)*(m.dias > 0 ? m.dias : 30) : 1;
-  // Importe de cada concepto del cuadro, antes de impuestos. El orden es el del cuadro:
-  // [0] fijo · [1] capacidad, sobre la contratada · [2] potencia, sobre la registrada · [3..5] energía.
-  // La penalización por exceso se cobra al precio del propio cargo de potencia.
-  const montos = q => [
-    q[0]*pr, q[1]*kw(J.pot[0])*pr, q[2]*kw(J.pot[1])*pr,
-    q[3]*m.kwhPico, q[4]*m.kwhResto, q[5]*m.kwhValle];
+  // Dentro de una misma jurisdicción no todos los cargos prorratean igual: en la EPE las dos
+  // capacidades de suministro se cobran por día y el cargo comercial y la potencia adquirida
+  // no. Cada descriptor puede decirlo; sin decir nada, vale lo que diga J.prorrateo.
+  const prDe = d => (d && d.prorratea === false) ? 1 : pr;
+  // Importe de cada concepto del cuadro, antes de impuestos. El orden del cuadro es
+  //   [0] cargo fijo · [1 .. n] un cargo por cada descriptor de J.pot · [n+1 .. n+3] energía
+  // y n = J.pot.length, que vale 2 en Buenos Aires y 3 donde además se cobra la potencia
+  // adquirida aparte. La penalización por exceso se cobra al precio del propio cargo.
+  const NP = J.pot.length;
+  // El factor de potencia entra distinto en cada jurisdicción: EPEC multiplica potencia y
+  // energía por 0,95 dividido el cos fi; la EPE bonifica un porcentaje de la energía cuando
+  // la tg fi está por debajo del límite. J.fp devuelve los dos factores; sin datos, 1 y 1.
+  const fp = J.fp ? J.fp(m) : null;
+  const fPot = fp && fp.pot > 0 ? fp.pot : 1, fEne = fp && fp.ene > 0 ? fp.ene : 1;
+  const montos = q => {
+    const v = [q[0]*(J.fijoProrratea === false ? 1 : pr)];
+    for(let i = 0; i < NP; i++) v.push(q[1 + i]*kw(J.pot[i])*prDe(J.pot[i])*fPot);
+    v.push(q[1 + NP]*m.kwhPico*fEne, q[2 + NP]*m.kwhResto*fEne, q[3 + NP]*m.kwhValle*fEne);
+    return v;
+  };
 
   // Algunas distribuidoras no gravan toda la factura con la misma alícuota: Edesur cobra el
   // Cargo Estabilizado, el adicional de potencia y la comercialización en un bloque al 21%,
@@ -1071,7 +1311,7 @@ en: {
 nav_how: "How it works", nav_cov: "Your distributor", nav_get: "What you get", nav_team: "Team", nav_cta: "Estimate my savings",
 via_una: "One bill", via_alg: "Some of them", via_doce: "All twelve",
 via_ir: "Send us the bills",
-attach_via: "You are asking for the full analysis: we will reply with how to send the bills.",
+attach_via: "You are asking for the full analysis: attach your bills here and we start straight away.",
 hero_eyebrow: "Wholesale electricity for companies in Argentina",
 hero_h1: `<span>Pay up to</span><span class="big"><span class="cnt" style="--to:42" aria-hidden="true"></span><span class="sr">42</span>%</span><span>less for electricity.</span>`,
 hero_sub: "August 2026, a 600 kW plant in Greater Buenos Aires: USD 23,500 less in a single month, buying power where your distributor buys it: on the wholesale market. Over six months: USD 62,000. Same cable, same quality.",
@@ -1101,10 +1341,15 @@ pitch_people: "Your request goes straight to Camila and Iciar.",
 pitch_btn: "I want the full analysis", pitch_change: "Change my figures",
 pitch_link: "Copy the link to my result",
 lead_eyebrow: "Request your assessment", lead_h: "Where should we send it?",
-lbl_name: "Your name", lbl_company: "Company", lbl_email: "Work email",
-lead_bills: "I have my last 12 bills at hand", lead_err: "Name, company and a valid email, please.",
+lbl_email: "Work email", lbl_name: "Your name", lbl_company: "Company", opt: "optional",
+lbl_files: "Your bills", files_pick: "Choose files", files_hint: "Or drag them here. PDF or photo, up to 15 files of 10 MB.",
+lead_err: "A valid email, please.",
+files_big: "over 10 MB", files_quitar: "Remove", files_fuera: "Files over 10 MB are not sent: remove them or send them separately.",
+done_files: n => n === 1 ? "Your bill came through with the request." : `Your ${n} bills came through with the request.`,
+done_files_mal: (n, c) => n === 1 ? `One bill could not be uploaded: send it to ${c}.` : `${n} bills could not be uploaded: send them to ${c}.`, files_many: n => `Only the first ${n} files were kept.`,
+files_up: (i, n) => `Sending bill ${i} of ${n}…`, files_fail: "could not be sent",
 lead_btn: "Request my assessment", lead_back: "Back to the estimate",
-lead_priv: `We use your details only to answer your request. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Privacy</a>`,
+lead_priv: `Your details and any bills you upload reach everyray, and we use them only for your assessment. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Privacy</a>`,
 done_s1: "You send us your last 12 bills as PDF.",
 done_s2: "We load your distributor's official tables and rebuild each bill line by line.",
 done_s3: "You get a PDF report with your exact number, the contract price and our recommendation.",
@@ -1184,7 +1429,7 @@ de: {
 nav_how: "So funktioniert es", nav_cov: "Ihr Versorger", nav_get: "Was Sie bekommen", nav_team: "Team", nav_cta: "Ersparnis berechnen",
 via_una: "Eine Rechnung", via_alg: "Einige", via_doce: "Alle zwölf",
 via_ir: "Rechnungen schicken",
-attach_via: "Sie fordern die vollständige Analyse an: Wir antworten mit dem Weg für die Rechnungen.",
+attach_via: "Sie fordern die vollständige Analyse an: Rechnungen hier anhängen, dann legen wir sofort los.",
 hero_eyebrow: "Strom vom Großhandelsmarkt für Unternehmen in Argentinien",
 hero_h1: `<span>Zahlen Sie bis zu</span><span class="big"><span class="cnt" style="--to:42" aria-hidden="true"></span><span class="sr">42</span>%</span><span>weniger für Ihren Strom.</span>`,
 hero_sub: "August 2026, ein Werk mit 600 kW im Großraum Buenos Aires: 23.500 USD weniger in einem einzigen Monat, weil der Strom dort gekauft wird, wo ihn auch der Versorger kauft: am Großhandelsmarkt. In sechs Monaten: 62.000 USD. Gleiches Kabel, gleiche Qualität.",
@@ -1214,10 +1459,15 @@ pitch_people: "Ihre Anfrage geht direkt an Camila und Iciar.",
 pitch_btn: "Vollständige Analyse anfordern", pitch_change: "Angaben ändern",
 pitch_link: "Link zu meinem Ergebnis kopieren",
 lead_eyebrow: "Analyse anfordern", lead_h: "Wohin dürfen wir sie schicken?",
-lbl_name: "Ihr Name", lbl_company: "Unternehmen", lbl_email: "Geschäftliche E-Mail",
-lead_bills: "Ich habe meine letzten 12 Rechnungen zur Hand", lead_err: "Bitte Name, Unternehmen und eine gültige E-Mail-Adresse angeben.",
+lbl_email: "Geschäftliche E-Mail", lbl_name: "Ihr Name", lbl_company: "Unternehmen", opt: "optional",
+lbl_files: "Ihre Rechnungen", files_pick: "Dateien wählen", files_hint: "Oder hierher ziehen. PDF oder Foto, bis zu 15 Dateien mit je 10 MB.",
+lead_err: "Bitte eine gültige E-Mail-Adresse angeben.",
+files_big: "über 10 MB", files_quitar: "Entfernen", files_fuera: "Dateien über 10 MB werden nicht gesendet: bitte entfernen oder separat schicken.",
+done_files: n => n === 1 ? "Ihre Rechnung ist mit der Anfrage angekommen." : `Ihre ${n} Rechnungen sind mit der Anfrage angekommen.`,
+done_files_mal: (n, c) => n === 1 ? `Eine Rechnung konnte nicht hochgeladen werden: bitte an ${c} senden.` : `${n} Rechnungen konnten nicht hochgeladen werden: bitte an ${c} senden.`, files_many: n => `Nur die ersten ${n} Dateien wurden übernommen.`,
+files_up: (i, n) => `Rechnung ${i} von ${n} wird gesendet…`, files_fail: "konnte nicht gesendet werden",
 lead_btn: "Analyse anfordern", lead_back: "Zurück zur Schätzung",
-lead_priv: `Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Datenschutz</a>`,
+lead_priv: `Ihre Angaben und die hochgeladenen Rechnungen gehen an everyray und werden nur für Ihre Analyse verwendet. <a href="https://www.everyray.com/privacy-policy" style="color:#fff">Datenschutz</a>`,
 done_s1: "Sie schicken uns Ihre letzten 12 Rechnungen als PDF.",
 done_s2: "Wir laden die offiziellen Tabellen Ihres Versorgers und rechnen jede Rechnung Position für Position nach.",
 done_s3: "Sie erhalten einen PDF-Bericht mit Ihrer genauen Zahl, dem Vertragspreis und unserer Empfehlung.",
@@ -1343,11 +1593,15 @@ p_ref_t: n => `Cargamos el cuadro de ${n} para vos.`, p_ref_p: "Lo que decide tu
 p_fix_t: "Revisá los datos y probá de nuevo.", p_fix_p: "Si los números de tu factura no cierran, mandánosla y la leemos con vos.",
 p_neg_t: "Tu plata está en otro lado, y te decimos dónde.", p_neg_p: "A este precio el cambio de régimen no se paga solo, pero casi nunca es la única palanca. En dos locales de Tucumán, ajustar la potencia contratada y el factor de potencia fue la mitad del ahorro total, sin cambiar de régimen y sin firmar ningún contrato. Eso lo vemos en tus facturas.",
 attach: s => `Va con tu estimación: ${s}.`,
-attach_via: "Estás pidiendo el análisis completo: te contestamos con cómo mandarnos las facturas.",
+attach_via: "Estás pidiendo el análisis completo: subí acá tus facturas y arrancamos de una.",
+files_big: "más de 10 MB", files_quitar: "Quitar", files_fuera: "Los que pasan los 10 MB no se mandan: sacalos o mandánoslos aparte.",
+done_files: n => n === 1 ? "Tu factura llegó con el pedido." : `Tus ${n} facturas llegaron con el pedido.`,
+done_files_mal: (n, c) => n === 1 ? `Una factura no se pudo subir: mandánosla a ${c}.` : `${n} facturas no se pudieron subir: mandánoslas a ${c}.`, files_many: n => `Nos quedamos con los primeros ${n} archivos.`,
+files_up: (i, n) => `Mandando la factura ${i} de ${n}…`, files_fail: "no se pudo mandar",
 inf_subj: "Informe mensual de precios del MEM",
-done_h_mail: n => `Un paso más, ${n}.`,
+done_h_mail: n => n ? `Un paso más, ${n}.` : "Un paso más.",
 done_p_mail: c => `Tu mensaje para Camila quedó escrito en tu programa de correo: falta enviarlo. Si no se abrió, copiá el mensaje y mandalo a <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
-done_h_sent: n => `Gracias, ${n}.`, done_p_sent: e => `Recibimos tu pedido. Camila o Iciar te escriben a ${e}.`,
+done_h_sent: n => n ? `Gracias, ${n}.` : "Gracias.", done_p_sent: e => `Recibimos tu pedido. Camila o Iciar te escriben a ${e}.`,
 copied: "Copiado", sending: "Enviando…",
 th: ["Mes", "Hoy", "Contrato a 60", "Sin contrato"],
 sk_today: "Hoy, a tu distribuidora", sk_mem: "En el mercado mayorista, con contrato a 60 USD",
@@ -1401,9 +1655,9 @@ p_ref_t: n => `We load the ${n} table for you.`, p_ref_p: "What decides your res
 p_fix_t: "Check the figures and try again.", p_fix_p: "If the numbers on your bill do not add up, send it to us and we will read it with you.",
 p_neg_t: "Your money is somewhere else, and we will tell you where.", p_neg_p: "At this price a change of regime does not pay for itself, but it is almost never the only lever. In two sites in Tucumán, adjusting contracted power and power factor was half of the total saving, with no change of regime and no contract to sign. We find that in your bills.",
 attach: s => `Sent with your estimate: ${s}.`,
-done_h_mail: n => `One more step, ${n}.`,
+done_h_mail: n => n ? `One more step, ${n}.` : "One more step.",
 done_p_mail: c => `Your message to Camila is written in your mail program: it still has to be sent. If it did not open, copy the message and send it to <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
-done_h_sent: n => `Thank you, ${n}.`, done_p_sent: e => `We have received your request. Camila or Iciar will write to ${e}.`,
+done_h_sent: n => n ? `Thank you, ${n}.` : "Thank you.", done_p_sent: e => `We have received your request. Camila or Iciar will write to ${e}.`,
 copied: "Copied", sending: "Sending…",
 th: ["Month", "Today", "60 USD contract", "No contract"],
 sk_today: "Today, to your distributor", sk_mem: "On the wholesale market, with a 60 USD contract",
@@ -1457,9 +1711,9 @@ p_ref_t: n => `Wir laden die Tabelle von ${n} für Sie.`, p_ref_p: "Über Ihr Er
 p_fix_t: "Bitte prüfen Sie die Angaben und versuchen Sie es erneut.", p_fix_p: "Wenn die Zahlen Ihrer Rechnung nicht zusammenpassen, schicken Sie sie uns und wir lesen sie gemeinsam.",
 p_neg_t: "Ihr Geld liegt woanders – und wir sagen Ihnen, wo.", p_neg_p: "Bei diesem Preis trägt sich der Regimewechsel nicht, aber er ist fast nie der einzige Hebel. An zwei Standorten in Tucumán war die Anpassung von Vertragsleistung und Leistungsfaktor die Hälfte der gesamten Ersparnis – ohne Regimewechsel und ohne Vertrag. Das sehen wir in Ihren Rechnungen.",
 attach: s => `Ihre Schätzung geht mit: ${s}.`,
-done_h_mail: n => `Noch ein Schritt, ${n}.`,
+done_h_mail: n => n ? `Noch ein Schritt, ${n}.` : "Noch ein Schritt.",
 done_p_mail: c => `Ihre Nachricht an Camila steht in Ihrem E-Mail-Programm: Sie muss noch gesendet werden. Falls es sich nicht geöffnet hat, kopieren Sie die Nachricht und senden Sie sie an <a href="mailto:${c}" style="color:#fff">${c}</a>.`,
-done_h_sent: n => `Vielen Dank, ${n}.`, done_p_sent: e => `Ihre Anfrage ist bei uns eingegangen. Camila oder Iciar schreiben Ihnen an ${e}.`,
+done_h_sent: n => n ? `Vielen Dank, ${n}.` : "Vielen Dank.", done_p_sent: e => `Ihre Anfrage ist bei uns eingegangen. Camila oder Iciar schreiben Ihnen an ${e}.`,
 copied: "Kopiert", sending: "Wird gesendet…",
 th: ["Monat", "Heute", "Vertrag zu 60", "Ohne Vertrag"],
 sk_today: "Heute, an Ihren Versorger", sk_mem: "Am Großhandelsmarkt, mit Vertrag zu 60 USD",
@@ -1697,6 +1951,78 @@ function pintarResultado(){
   $("lead-attach").textContent = t.attach(resumen(R));
 }
 
+/* ── facturas que sube el visitante ─────────────────────────────────────── */
+const MAX_ARCH = 15, MAX_MB = 10;
+let archivos = [];   // los File elegidos, ya filtrados por tamaño
+
+/* La empresa es opcional, pero el asunto del correo la necesita para ser útil:
+   sin ella vale el dominio del email, que casi siempre es la empresa. */
+function dominio(email){
+  const d = String(email).split("@")[1] || "";
+  return d.replace(/^(www\.)?/, "").split(".")[0] || "—";
+}
+function pesoMB(f){ return f.size / 1048576; }
+function sumar(lista){
+  const t = T(), nuevos = Array.from(lista);
+  let truncado = false;
+  for(const f of nuevos){
+    if(archivos.length >= MAX_ARCH){ truncado = true; break; }
+    /* Los grandes entran igual pero marcados: así el visitante ve cuál sacar,
+       en vez de que el archivo desaparezca sin explicación. */
+    if(archivos.some(x => x.name === f.name && x.size === f.size)) continue;
+    archivos.push(f);
+  }
+  pintarArchivos(truncado ? t.files_many(MAX_ARCH) : "");
+}
+function pintarArchivos(aviso){
+  const t = T(), ul = $("l-list");
+  ul.innerHTML = "";
+  archivos.forEach((f, i) => {
+    const grande = pesoMB(f) > MAX_MB, li = document.createElement("li");
+    if(grande) li.className = "mal";
+    const nm = document.createElement("span");
+    nm.className = "nm"; nm.textContent = f.name;
+    const sz = document.createElement("span");
+    sz.className = "sz"; sz.textContent = grande ? t.files_big : pesoMB(f).toFixed(1) + " MB";
+    const x = document.createElement("button");
+    x.type = "button"; x.className = "x"; x.textContent = "\u00d7";
+    x.setAttribute("aria-label", t.files_quitar + " " + f.name);
+    x.addEventListener("click", () => { archivos.splice(i, 1); pintarArchivos(""); });
+    li.append(nm, sz, x); ul.appendChild(li);
+  });
+  /* Pintarlos de rojo no alcanza: hay que decir que esos no viajan. */
+  const nota = [archivos.length > aMandar().length ? t.files_fuera : "", aviso].filter(Boolean).join(" ");
+  if(nota){ const li = document.createElement("li"); li.className = "mal"; li.textContent = nota; ul.appendChild(li); }
+}
+/* Los que pasan el límite no se mandan; el pedido sale igual y lo decimos en el correo. */
+function aMandar(){ return archivos.filter(f => pesoMB(f) <= MAX_MB); }
+
+function leerArchivo(f){
+  return new Promise((ok, mal) => {
+    const r = new FileReader();
+    r.onload = () => { const i = String(r.result).indexOf(","); ok(String(r.result).slice(i + 1)); };
+    r.onerror = () => mal(new Error("lectura"));
+    r.readAsDataURL(f);
+  });
+}
+/* Suben de a uno y DESPUÉS de que el pedido quedó registrado: si una subida falla,
+   se pierde un archivo, nunca el contacto. El lote lo da el servidor, no la página. */
+async function subir(lote){
+  const t = T(), btn = $("btn-send"), lista = aMandar();
+  let fallados = 0;
+  for(let i = 0; i < lista.length; i++){
+    btn.textContent = t.files_up(i + 1, lista.length);
+    try{
+      const datos = await leerArchivo(lista[i]);
+      const r = await fetch(CONFIG.endpoint, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify({pedido: "archivo", lote: lote, nombre: lista[i].name, tipo: lista[i].type || "application/pdf", datos: datos})});
+      const j = await r.json();
+      if(!j || j.ok !== true) throw new Error("rechazado");
+    }catch(e){ fallados++; }
+  }
+  return fallados;
+}
+
 /* ── pedido de evaluación ───────────────────────────────────────────────── */
 function panel(cual){
   ["pitch", "lead", "done"].forEach(p => { $("pane-" + p).hidden = p !== cual; });
@@ -1704,8 +2030,11 @@ function panel(cual){
 function mensaje(f){
   const L = MAIL[lang === "es" ? "es" : "en"], D = M.DIST[S.d], R = S.R;
   const l = [L.hola, "", L.intro, "",
-    L.nombre + ": " + f.nombre, L.empresa + ": " + f.empresa, L.email + ": " + f.email];
-  l.push(L.fact + ": " + (f.facturas ? L.si : L.no), L.via + ": " + L.vias[viaElegida], "");
+    L.email + ": " + f.email];
+  if(f.nombre) l.push(L.nombre + ": " + f.nombre);
+  if(f.empresa) l.push(L.empresa + ": " + f.empresa);
+  /* Por correo los archivos no viajan: el visitante los adjunta a mano. */
+  l.push(L.fact + ": " + (f.archivos ? String(f.archivos) : L.no), L.via + ": " + L.vias[viaElegida], "");
   /* Por el camino de varias facturas no hay distribuidora ni números: el pedido sale igual. */
   if(D) l.push(L.dist + ": " + D.nombre + " — " + D.prov,
     L.ars + ": $ " + nf(S.ars), L.kwh + ": " + nf(S.kwh) + " kWh", L.kw + ": " + nf(S.kw) + " kW");
@@ -1713,12 +2042,18 @@ function mensaje(f){
     l.push(L.precio + ": " + S.p + " USD/MWh",
            L.est + ": " + L.rango(sig(nice(R.lo)), sig(nice(R.hi))) + " (" + L.tipo[R.modo] + ")");
   } else l.push(L.est + ": " + L.sin);
-  return {asunto: L.subj(f.empresa), cuerpo: l.join("\n")};
+  return {asunto: L.subj(f.empresa || dominio(f.email)), cuerpo: l.join("\n")};
 }
 function listo(enviado){
   const t = T();
   $("done-h").textContent = (enviado ? t.done_h_sent : t.done_h_mail)(S.nombre);
-  if(enviado) $("done-p").textContent = t.done_p_sent(S.email);
+  if(enviado){
+    /* Si alguna factura no llegó, se dice acá y no en un correo que quizá no lean. */
+    const n = aMandar().length, mal = S.fallados || 0;
+    $("done-p").textContent = t.done_p_sent(S.email)
+      + (n && !mal ? " " + t.done_files(n) : "")
+      + (mal ? " " + t.done_files_mal(mal, CONFIG.correo) : "");
+  }
   else $("done-p").innerHTML = t.done_p_mail(CONFIG.correo);
   $("btn-copy").hidden = enviado;
   $("btn-copy").textContent = I18N[lang].done_copy;
@@ -1726,14 +2061,17 @@ function listo(enviado){
 }
 function pedir(ev){
   ev.preventDefault();
+  /* Del estimado ya sabemos consumo, potencia, distribuidora y ahorro probable, que es
+     lo que califica al contacto. Lo único que falta es dónde contestarle. */
+  const suben = aMandar().length;
   const f = {nombre: $("l-name").value.trim(), empresa: $("l-company").value.trim(), email: $("l-email").value.trim(),
-             facturas: $("l-bills").checked};
-  const ok = f.nombre && f.empresa && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email);
+             archivos: suben, descartados: archivos.length - suben};
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email);
   $("lead-err").hidden = !!ok;
-  if(!ok) return;
+  if(!ok){ $("l-email").focus(); return; }
   const m = mensaje(f);
   S.msg = m.cuerpo; S.nombre = f.nombre; S.email = f.email;
-  marca("Pedido", {via: viaElegida, facturas: f.facturas ? "sí" : "no"});
+  marca("Pedido", {via: viaElegida, archivos: suben});
   // Plan B, para que el pedido no se pierda si el envío automático falla.
   const porCorreo = () => {
     window.location.href = "mailto:" + CONFIG.correo + "?" + (CONFIG.copia ? "cc=" + encodeURIComponent(CONFIG.copia) + "&" : "") +
@@ -1743,6 +2081,7 @@ function pedir(ev){
   if(!CONFIG.endpoint){ porCorreo(); return; }
   const R = S.R || {}, D = M.DIST[S.d] || {nombre: "", prov: ""}, con = R.lo != null, red = v => v == null ? null : Math.round(v);
   const datos = Object.assign({}, f, {web: $("l-web").value, idioma: lang, pagina: window.location.origin + window.location.pathname,
+    dominio: dominio(f.email),
     via: viaElegida, distribuidora: D.nombre, provincia: D.prov, clave: S.d, tipo: R.modo || "nada",
     ars: S.ars, kwh: S.kwh, kw: S.kw, mwh: Math.round(S.kwh * 12 / 1000), precio: con ? S.p : null,
     ahorroMin: con ? nice(R.lo) : null, ahorroMax: con ? nice(R.hi) : null,
@@ -1756,7 +2095,14 @@ function pedir(ev){
   btn.disabled = true; btn.textContent = T().sending;
   fetch(CONFIG.endpoint, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(datos), signal: ctl.signal})
     .then(r => r.json())
-    .then(j => { if(!j || j.ok !== true) throw new Error((j && j.error) || "sin respuesta"); listo(true); })
+    .then(j => {
+      if(!j || j.ok !== true) throw new Error((j && j.error) || "sin respuesta");
+      clearTimeout(reloj);
+      /* El pedido ya está registrado y el correo salió. Recién ahora suben las facturas:
+         el servidor devuelve el lote donde van, y una subida fallida no cuesta el contacto. */
+      if(!j.lote || !aMandar().length) return listo(true);
+      return subir(j.lote).then(fallados => { S.fallados = fallados; listo(true); });
+    })
     .catch(porCorreo)
     .then(() => { clearTimeout(reloj); btn.disabled = false; btn.innerHTML = I18N[lang].lead_btn; });
 }
@@ -1894,7 +2240,20 @@ $("btn-example").addEventListener("click", () => {
   $("form-err").hidden = true;
 });
 $("price").addEventListener("input", ev => { S.p = +ev.target.value; pintarResultado(); });
-$("btn-lead").addEventListener("click", () => { panel("lead"); $("l-name").focus(); });
+$("btn-lead").addEventListener("click", () => { panel("lead"); $("l-email").focus(); });
+
+/* Elegir y arrastrar archivos. */
+$("l-pick").addEventListener("click", () => $("l-files").click());
+$("l-files").addEventListener("change", e => { sumar(e.target.files); e.target.value = ""; });
+(function(){
+  const z = $("l-drop");
+  const parar = e => { e.preventDefault(); e.stopPropagation(); };
+  ["dragenter", "dragover"].forEach(n => z.addEventListener(n, e => { parar(e); z.classList.add("on"); }));
+  ["dragleave", "drop"].forEach(n => z.addEventListener(n, e => { parar(e); z.classList.remove("on"); }));
+  z.addEventListener("drop", e => { if(e.dataTransfer && e.dataTransfer.files) sumar(e.dataTransfer.files); });
+  /* Sin esto el navegador abre el archivo al soltarlo fuera del recuadro. */
+  ["dragover", "drop"].forEach(n => window.addEventListener(n, e => { if(!z.contains(e.target)) e.preventDefault(); }));
+})();
 $("btn-back").addEventListener("click", () => panel("pitch"));
 $("pane-lead").addEventListener("submit", pedir);
 
@@ -1962,11 +2321,10 @@ $("via-ir").addEventListener("click", () => {
   $("result").hidden = false;
   $("result").classList.add("solo");
   $("res-top").innerHTML = ""; $("res-bottom").innerHTML = ""; $("price-pan").hidden = true;
-  $("l-bills").checked = true;
   $("lead-attach").textContent = T().attach_via;
   panel("lead");
   $("result").scrollIntoView({behavior: calmo() ? "auto" : "smooth", block: "start"});
-  $("l-name").focus({preventScroll: true});
+  $("l-email").focus({preventScroll: true});
 });
 
 /* ── arranque: ?lang= manda, después lo que el visitante eligió antes; si no, español ── */
